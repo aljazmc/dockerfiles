@@ -1,0 +1,48 @@
+FROM alpine:3.24.4
+
+SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
+
+ARG GIMP_VERSION=3.2 \
+    RUFF_VERSION=0.17.6 \
+    USER=gimp
+
+ENV GIMP=gimp-console \
+    LANG=C \
+    LC_ALL=C \
+    PATH="$PATH:/home/$USER"
+
+RUN <<'EOF'
+runtimeDeps="
+    bash
+    doas
+    findutils
+    font-dejavu
+    ghostscript
+    gimp~$GIMP_VERSION
+    libheif-aom
+    libheif-x265
+    shellcheck
+"
+python="
+    py3-gobject3
+    py3-pillow
+    py3-pip
+    py3-pytest
+    python3
+"
+apk upgrade --no-cache
+apk add --no-cache $runtimeDeps $python
+pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
+
+addgroup -g 1000 "$USER"
+adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"
+echo "permit nopass :$USER as root" > /etc/doas.d/doas.conf
+EOF
+
+USER $USER
+WORKDIR /home/$USER
+
+COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["docker-entrypoint.sh"]
+
+CMD [ "sh" ]
