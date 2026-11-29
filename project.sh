@@ -35,6 +35,7 @@ version() {
         actions-alpine)  cmd='cat /etc/alpine-release' ;;
         actions-debian)  cmd='cat /etc/debian_version' ;;
         blender-*)       cmd='blender --version' ;;
+        chromium-*)      cmd='chromium --version' ;;
         fluidsynth-*)    cmd='fluidsynth --version' ;;
         godot-*)         cmd='godot --headless --version' ;;
         heaps-*)         cmd='echo "$HEAPS_VERSION"' ;;

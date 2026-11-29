@@ -69,6 +69,10 @@ smoke() {
                 ruff version
                 ffmpeg -hide_banner -version | head -n1
             '
+            if [ "$1" = actions-alpine ]; then
+                # for the glibc binaries that actions download, such as ruff
+                CHECK+='apk info -e gcompat'
+            fi
             ;;
         blender-alpine|blender-debian)
             RUN="exec"
@@ -108,6 +112,17 @@ bpy.ops.render.render(write_still=True)
                 node -e "console.log(\"node\", process.version)"
                 echo "npm $(npm --version), corepack $(corepack --version)"
                 git --version
+            '
+            ;;
+        chromium-alpine|chromium-debian)
+            RUN="exec"
+            # a page that draws with WebGL, and a screenshot
+            CHECK='
+                need chromium node npm corepack git bash
+                chromium --version
+                chromium --headless --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --dump-dom "data:text/html,<p></p><script>document.body.append(\"webgl2 \" + (document.createElement(\"canvas\").getContext(\"webgl2\") ? \"ok\" : \"missing\"))</script>" 2> /dev/null | grep -o "webgl2 ok"
+                chromium --headless --no-sandbox --screenshot=page.png "data:text/html,<h1>page</h1>" > /dev/null 2>&1
+                test -s page.png && echo "took page.png"
             '
             ;;
         fluidsynth-alpine|fluidsynth-debian)

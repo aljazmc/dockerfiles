@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-21%20images-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/u/aljazmc)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-23%20images-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/u/aljazmc)
 [![Docker pulls](https://img.shields.io/badge/pulls-18%2C000%2B-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/u/aljazmc)
 [![Platforms: amd64 and arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](#building-and-testing)
 [![Alpine 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://alpinelinux.org/)
@@ -20,11 +20,11 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 
 ## Features
 
-- **21 images, two families.** Actions, Blender, Inkscape, FluidSynth, Wine,
-  X11 and Node in Alpine and Debian flavours, Godot and Heaps build images
+- **23 images, two families.** Actions, Blender, Chromium, Inkscape, FluidSynth,
+  Wine, X11 and Node in Alpine and Debian flavours, Godot and Heaps build images
   for Linux, Windows and macOS, and `image-spinner` for custom Alpine ISOs.
 - **Pinned and tagged.** Every image starts from `debian:13.8` or
-  `alpine:3.24.4` and is pushed as `latest`, with its software version and
+  `alpine:3.24.4`, the Chromium ones by way of the Node ones, and is pushed as `latest`, with its software version and
   with that version plus the build date.
 - **Tested before it is pushed, from CI.** `project.sh publish` pushes an
   image only after it builds and its smoke test runs its main tools, and CI
@@ -39,10 +39,12 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 
 | Image | Base | Software | Description |
 |---|---|---|---|
-| [actions-alpine](actions/alpine) | Alpine 3.24 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff. |
+| [actions-alpine](actions/alpine) | Alpine 3.24 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, gcompat, ShellCheck and Ruff. |
 | [actions-debian](actions/debian) | Debian 13 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff. |
 | [blender-alpine](blender/alpine) | Alpine 3.24 | Blender 5.1 | Alpine package of Blender using Alpine's system Python, with FFmpeg and pytest. |
 | [blender-debian](blender/debian) | Debian forky | Blender 5.2 | Debian forky (testing) package of Blender using the system Python, with FFmpeg and pytest. |
+| [chromium-alpine](chromium/alpine) | Alpine 3.24 | Chromium 158 | node-alpine with Alpine's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |
+| [chromium-debian](chromium/debian) | Debian 13 | Chromium 156 | node-debian with Debian's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |
 | [fluidsynth-alpine](fluidsynth/alpine) | Alpine 3.24 | FluidSynth 2.5 | Renders MIDI to audio. TimGM6mb soundfont, FFmpeg, Python 3 with NumPy and pytest. |
 | [fluidsynth-debian](fluidsynth/debian) | Debian 13 | FluidSynth 2.4 | Renders MIDI to audio. FluidR3 soundfont, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest. |
 | [godot-buildforlinux](godot/buildforlinux) | Debian 13 | Godot 4.7 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
@@ -54,7 +56,7 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | [image-spinner](image-spinner) | Alpine 3.24 | Alpine 3.24 | `abuild`, GRUB, syslinux (amd64), squashfs-tools and xorriso for building custom ISO images with `mkimage.sh`. |
 | [inkscape-alpine](inkscape/alpine) | Alpine 3.24 | Inkscape 1.4.2 | Inkscape with every Python extension and the import/export helpers. |
 | [inkscape-debian](inkscape/debian) | Debian 13 | Inkscape 1.4 | Inkscape with every Python extension and the import/export helpers. |
-| [node-alpine](node/alpine) | Alpine 3.24 | Node.js 26 | Node.js 26 (unofficial musl build), Corepack and git. |
+| [node-alpine](node/alpine) | Alpine 3.24 | Node.js 26 | Node.js 26 (unofficial musl build), Corepack, bash and git. |
 | [node-debian](node/debian) | Debian 13 | Node.js 26 | Node.js 26 (official build, GPG verified), Corepack and git. |
 | [wine-alpine](wine/alpine) | Alpine 3.24 | Wine 11.0 | Stable Wine release for 32-bit and 64-bit Windows applications. |
 | [wine-debian](wine/debian) | Debian 13 | Wine 11.22 | WineHQ development build for 32-bit and 64-bit Windows applications. |
@@ -78,7 +80,7 @@ Every image is published with three tags:
 | `<version>` | The version of the software the image is named after, e.g. `aljazmc/blender-debian:5.2.3` or `aljazmc/godot-buildforlinux:4.7.2`. |
 | `<version>-<YYYYMMDD>` | The same version, built on that date (UTC), e.g. `aljazmc/blender-debian:5.2.3-20261126`. Every build gets its own tag that never moves. |
 
-These versions are pinned in the Dockerfiles (`BLENDER_VERSION`, `GODOT_VERSION`, ...), so a version tag always refers to the same version of the software. Some images are tagged differently: `image-spinner` and `actions-alpine` with their Alpine Linux version, `actions-debian` with its Debian version and the `x11` images with their libX11 version. Use `<version>` to stay on a version of the software, and `<version>-<YYYYMMDD>` to stay on one exact build.
+These versions are pinned in the Dockerfiles (`BLENDER_VERSION`, `GODOT_VERSION`, ...), so a version tag always refers to the same version of the software. The `chromium` images take the newest Chromium of their distribution, which replaces the ones before it for security, so it isn't pinned. Some images are tagged differently: `image-spinner` and `actions-alpine` with their Alpine Linux version, `actions-debian` with its Debian version and the `x11` images with their libX11 version. Use `<version>` to stay on a version of the software, and `<version>-<YYYYMMDD>` to stay on one exact build.
 
 [Dependabot](.github/dependabot.yml) proposes the updates of the pins it can read every week, as pull requests that CI builds and smoke-tests: the base images in the `FROM` lines, one pull request for the Debian images and one for the Alpine ones, and the GitHub Actions of the workflows. The versions of the software in `ARG` lines, such as `BLENDER_VERSION`, are updated by hand.
 
@@ -211,7 +213,7 @@ Use WSL 2: its WSLg gives every WSL distribution a display (X11 and Wayland) and
 
 ### Interactive shell
 
-Most images start a shell when they are given no command: `bash` on Debian and on `actions-alpine`, `sh` on the other Alpine images.
+Most images start a shell when they are given no command: `bash` on Debian and on `actions-alpine` and `chromium-alpine`, `sh` on the other Alpine images.
 
 ```sh
 docker run --rm -it -v .:/home/blender -w /home/blender aljazmc/blender-debian
