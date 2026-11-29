@@ -1,0 +1,86 @@
+# the fonts of libreoffice-debian: Alpine packages neither TeX Gyre, Quicksand
+# nor Tuffy, and documents keep their line breaks only with the same files
+FROM debian:13.8 AS fonts
+
+SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN <<'EOF'
+fonts=(
+    fonts-dejavu
+    fonts-lato
+    fonts-liberation
+    fonts-liberation-sans-narrow
+    fonts-noto-mono
+    fonts-quicksand
+    fonts-texgyre
+    fonts-tuffy
+    fonts-urw-base35
+)
+apt-get update
+apt-get upgrade -y
+apt-get install -y --no-install-recommends "${fonts[@]}"
+apt-get dist-clean
+
+# the files behind the links into other folders, and the licenses
+mkdir -p /out/licenses
+cp -rL /usr/share/fonts /out/fonts
+cp -rL /usr/share/texmf/fonts/opentype/public/tex-gyre /out/fonts
+for copyright in /usr/share/doc/fonts-*/copyright; do
+    mkdir -p "/out/licenses/$(basename "$(dirname "$copyright")")"
+    cp "$copyright" "/out/licenses/$(basename "$(dirname "$copyright")")/"
+done
+EOF
+
+FROM alpine:3.24.4
+
+SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
+
+ARG LIBREOFFICE_VERSION=25.8 \
+    RUFF_VERSION=0.17.6 \
+    USER=libreoffice
+
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PATH="$PATH:/home/$USER"
+
+COPY --from=fonts /out/fonts /usr/share/fonts/debian
+COPY --from=fonts /out/licenses /usr/share/licenses/debian-fonts
+
+RUN <<'EOF'
+runtimeDeps="
+    bash
+    doas
+    findutils
+    fontconfig
+    libreoffice-calc~$LIBREOFFICE_VERSION
+    libreoffice-draw~$LIBREOFFICE_VERSION
+    libreoffice-impress~$LIBREOFFICE_VERSION
+    libreoffice-writer~$LIBREOFFICE_VERSION
+    poppler-utils
+    shellcheck
+"
+python="
+    py3-pillow
+    py3-pip
+    py3-pytest
+    python3
+"
+apk upgrade --no-cache
+apk add --no-cache $runtimeDeps $python
+pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
+fc-cache -f
+
+addgroup -g 1000 "$USER"
+adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"
+echo "permit nopass :$USER as root" > /etc/doas.d/doas.conf
+EOF
+
+USER $USER
+WORKDIR /home/$USER
+
+COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["docker-entrypoint.sh"]
+
+CMD [ "sh" ]
