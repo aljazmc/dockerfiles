@@ -105,6 +105,37 @@ bpy.ops.render.render(write_still=True)
                 test -s out.avif && echo "rendered out.avif"'
             fi
             ;;
+        gimp-alpine|gimp-debian)
+            RUN="exec"
+            # a picture painted through the Python API, as PNG and as AVIF
+            CHECK='
+                need gimp-console gs python3 bash
+                gimp-console --version
+                printf "%s\n" "from gi.repository import Gimp, Gio" \
+                    "image = Gimp.Image.new(16, 16, Gimp.ImageBaseType.RGB)" \
+                    "image.insert_layer(Gimp.Layer.new(image, \"red\", 16, 16, Gimp.ImageType.RGB_IMAGE, 100, Gimp.LayerMode.NORMAL), None, 0)" \
+                    "for name in (\"out.png\", \"out.avif\"): Gimp.file_save(Gimp.RunMode.NONINTERACTIVE, image, Gio.File.new_for_path(\"$PWD/\" + name), None)" > paint.py
+                gimp-console -i -d -f -s -n -c --batch-interpreter=python-fu-eval -b - --quit < paint.py > /dev/null 2>&1
+                test -s out.png && test -s out.avif && echo "painted out.png and out.avif"
+                python3 -c "import PIL, gi, pytest; print(\"Pillow\", PIL.__version__)"
+            '
+            ;;
+        libreoffice-alpine|libreoffice-debian)
+            RUN="exec"
+            # one page with a font of the image, embedded and not replaced
+            CHECK='
+                need soffice pdfinfo pdffonts fc-list python3 bash
+                soffice --version
+                printf "<html><body><p style=\"font-family: TeX Gyre Heros\">smoke</p></body></html>" > in.html
+                soffice --headless --convert-to pdf:writer_web_pdf_Export in.html > /dev/null 2>&1
+                pdfinfo in.pdf | grep "Pages: *1"
+                pdffonts in.pdf | grep -o TeXGyreHeros-Regular
+                for font in "C059" "DejaVu Sans Mono" "Lato" "Liberation Sans Narrow" "Nimbus Sans" "Noto Sans Mono" "Quicksand" "Tuffy"; do
+                    fc-list "$font" | grep -q . || { echo "missing font: $font"; exit 1; }
+                done
+                python3 -c "import PIL, pytest; print(\"Pillow\", PIL.__version__)"
+            '
+            ;;
         node-alpine|node-debian)
             RUN="exec"
             CHECK='
@@ -216,7 +247,7 @@ bpy.ops.render.render(write_still=True)
                 shellcheck lint.sh && echo "shellcheck $(shellcheck --version | sed -n "s/^version: //p"): lint.sh is clean"
             '
     case "$1" in
-        blender-*|fluidsynth-*|inkscape-*)
+        blender-*|fluidsynth-*|gimp-*|inkscape-*|libreoffice-*)
             CHECK+='
                 need ruff
                 printf "print(\"lint\")\n" > lint.py

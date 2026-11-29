@@ -37,10 +37,12 @@ version() {
         blender-*)       cmd='blender --version' ;;
         chromium-*)      cmd='chromium --version' ;;
         fluidsynth-*)    cmd='fluidsynth --version' ;;
+        gimp-*)          cmd='gimp-console --version' ;;
         godot-*)         cmd='godot --headless --version' ;;
         heaps-*)         cmd='echo "$HEAPS_VERSION"' ;;
         image-spinner)   cmd='cat /etc/alpine-release' ;;
         inkscape-*)      cmd='inkscape --version' ;;
+        libreoffice-*)   cmd='soffice --version' ;;
         node-*)          cmd='node --version | sed "s/v//g"' ;;
         wine-*)          cmd='wine --version' ;;
         x11-*)           cmd='apk list -I libx11 || dpkg-query -W libx11-6' ;;
