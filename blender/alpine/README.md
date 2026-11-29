@@ -20,7 +20,7 @@ Blender and FFmpeg on Alpine Linux, for rendering scenes and running Python scri
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Blender 5.1.2 (Alpine package, with Alpine's system Python) |
-| **Also included** | FFmpeg, Python 3 with `bpy`, NumPy, pytest and Requests, xterm, bash, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | FFmpeg, mimalloc, Python 3 with `bpy`, NumPy, pytest and Requests, xterm, bash, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `blender` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `5.1.2`, `5.1.2-YYYYMMDD` |
 
@@ -89,6 +89,8 @@ docker compose run --rm blender sh -c "blender -b scene.blend -o //render_#### -
 - There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - Alpine Linux uses musl instead of glibc, so binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) don't run here.
 - Blender uses Alpine's system Python, so `blender -b file.blend --python script.py` works.
+- `LD_PRELOAD` makes every program use the allocator of mimalloc, because Blender 5.1.2 often crashes in its PLY exporter with the one of musl. To run without it: `docker run -e LD_PRELOAD= ...`.
+- Alpine builds Blender without USD, so `bpy.ops.wm.usd_export` is missing, and OpenImageIO without WebP, so Blender can't write it: render a PNG and convert it with `ffmpeg -i render.png -c:v libwebp render.webp`.
 - `ffmpeg` is included for encoding rendered frames into video.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.
 

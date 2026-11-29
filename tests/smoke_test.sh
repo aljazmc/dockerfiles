@@ -79,7 +79,13 @@ smoke() {
             '
             if [ "$1" = blender-alpine ]; then
                 CHECK+='need xterm
-                python3 -c "import bpy, numpy, pytest; print(\"bpy, numpy and pytest\", pytest.__version__)"'
+                python3 -c "import bpy, numpy, pytest; print(\"bpy, numpy and pytest\", pytest.__version__)"
+                blender -b --factory-startup --python-exit-code 1 --python-expr "
+import bpy
+assert \"libmimalloc\" in open(\"/proc/self/maps\").read(), \"mimalloc is not loaded\"
+bpy.ops.wm.ply_export(filepath=\"$PWD/out.ply\")
+" > /dev/null
+                test -s out.ply && echo "mimalloc is loaded, exported out.ply"'
             fi
             if [ "$1" = blender-debian ]; then
                 # AVIF needs a libheif encoder plugin, which Debian packages separately

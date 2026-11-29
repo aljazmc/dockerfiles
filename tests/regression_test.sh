@@ -10,6 +10,7 @@
 #   the tags of an image without a version: tests/project_test.sh
 #   helpers run as commands by project.sh: tests/arguments_test.sh
 #   AVIF without a libheif encoder in blender-debian: tests/smoke_test.sh
+#   PLY crashes without mimalloc in blender-alpine: tests/smoke_test.sh
 # Not testable: 0a58aab removed a redundant `mkdir -p home`.
 #
 # Needs shellcheck for the first check, which is skipped without it.

@@ -20,6 +20,7 @@ runtimeDeps="
     ffmpeg
     findutils
     libpulse
+    mimalloc
     pipewire-alsa
     py3-blender
     py3-cattrs
@@ -59,6 +60,9 @@ addgroup -g 1000 "$USER"
 adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"
 echo "permit nopass :$USER as root" > /etc/doas.d/doas.conf
 EOF
+
+# Blender 5.1.2 often crashes in its PLY exporter with the allocator of musl
+ENV LD_PRELOAD=/usr/lib/libmimalloc.so.2
 
 USER $USER
 WORKDIR /home/$USER
