@@ -20,7 +20,7 @@ Node.js with Corepack for Yarn Berry and pnpm on Alpine Linux, for JavaScript pr
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), git, ShellCheck |
+| **Also included** | npm, Yarn (through Corepack), bash, git, ShellCheck |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `26.13.1`, `26.13.1-YYYYMMDD` |
 
@@ -75,6 +75,8 @@ docker-compose run --rm node sh -c "printenv"
 ## Notes
 
 - Not intended for production use.
+- It has no browser; [aljazmc/chromium-alpine](https://github.com/aljazmc/dockerfiles/tree/main/chromium/alpine) is this image with Chromium.
+- Alpine Linux uses musl instead of glibc, so the Node.js that `actions/setup-node` downloads doesn't run here; use the one of the image.
 
 ## Tags
 
