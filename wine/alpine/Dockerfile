@@ -11,6 +11,7 @@ RUN <<'EOF'
 runtimeDeps="
     ca-certificates
     doas
+    gcompat
     shellcheck
 "
 libraries="

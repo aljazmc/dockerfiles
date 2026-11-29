@@ -20,7 +20,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Inkscape 1.4.2 (Alpine package) |
-| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.4.2`, `1.4.2-YYYYMMDD` |
 
@@ -88,7 +88,7 @@ docker compose run --rm inkscape sh -c "inkscape drawing.svg --export-type=pdf"
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
 - There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
-- Alpine Linux uses musl instead of glibc, so binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) don't run here. Use Alpine packages or programs built on Alpine.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - Every bundled Python extension works, including the GTK based ones (`python3-gi`), plotter output (`pyserial`), web image import (`requests`), optimized SVG (`scour`) and the import/export helpers (`ghostscript`, `fig2dev`, `imagemagick`, `libwmf`, `rsvg-convert`).
 - `scour` is installed with `pip` because Alpine only packages it in the testing repository.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.

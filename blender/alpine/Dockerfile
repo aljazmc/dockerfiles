@@ -19,6 +19,7 @@ runtimeDeps="
     doas
     ffmpeg
     findutils
+    gcompat
     libpulse
     mimalloc
     pipewire-alsa

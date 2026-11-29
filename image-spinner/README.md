@@ -20,7 +20,7 @@ The Alpine Linux build tools, for building custom Alpine ISO images with `mkimag
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Alpine Linux 3.24.4 build tools: abuild, alpine-conf, `mkimage.sh` of the aports tree |
-| **Also included** | abuild, alpine-conf, git, GRUB, syslinux with `isohybrid` (amd64 only, Alpine has no other), mtools, squashfs-tools, xorriso, rsync, ShellCheck |
+| **Also included** | abuild, alpine-conf, git, GRUB, syslinux with `isohybrid` (amd64 only, Alpine has no other), mtools, squashfs-tools, xorriso, rsync, gcompat, ShellCheck |
 | **User** | `aljazmc` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.24.4`, `3.24.4-YYYYMMDD` |
 
@@ -81,6 +81,7 @@ docker compose run --rm spinner "sh aports/scripts/mkimage.sh --tag edge --outdi
 
 ## Notes
 
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - If `aports/README.md` doesn't exist, the aports repository is cloned into a temporary directory and then moved into `aports`. It comes from [Alpine's GitLab](https://gitlab.alpinelinux.org/alpine/aports), or, when GitLab refuses the machine, as it does GitHub's runners with HTTP 418, from [its mirror on GitHub](https://github.com/alpinelinux/aports). Set `APORTS_URL` to clone from other URLs, tried in turn: `docker run -e APORTS_URL="https://github.com/alpinelinux/aports.git" ...`.
 
 ## Tags

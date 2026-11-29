@@ -39,7 +39,7 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 
 | Image | Base | Software | Description |
 |---|---|---|---|
-| [actions-alpine](actions/alpine) | Alpine 3.24 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, gcompat, ShellCheck and Ruff. |
+| [actions-alpine](actions/alpine) | Alpine 3.24 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff. |
 | [actions-debian](actions/debian) | Debian 13 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff. |
 | [blender-alpine](blender/alpine) | Alpine 3.24 | Blender 5.1 | Alpine package of Blender using Alpine's system Python, with FFmpeg and pytest. |
 | [blender-debian](blender/debian) | Debian forky | Blender 5.2 | Debian forky (testing) package of Blender using the system Python, with FFmpeg and pytest. |
@@ -71,7 +71,7 @@ Every image includes [ShellCheck](https://www.shellcheck.net/) from its distribu
 
 ### Alpine or Debian?
 
-- **Alpine** images are smaller, but they use musl instead of glibc, so binaries built on glibc distributions (Debian, Ubuntu, Fedora, ...) don't run in them.
+- **Alpine** images are smaller, but they use musl instead of glibc. They all include `gcompat`, which lets simple binaries built on glibc distributions (Debian, Ubuntu, Fedora, ...) run in them, but not all: Node.js and Playwright's Chromium, for example, need Debian.
 - **Debian** images are larger, but they run glibc binaries and, where Debian's package is too old, take the package from Debian testing or ship the upstream build (for example Blender from Debian forky and Wine from WineHQ).
 
 ## Tags

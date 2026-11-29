@@ -18,6 +18,7 @@ runtimeDeps="
     ffmpeg
     findutils
     fluidsynth~$FLUIDSYNTH_VERSION
+    gcompat
     libpulse
     pipewire-alsa
     shellcheck

@@ -20,7 +20,7 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 |---|---|
 | **Base image** | `aljazmc/node-alpine:26.13.1` (Alpine 3.24) |
 | **Software** | Chromium 158.0.8127.36 (Alpine package) with SwiftShader |
-| **Also included** | Node.js 26.13.1 with Corepack, npm, Yarn (through Corepack), bash, git, ShellCheck, the FreeFont fonts |
+| **Also included** | Node.js 26.13.1 with Corepack, npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck, the FreeFont fonts |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `158.0.8127.36`, `158.0.8127.36-YYYYMMDD` (the version of Chromium) |
 
@@ -80,7 +80,7 @@ docker compose run --rm chromium yarn playwright test
 
 - Not intended for production use.
 - It is [aljazmc/node-alpine](https://github.com/aljazmc/dockerfiles/tree/main/node/alpine) with Chromium; Chromium and SwiftShader are the Alpine packages `chromium` and `chromium-swiftshader`.
-- The Chromium that Playwright downloads is built for glibc and fails most e2e tests on Alpine, which uses musl. Use the one of the image, as below.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine. The Chromium that Playwright downloads starts, but failed e2e tests; use the one of the image, as above.
 - The `Failed to connect to the bus` messages are harmless: there is no D-Bus in the container.
 - Chromium's sandbox needs privileges that containers don't have, so start it with `--no-sandbox`, which Playwright does by default, and only open pages you trust.
 

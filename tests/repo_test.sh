@@ -9,6 +9,7 @@
 #   - project.sh reads a version for every image, so none is tagged by date
 #     alone
 #   - the actions, Blender and FluidSynth images install FFmpeg
+#   - the images based on Alpine install gcompat
 #   - Dependabot updates the base image of every image and the GitHub
 #     Actions
 #   - .gitignore ignores no tracked file, keeps the files of a new image and
@@ -94,6 +95,18 @@ for dir in "${DIRS[@]}"; do
 done
 check "the actions, Blender and FluidSynth images install FFmpeg${noffmpeg[*]:+; not: ${noffmpeg[*]}}" \
     [ "${#noffmpeg[@]}" -eq 0 ]
+
+# gcompat, for binaries built with glibc, in the images whose last stage is
+# Alpine or one of this repository's Alpine images
+nogcompat=()
+for dir in "${DIRS[@]}"; do
+    grep -iE '^FROM[[:space:]]' "$dir/Dockerfile" | tail -n1 |
+        grep -qE '^FROM (alpine:|aljazmc/[a-z0-9]+-alpine:)' || continue
+    grep -qE '(^|[[:space:]])gcompat([[:space:]]|$)' "$dir/Dockerfile" ||
+        nogcompat+=("$dir")
+done
+check "the Alpine images install gcompat${nogcompat[*]:+; not: ${nogcompat[*]}}" \
+    [ "${#nogcompat[@]}" -eq 0 ]
 
 # .github/dependabot.yml: the docker directories, globs like "/*/alpine",
 # where * stands for one path segment, cover every image directory

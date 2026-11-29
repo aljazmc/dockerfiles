@@ -12,6 +12,7 @@ chromiumDeps="
     chromium
     chromium-swiftshader
     font-freefont
+    gcompat
 "
 apk upgrade --no-cache
 apk add --no-cache $chromiumDeps

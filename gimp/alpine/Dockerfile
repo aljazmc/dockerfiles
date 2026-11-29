@@ -17,6 +17,7 @@ runtimeDeps="
     doas
     findutils
     font-dejavu
+    gcompat
     ghostscript
     gimp~$GIMP_VERSION
     libheif-aom

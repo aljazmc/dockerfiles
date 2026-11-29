@@ -12,6 +12,7 @@ runtimeDeps="
     alpine-conf
     ca-certificates
     doas
+    gcompat
     git
     grub
     mtools

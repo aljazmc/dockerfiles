@@ -20,7 +20,7 @@ LibreOffice with fonts and Poppler on Alpine Linux, for converting documents wit
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | LibreOffice 25.8.7.3 (Alpine package) |
-| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `libreoffice` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `25.8.7.3`, `25.8.7.3-YYYYMMDD` |
 
@@ -74,7 +74,7 @@ docker compose run --rm libreoffice sh -c "soffice --headless --convert-to pdf l
 - The fonts are the files of the Debian packages (`/usr/share/fonts/debian`, licenses in `/usr/share/licenses/debian-fonts`), so text wraps as in aljazmc/libreoffice-debian. Alpine packages no TeX Gyre, Quicksand or Tuffy.
 - Give parallel conversions a profile of their own: `soffice -env:UserInstallation=file:///tmp/profile1 --headless ...`.
 - Java is not included, so features that need it, e.g. some of Base, are missing.
-- Alpine Linux uses musl instead of glibc, so binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) don't run here. Use Alpine packages or programs built on Alpine.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.
 
 ## Tags

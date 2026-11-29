@@ -19,6 +19,7 @@ runtimeDeps="
     fig2dev
     findutils
     font-dejavu
+    gcompat
     ghostscript
     imagemagick
     inkscape~$INKSCAPE_VERSION

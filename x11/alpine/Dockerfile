@@ -12,6 +12,7 @@ ENV LANG=C \
 RUN <<'EOF'
 runtimeDeps="
     doas
+    gcompat
     gtk+2.0
     libpulse
     pipewire-alsa

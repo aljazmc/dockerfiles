@@ -20,7 +20,7 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Alpine Linux, for renderi
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | FluidSynth 2.5.4 (Alpine package) |
-| **Also included** | TimGM6mb General MIDI soundfont (`/usr/share/soundfonts/default.sf2`, also in `$SOUNDFONT`), FFmpeg, Python 3 with NumPy, pytest and pip, bash, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | TimGM6mb General MIDI soundfont (`/usr/share/soundfonts/default.sf2`, also in `$SOUNDFONT`), FFmpeg, Python 3 with NumPy, pytest and pip, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `fluidsynth` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `2.5.4`, `2.5.4-YYYYMMDD` |
 
@@ -88,7 +88,7 @@ docker compose run --rm fluidsynth sh -c "fluidsynth -ni -F song.wav /usr/share/
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
 - There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
-- Alpine Linux uses musl instead of glibc, so binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) don't run here. Use Alpine packages or programs built on Alpine.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - The default General MIDI soundfont is `/usr/share/soundfonts/default.sf2` (TimGM6mb).
 - The `SOUNDFONT` environment variable points to the default soundfont (`/usr/share/soundfonts/default.sf2`). Override it with `-e SOUNDFONT=/path/to/soundfont.sf2`.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.

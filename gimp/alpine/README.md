@@ -20,7 +20,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | GIMP 3.2.4 (Alpine package) |
-| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, ShellCheck, Ruff 0.17.6 (pip); `$GIMP` names the console, `gimp-console` |
+| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip); `$GIMP` names the console, `gimp-console` |
 | **User** | `gimp` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.2.4`, `3.2.4-YYYYMMDD` |
 
@@ -70,7 +70,7 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 - Not intended for production use.
 - Alpine builds GIMP without some file formats: there is no PostScript (`ps`, `eps`), FITS, QOI or ASCII art (`txt`) plug-in, and no OpenEXR. aljazmc/gimp-debian has them all.
 - `gimp-console` is GIMP without a user interface; its Python plug-ins need the system Python with PyGObject, which is included.
-- Alpine Linux uses musl instead of glibc, so binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) don't run here. Use Alpine packages or programs built on Alpine.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.
 
 ## Tags

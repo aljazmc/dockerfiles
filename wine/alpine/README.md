@@ -20,7 +20,7 @@ The stable Wine release on Alpine Linux, for running 32-bit and 64-bit Windows a
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Wine 11.0 (Alpine package, stable release) |
-| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, ShellCheck |
+| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, ShellCheck |
 | **User** | `wine` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `11.0`, `11.0-YYYYMMDD` |
 
@@ -76,6 +76,7 @@ docker compose run --rm wine sh -c "printenv"
 
 ## Notes
 
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
 - There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).

@@ -69,10 +69,6 @@ smoke() {
                 ruff version
                 ffmpeg -hide_banner -version | head -n1
             '
-            if [ "$1" = actions-alpine ]; then
-                # for the glibc binaries that actions download, such as ruff
-                CHECK+='apk info -e gcompat'
-            fi
             ;;
         blender-alpine|blender-debian)
             RUN="exec"
@@ -240,6 +236,10 @@ bpy.ops.render.render(write_still=True)
             return 1
             ;;
     esac
+    # the Alpine images have gcompat, for binaries built with glibc
+    CHECK+='
+                if [ -f /etc/alpine-release ]; then apk info -e gcompat; fi
+            '
     # every image lints shell scripts, and the images with Python lint Python
     CHECK+='
                 need shellcheck

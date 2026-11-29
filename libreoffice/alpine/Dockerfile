@@ -54,6 +54,7 @@ runtimeDeps="
     doas
     findutils
     fontconfig
+    gcompat
     libreoffice-calc~$LIBREOFFICE_VERSION
     libreoffice-draw~$LIBREOFFICE_VERSION
     libreoffice-impress~$LIBREOFFICE_VERSION
