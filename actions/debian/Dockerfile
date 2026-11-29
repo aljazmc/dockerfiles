@@ -3,11 +3,18 @@ FROM debian:13.8
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG TARGETARCH \
+    COMPOSER_VERSION="2.11.3" \
     COREPACK_VERSION="0.36.0" \
     DEBIAN_FRONTEND=noninteractive \
     NODE_VERSION="26.13.1" \
+    PHPCS_VERSION="3.13.6" \
+    PHPSTAN_VERSION="2.3.7" \
+    PHPUNIT_VERSION="13.4.8" \
+    PHP_CS_FIXER_VERSION="3.95.32" \
+    PHP_VERSION="8.4" \
     RUFF_VERSION="0.17.6" \
-    USER=actions
+    USER=actions \
+    WPCS_VERSION="3.4.1"
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH="$PATH:/home/$USER:/home/$USER/.yarn/releases:/opt/hostedtoolcache/ruff/$RUFF_VERSION/x86_64"
@@ -25,6 +32,7 @@ runtimeDeps=(
     shellcheck
     sudo
     tar
+    unzip
     xz-utils
 )
 pythonDeps=(
@@ -36,6 +44,19 @@ pythonDeps=(
     python3-pytest
     python3-rtmidi
     python3-venv
+)
+phpDeps=(
+    "php$PHP_VERSION-bcmath"
+    "php$PHP_VERSION-cli"
+    "php$PHP_VERSION-curl"
+    "php$PHP_VERSION-gd"
+    "php$PHP_VERSION-intl"
+    "php$PHP_VERSION-mbstring"
+    "php$PHP_VERSION-mysql"
+    "php$PHP_VERSION-pcov"
+    "php$PHP_VERSION-sqlite3"
+    "php$PHP_VERSION-xml"
+    "php$PHP_VERSION-zip"
 )
 dockerDeps=(
     docker-ce
@@ -54,7 +75,7 @@ esac
 
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${pythonDeps[@]}"
+apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${pythonDeps[@]}" "${phpDeps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 
@@ -104,7 +125,43 @@ ln -s /usr/local/bin/node /usr/local/bin/nodejs
 rm "${NODE_TARBALL}" SHASUMS256.txt.asc SHASUMS256.txt
 rm -rf /tmp/*
 
+# Composer, and the PHP tools, each in a folder of its own as their dependencies
+# may conflict. Projects bring their own versions in vendor/bin with Composer.
+cd /tmp
+curl -fsSLO "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar"
+curl -fsSL "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar.sha256sum" | sha256sum -c -
+install -m 0755 composer.phar /usr/local/bin/composer
+rm composer.phar
+
+export COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_HOME=/tmp/composer
+tool() {
+    dir="/opt/php/$1"
+    shift
+    mkdir -p "$dir"
+    composer --working-dir="$dir" --no-interaction --quiet init --name=aljazmc/tool
+    composer --working-dir="$dir" --no-interaction config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+    composer --working-dir="$dir" --no-interaction --no-progress require --update-no-dev "$@"
+}
+tool phpunit "phpunit/phpunit:$PHPUNIT_VERSION"
+tool phpcs "squizlabs/php_codesniffer:$PHPCS_VERSION" "wp-coding-standards/wpcs:$WPCS_VERSION"
+tool php-cs-fixer "friendsofphp/php-cs-fixer:$PHP_CS_FIXER_VERSION"
+tool phpstan "phpstan/phpstan:$PHPSTAN_VERSION"
+for bin in phpcs/phpcs phpcs/phpcbf php-cs-fixer/php-cs-fixer phpstan/phpstan; do
+    ln -s "/opt/php/${bin%/*}/vendor/bin/${bin#*/}" /usr/local/bin/
+done
+# Without a phpunit.xml, PHPUnit keeps its result cache next to the script that was
+# started, where only root may write: have it in the working directory.
+cat > /usr/local/bin/phpunit <<'PHP'
+#!/usr/bin/env php
+<?php
+$_SERVER['PHP_SELF'] = getcwd() . '/.phpunit-launcher';
+require '/opt/php/phpunit/vendor/bin/phpunit';
+PHP
+chmod 0755 /usr/local/bin/phpunit
+rm -rf /tmp/*
+
 docker --version
+php --version
 node --version
 npm --version
 EOF

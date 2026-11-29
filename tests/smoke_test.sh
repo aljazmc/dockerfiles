@@ -68,6 +68,19 @@ smoke() {
                 shellcheck --version
                 ruff version
                 ffmpeg -hide_banner -version | head -n1
+                # the PHP tools, on a class and its test, with its coverage
+                need php composer phpunit phpcs phpcbf php-cs-fixer phpstan
+                php --version | head -n1
+                composer --version 2> /dev/null
+                mkdir src tests
+                printf "%s\n" "<?php" "" "namespace App;" "" "final class Sum" "{" "    public function add(int \$a, int \$b): int" "    {" "        return \$a + \$b;" "    }" "}" > src/Sum.php
+                printf "%s\n" "<?php" "require __DIR__ . \"/../src/Sum.php\";" "final class SumTest extends PHPUnit\\Framework\\TestCase {" "public function testAdd(): void { \$this->assertSame(5, (new App\\Sum())->add(2, 3)); } }" > tests/SumTest.php
+                phpunit --coverage-text --coverage-filter src tests | grep -E "OK|Lines: +100" | head -n2
+                phpunit --coverage-text --coverage-filter src tests > /dev/null
+                phpcs --standard=PSR12 src && echo "$(phpcs --version | cut -d" " -f1-3): clean"
+                phpcs -i | grep -o "WordPress-Core"
+                phpstan analyse --no-progress --no-ansi --level=max src 2> /dev/null | grep "No errors"
+                php-cs-fixer check --rules=@PSR12 src > /dev/null 2>&1 && echo "PHP CS Fixer: clean"
             '
             ;;
         blender-alpine|blender-debian)
