@@ -20,7 +20,7 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 |---|---|
 | **Base image** | `alpine:3.24.4` |
 | **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `actions` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.24.4`, `3.24.4-YYYYMMDD` (the Alpine Linux version) |
 
@@ -75,6 +75,7 @@ docker-compose run --rm node sh -c "printenv"
 ## Notes
 
 - Not intended for production use.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple glibc binaries that actions download run, such as Ruff (`astral-sh/ruff-action`), but not all of them: the Node.js of `actions/setup-node` doesn't; use the one of the image.
 
 ## Tags
 
