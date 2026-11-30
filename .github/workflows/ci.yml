@@ -86,7 +86,9 @@ jobs:
   # push, between the commit before it and the one pushed; in a pull
   # request, between its base and its head. Nothing is pushed.
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) has Docker 29.4.2, whose seccomp profile blocks
+    # socketcall, which 32-bit programs like Wine's need; fixed in 29.4.3
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:

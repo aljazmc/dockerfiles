@@ -7,7 +7,7 @@ The WineHQ development build on Debian, for running 32-bit and 64-bit Windows ap
 [![Version](https://img.shields.io/docker/v/aljazmc/wine-debian?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/wine-debian/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
-[![Wine: 11.22](https://img.shields.io/badge/Wine-11.22-800000?logo=wine&logoColor=white)](https://www.winehq.org/license)
+[![Wine: 11.23](https://img.shields.io/badge/Wine-11.23-800000?logo=wine&logoColor=white)](https://www.winehq.org/license)
 [![Wine license: LGPL-2.1-or-later](https://img.shields.io/badge/Wine%20license-LGPL--2.1--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -19,10 +19,10 @@ The WineHQ development build on Debian, for running 32-bit and 64-bit Windows ap
 | | |
 |---|---|
 | **Base image** | `debian:13.8` |
-| **Software** | Wine 11.22 (WineHQ `winehq-devel`) |
+| **Software** | Wine 11.23 (WineHQ `winehq-devel`) |
 | **Also included** | 32-bit and 64-bit Mesa, Vulkan and SDL2 libraries, GnuTLS, ShellCheck |
 | **User** | `wine` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
-| **Tags** | `latest`, `11.22`, `11.22-YYYYMMDD` |
+| **Tags** | `latest`, `11.23`, `11.23-YYYYMMDD` |
 
 ## Quick start
 
@@ -84,9 +84,9 @@ docker compose run --rm wine sh -c "printenv"
 ## Tags
 
 - `latest`: the newest build.
-- `11.22`: the Wine version in the image, e.g. `aljazmc/wine-debian:11.22`. Use it to stay on a known version.
-- `11.22-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.22-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Wine is the WineHQ development build (`winehq-devel`), pinned with `WINE_VERSION` in the Dockerfile (`winehq-devel=11.22~*`).
+- `11.23`: the Wine version in the image, e.g. `aljazmc/wine-debian:11.23`. Use it to stay on a known version.
+- `11.23-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.23-20261130`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- Wine is the WineHQ development build (`winehq-devel`), pinned with `WINE_VERSION` in the Dockerfile (`winehq-devel=11.23~*`).
 
 ## License
 

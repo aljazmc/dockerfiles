@@ -4,7 +4,7 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG DEBIAN_FRONTEND=noninteractive \
     USER=wine \
-    WINE_VERSION=11.22
+    WINE_VERSION=11.23
 
 ENV PATH="$PATH:/home/$USER"
 
@@ -60,7 +60,13 @@ libraries=(
 )
 wine=(
     "winehq-devel=$WINE_VERSION~*"
+    "wine-devel=$WINE_VERSION~*"
+    "wine-devel-i386:i386=$WINE_VERSION~*"
 )
+# on arm64 only the i386 packages can be installed
+if [ "$(dpkg --print-architecture)" = amd64 ]; then
+    wine+=("wine-devel-amd64=$WINE_VERSION~*")
+fi
 apt-get update
 apt-get upgrade -y
 apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${buildDeps[@]}"
