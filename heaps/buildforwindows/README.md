@@ -20,7 +20,7 @@ Haxe, Neko, the Windows build of HashLink, mingw-w64, NSIS and the Heaps game en
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink for Windows (x86_64), mingw-w64, NSIS, `bundle` and `makeexe`, ShellCheck |
+| **Also included** | Haxe, Neko, HashLink 1.16 for Windows (x86_64), mingw-w64, NSIS, `bundle` and `makeexe`, ShellCheck |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 
@@ -97,7 +97,7 @@ The commands expect a Heaps project in the current directory with a `compile.hxm
 -main Main
 ```
 
-The image contains the Windows build of HashLink (`hl.exe`, `libhl.dll`, `*.hdll`, `SDL3.dll`, `OpenAL32.dll`, `vcruntime140.dll`, import libraries and headers) in `$HASHLINK_WIN64` (`/usr/local/hashlink-win64`). It is the same HashLink version as the Haxe libraries (`hlsdl`, `hldx`, ...) installed in the container, so a project compiled in the container runs on Windows when all of these files are copied next to it.
+The image contains the Windows build of HashLink 1.16 (`hl.exe`, `libhl.dll`, `*.hdll`, `SDL3.dll`, `OpenAL32.dll`, `vcruntime140.dll`, import libraries and headers) in `$HASHLINK_WIN64` (`/usr/local/hashlink-win64`). It is the same HashLink version as the Haxe libraries (`hlsdl`, `hldx`, ...) installed in the container, so a project compiled in the container runs on Windows when all of these files are copied next to it. It is HashLink 1.16, the last 1.x release, and not a build of HashLink 2, because the C code Haxe 4.3 makes for HL/C (option 2 below) needs the `hl.h` of HashLink 1.
 
 ```
 ## the image contains this script as the `bundle` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforwindows/bundle)):

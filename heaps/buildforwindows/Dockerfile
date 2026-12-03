@@ -4,7 +4,10 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG DEBIAN_FRONTEND=noninteractive
 
-ENV HASHLINK_WIN64=/usr/local/hashlink-win64 \
+# HashLink 1.16, the last 1.x: the C code of HL/C from Haxe 4.3 needs its
+# hl.h, which HashLink 2 changed
+ENV HASHLINK_VERSION="1.16" \
+    HASHLINK_WIN64=/usr/local/hashlink-win64 \
     HEAPS_VERSION="2.1.0" \
     USER=heaps
 
@@ -43,14 +46,13 @@ apt-get install -y --no-install-recommends "${commonDeps[@]}" "${windowsDeps[@]}
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink
-git clone --depth 1 --branch latest https://github.com/HaxeFoundation/hashlink .
-HASHLINK_COMMIT="$(git rev-parse --short=7 HEAD)"
+git clone --depth 1 --branch "$HASHLINK_VERSION" https://github.com/HaxeFoundation/hashlink .
 rm -rf .git
 cd /tmp
-curl -fsSLO "https://github.com/HaxeFoundation/hashlink/releases/download/latest/hashlink-${HASHLINK_COMMIT}-win64.zip"
-unzip -q "hashlink-${HASHLINK_COMMIT}-win64.zip"
-mv "hashlink-${HASHLINK_COMMIT}-win64" "$HASHLINK_WIN64"
-rm "hashlink-${HASHLINK_COMMIT}-win64.zip"
+curl -fsSLO "https://github.com/HaxeFoundation/hashlink/releases/download/${HASHLINK_VERSION}/hashlink-${HASHLINK_VERSION}.0-win.zip"
+unzip -q "hashlink-${HASHLINK_VERSION}.0-win.zip"
+mv "hashlink-${HASHLINK_VERSION}.0-win" "$HASHLINK_WIN64"
+rm "hashlink-${HASHLINK_VERSION}.0-win.zip"
 EOT
 
 RUN <<EOT

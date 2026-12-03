@@ -20,7 +20,7 @@ Haxe, Neko, HashLink and the Heaps game engine, for compiling Heaps games and bu
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink (built from source), g++, SDL3, OpenAL, `bundle` and `makesh`, ShellCheck |
+| **Also included** | Haxe, Neko, HashLink 1.16 (built from source), g++, SDL3, OpenAL, `bundle` and `makesh`, ShellCheck |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 
@@ -129,8 +129,9 @@ A compiled `.hl` file needs the HashLink runtime (`hl`, `libhl.so`, `*.hdll`) an
 #!/bin/bash
 set -e
 
-HL_FILE="${1:-hello.hl}"
-NAME="$(basename "$HL_FILE" .hl)"
+# a .hl file of bytecode, run by hl, or an executable of HL/C
+INPUT="${1:-hello.hl}"
+NAME="$(basename "${INPUT%.hl}")"
 DIST="dist/$NAME"
 HDLLS=(fmt heaps openal sdl ui uv)
 BUNDLE_LIBS="libSDL3|libopenal|libpng16|libturbojpeg|libvorbis|libogg|libuv|libsndio|libdecor|libmbed|libsqlite3"
@@ -138,7 +139,18 @@ BUNDLE_LIBS="libSDL3|libopenal|libpng16|libturbojpeg|libvorbis|libogg|libuv|libs
 rm -rf "$DIST"
 mkdir -p "$DIST"
 
-cp "$HL_FILE" "$(command -v hl)" /usr/local/lib/libhl.so "$DIST"/
+case "$INPUT" in
+    *.hl)
+        cp "$INPUT" "$(command -v hl)" "$DIST"/
+        RUN="./hl $NAME.hl"
+        ;;
+    *)
+        [ -x "$INPUT" ] || { echo "ERROR: expected a .hl file or an executable"; exit 1; }
+        cp "$INPUT" "$DIST/$NAME.bin"
+        RUN="./$NAME.bin"
+        ;;
+esac
+cp /usr/local/lib/libhl.so "$DIST"/
 for HDLL in "${HDLLS[@]}"; do
     cp /usr/local/lib/"$HDLL".hdll "$DIST"/
 done
@@ -146,7 +158,7 @@ if [ -d res ]; then
     cp -r res "$DIST"/
 fi
 
-ldd "$DIST"/*.hdll \
+ldd "$DIST"/*.hdll "$DIST"/libhl.so \
     | awk '/=> \// {print $3}' \
     | grep -E "/($BUNDLE_LIBS)[^/]*$" \
     | sort -u \
@@ -156,21 +168,41 @@ cat <<EOF > "$DIST/$NAME"
 #!/bin/sh
 cd "\$(dirname "\$0")"
 export LD_LIBRARY_PATH="\$PWD\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
-exec ./hl $NAME.hl "\$@"
+exec $RUN "\$@"
 EOF
 chmod +x "$DIST/$NAME"
 
 tar -czf "dist/$NAME.tar.gz" -C dist "$NAME"
 
-## compile and bundle the project:
+## option 1: bundle HashLink bytecode, run by hl
 docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl"
 
-## the result is the `dist/hello` directory and the `dist/hello.tar.gz` archive. To run the game, extract the archive on the target machine and start the launcher:
+## option 2: bundle a native executable (HL/C, compiled with gcc)
+
+## Save this as `compile-hlc.hxml`:
+-cp src
+-lib format
+-lib heaps
+-lib hlsdl
+-hl out/main.c
+-main Main
+
+## Compile the generated C code to `hello` and bundle it:
+docker compose run --rm heaps '
+haxe compile-hlc.hxml &&
+gcc -O2 -std=c11 -I out out/main.c -o hello \
+    -lhl -L/usr/local/lib -l:fmt.hdll -l:heaps.hdll -l:openal.hdll -l:sdl.hdll -l:ui.hdll -l:uv.hdll \
+    -luv -lm &&
+bundle hello
+'
+
+## both options make the `dist/hello` directory and the `dist/hello.tar.gz` archive. To run the game, extract the archive on the target machine and start the launcher:
 tar -xzf hello.tar.gz
 ./hello/hello
 ```
 
 ### Notes
+- `bundle` takes a `.hl` file, which the launcher runs with `hl`, or an executable of HL/C, which it runs as `<name>.bin`. HL/C needs HashLink 1, which is why the image has HashLink 1.16, the last 1.x release: the C code Haxe 4.3 makes doesn't compile with the `hl.h` of HashLink 2.
 - `HDLLS` lists the HashLink libraries that are copied. Add `ssl`, `sqlite` or `mysql` if the project uses them. Their dependencies are picked up automatically. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle .`), edit it and run `./bundle` instead.
 - `BUNDLE_LIBS` lists the libraries that are copied from the image. Everything else, such as glibc, X11, Wayland, GPU drivers, ALSA, PulseAudio and PipeWire, is expected on the target machine.
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.

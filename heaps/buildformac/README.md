@@ -169,6 +169,7 @@ The result is the `dist/hello.app` bundle and the `dist/hello-macos.zip` archive
 - The HashLink JIT only exists for x86_64. On Apple Silicon the game runs through Rosetta 2 (macOS asks to install it the first time).
 - HashLink's macOS `openal.hdll` lacks the EFX functions (`alGenEffects`, `alGenFilters`, ... 33 in all), which Heaps' OpenAL driver calls, so a game compiled with `-lib hlopenal` stops at its start with `Failed to load function openal@...`. Leave `-lib hlopenal` out of the macOS `.hxml` (the game has no sound then) until HashLink's macOS build has them.
 - Only HashLink bytecode can be bundled. A native HL/C build for macOS needs the Apple SDK and its compiler, which can't be shipped in this image.
+- The image has HashLink's latest build (`latest`), not 1.16 like `heaps-buildforlinux` and `heaps-buildforwindows`: HashLink publishes no macOS build of its 1.x releases. Bytecode compiled with this image runs with its `hl`; compile the macOS build of a game in this image, not in the others.
 - The bundle isn't signed or notarized. macOS blocks apps downloaded from the internet, so right click `hello.app` and choose "Open", or remove the quarantine flag with `xattr -dr com.apple.quarantine hello.app`.
 - Change `com.example.$NAME` in `Info.plist` to your own bundle identifier.
 
