@@ -167,6 +167,7 @@ The result is the `dist/hello.app` bundle and the `dist/hello-macos.zip` archive
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.
 - `hl` reads the `.hl` file from the current directory, so `launcher` changes to `Contents/MacOS` before it starts the game.
 - The HashLink JIT only exists for x86_64. On Apple Silicon the game runs through Rosetta 2 (macOS asks to install it the first time).
+- HashLink's macOS `openal.hdll` lacks the EFX functions (`alGenEffects`, `alGenFilters`, ... 33 in all), which Heaps' OpenAL driver calls, so a game compiled with `-lib hlopenal` stops at its start with `Failed to load function openal@...`. Leave `-lib hlopenal` out of the macOS `.hxml` (the game has no sound then) until HashLink's macOS build has them.
 - Only HashLink bytecode can be bundled. A native HL/C build for macOS needs the Apple SDK and its compiler, which can't be shipped in this image.
 - The bundle isn't signed or notarized. macOS blocks apps downloaded from the internet, so right click `hello.app` and choose "Open", or remove the quarantine flag with `xattr -dr com.apple.quarantine hello.app`.
 - Change `com.example.$NAME` in `Info.plist` to your own bundle identifier.

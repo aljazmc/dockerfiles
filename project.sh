@@ -52,6 +52,15 @@ version() {
         grep -oE '[0-9]+(\.[0-9]+)+' | head -n1
 }
 
+## the platforms an image is built for, e.g. "linux/amd64" for
+## heaps-buildforlinux: the "# platforms:" line of its Dockerfile, for an image
+## whose software exists for one of them only; both without one
+platforms() {
+    local line
+    line=$(sed -n 's/^# platforms: *//p' "$1/Dockerfile" | head -n1)
+    echo "${line:-linux/amd64,linux/arm64}"
+}
+
 clean() {
 
 for dir in $DIRS; do
@@ -90,7 +99,7 @@ done
 ## e.g. "./project.sh publish x11-alpine"; CI runs it for one image per job
 publish() {
 
-local images=() image dir tag tags date
+local images=() image dir platform tag tags date
 failed=()
 
 if [ "$#" -gt 0 ]; then
@@ -108,6 +117,7 @@ date=$(date -u +%Y%m%d)
 for image in "${images[@]}"; do
 
     dir=$(image_dir "$image")
+    [ -z "$dir" ] || platform=$(platforms "$dir")
 
     ## only push images that build and pass their smoke test; the native
     ## build is loaded, so the smoke test checks it and not an older image
@@ -116,7 +126,7 @@ for image in "${images[@]}"; do
         echo "aljazmc/$image: no directory with a Dockerfile, not pushing"
         failed+=("$image")
         continue
-    elif ! (cd "$dir" && docker buildx build --platform linux/amd64,linux/arm64 -t "aljazmc/$image" . ); then
+    elif ! (cd "$dir" && docker buildx build --platform "$platform" -t "aljazmc/$image" . ); then
         echo "aljazmc/$image: build failed, not pushing"
         failed+=("$image")
     elif ! (cd "$dir" && docker buildx build --load -t "aljazmc/$image" . ); then
@@ -135,7 +145,7 @@ for image in "${images[@]}"; do
             tags+=(-t "aljazmc/$image:$date")
         fi
         ## same build as above, from the cache, pushed with all its tags
-        if ! (cd "$dir" && docker buildx build --platform linux/amd64,linux/arm64 --push "${tags[@]}" .); then
+        if ! (cd "$dir" && docker buildx build --platform "$platform" --push "${tags[@]}" .); then
             echo "aljazmc/$image: push failed"
             failed+=("$image")
         fi

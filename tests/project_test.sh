@@ -88,9 +88,11 @@ DATE=$(date -u +%Y%m%d)
 mapfile -t DIRS < <(git ls-files '*Dockerfile' | xargs -n1 dirname | sort)
 failures=0
 
-# Every directory with a Dockerfile, built as aljazmc/<dir with / -> ->.
+# Every directory with a Dockerfile, built as aljazmc/<dir with / -> -> for
+# the platforms of its "# platforms:" line, or for amd64 and arm64.
 for dir in "${DIRS[@]}"; do
-    echo "$dir buildx build --platform linux/amd64,linux/arm64 -t aljazmc/${dir//\//-} ."
+    platforms=$(sed -n 's/^# platforms: *//p' "$dir/Dockerfile" | head -n1)
+    echo "$dir buildx build --platform ${platforms:-linux/amd64,linux/arm64} -t aljazmc/${dir//\//-} ."
 done > "$TMP/expected"
 { grep -- "--platform" "$TMP/builds" || true; } | sort > "$TMP/actual"
 if diff -u "$TMP/expected" "$TMP/actual"; then

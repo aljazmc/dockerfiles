@@ -1,3 +1,8 @@
+# platforms: linux/amd64
+# HashLink's JIT, the hl that runs bytecode, only exists for x86-64; on arm64
+# its Makefile skips hl. Docker Desktop on Apple silicon runs this image with
+# Rosetta, and the games it builds are for x86-64 anyway
+
 FROM debian:13.8
 
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
@@ -54,6 +59,8 @@ git clone --depth 1 --branch latest https://github.com/HaxeFoundation/hashlink .
 make
 make install
 ldconfig
+# fail here rather than publish an image without the runtime
+command -v hl
 make clean
 rm -rf .git
 EOT

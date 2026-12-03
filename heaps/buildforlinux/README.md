@@ -5,7 +5,7 @@ Haxe, Neko, HashLink and the Heaps game engine, for compiling Heaps games and bu
 [![Docker pulls](https://img.shields.io/docker/pulls/aljazmc/heaps-buildforlinux?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/heaps-buildforlinux)
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/heaps-buildforlinux/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/heaps-buildforlinux/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/heaps-buildforlinux?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/heaps-buildforlinux/tags)
-[![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
+[![platforms: amd64](https://img.shields.io/badge/platforms-amd64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
 [![Heaps: 2.1.0](https://img.shields.io/badge/Heaps-2.1.0-f68712?logo=haxe&logoColor=white)](https://github.com/HeapsIO/heaps/blob/master/LICENSE)
 [![Heaps license: MIT](https://img.shields.io/badge/Heaps%20license-MIT-blue)](#license)
@@ -23,6 +23,10 @@ Haxe, Neko, HashLink and the Heaps game engine, for compiling Heaps games and bu
 | **Also included** | Haxe, Neko, HashLink (built from source), g++, SDL3, OpenAL, `bundle` and `makesh`, ShellCheck |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
+
+## Apple silicon and other arm64 machines
+
+The image is for `linux/amd64` only. HashLink's JIT, the `hl` that runs the bytecode, exists for x86-64 only, so HashLink's build leaves it out on arm64, and the games the image builds are for x86-64 anyway. On a Mac with Apple silicon, Docker Desktop runs the image with Rosetta; the commands below pass `--platform linux/amd64` so that Docker picks it there, rather than an older `arm64` image without `hl`, which stops with `hl: command not found`.
 
 ## Quick start
 
@@ -52,13 +56,13 @@ EOF
 
 ```sh
 # the first start installs Heaps and its libraries with haxelib, into ~/haxelib
-docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "haxe --version && haxelib list heaps"
+docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "haxe --version && haxelib list heaps"
 
 # compile the project of the current directory to hello.hl
-docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "haxe compile.hxml"
+docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "haxe compile.hxml"
 
 # bundle it with HashLink and its libraries: dist/hello and dist/hello.tar.gz
-docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "bundle hello.hl"
+docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "bundle hello.hl"
 ```
 
 <!-- quickstart check
@@ -77,6 +81,7 @@ The container user needs the host's `render`, `video` and `audio` groups to use 
 services:
     heaps:
         image: aljazmc/heaps-buildforlinux
+        platform: linux/amd64
         working_dir: /home/heaps
         user: heaps
         environment:
@@ -169,7 +174,7 @@ tar -xzf hello.tar.gz
 - `HDLLS` lists the HashLink libraries that are copied. Add `ssl`, `sqlite` or `mysql` if the project uses them. Their dependencies are picked up automatically. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle .`), edit it and run `./bundle` instead.
 - `BUNDLE_LIBS` lists the libraries that are copied from the image. Everything else, such as glibc, X11, Wayland, GPU drivers, ALSA, PulseAudio and PipeWire, is expected on the target machine.
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.
-- The libraries come from Debian 13 (trixie), so the target machine needs glibc 2.41 or newer (e.g. Debian 13, Ubuntu 25.04, Fedora 42 or newer) and an X11 or Wayland desktop.
+- The libraries come from Debian 13 (trixie), so the target machine needs glibc 2.38 or newer (e.g. Ubuntu 24.04, Debian 13, Fedora 39 or newer; not Debian 12 or Ubuntu 22.04) and an X11 or Wayland desktop. `objdump -T dist/hello/* | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n1` shows the version a bundle needs.
 - The launcher sets `LD_LIBRARY_PATH` to its own directory, so the bundled libraries are used instead of the system ones.
 
 ## How to make a self-extracting .sh archive
@@ -209,7 +214,7 @@ The result is `dist/hello.sh`. Copy it to the target machine and start it with `
 ### Notes
 - Usage: `makesh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
 - The game is extracted on every start. If `/tmp` is mounted with `noexec`, point `TMPDIR` to another directory: `TMPDIR=~/.cache ./hello.sh`.
-- The requirements of the bundle (glibc 2.41 or newer, X11 or Wayland desktop) apply to the `.sh` archive too.
+- The requirements of the bundle (glibc 2.38 or newer, X11 or Wayland desktop) apply to the `.sh` archive too.
 - The game runs from a temporary directory that is removed when it exits, so write files that should persist, like saved games, to the user's data directory (`$XDG_DATA_HOME`, by default `~/.local/share`). `hxd.Save` writes to the working directory by default.
 
 ## Tags
