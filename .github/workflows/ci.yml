@@ -54,7 +54,7 @@ jobs:
         run: ./project.sh coverage
 
       - name: Keep the coverage report
-        if: always()
+        if: ${{ always() && !env.ACT }}
         uses: actions/upload-artifact@v7
         with:
           name: coverage
