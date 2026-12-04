@@ -2,7 +2,8 @@
 #
 # Test for `project.sh coverage`, with docker stubbed out. It runs project.sh
 # on a temporary directory, with DOCKERFILES_DIR, and checks that
-#   - it runs tests/coverage.sh once, in the kcov image pinned by digest
+#   - it runs tests/coverage.sh once, as root, in aljazmc/actions-debian
+#     pinned by tag and digest
 #   - the repository is mounted read-only, and coverage/ next to project.sh
 #     writable, where the report goes
 #   - the job summary of GitHub Actions is passed into the container only
@@ -37,12 +38,12 @@ kcov=$(sed -nE 's/^KCOV=(.*)$/\1/p' "$ROOT/project.sh")
 coverage
 runs_once() {
     [ "$(grep -c '^CALL ' "$TMP/calls")" -eq 1 ] &&
-        grep -qF -- "--entrypoint bash $kcov tests/coverage.sh --in-container /coverage" "$TMP/calls" &&
+        grep -qF -- "--user root --entrypoint bash $kcov tests/coverage.sh --in-container /coverage" "$TMP/calls" &&
         grep -qF -- "-e OWNER=$(id -u):$(id -g)" "$TMP/calls"
 }
-check "runs tests/coverage.sh once in the pinned kcov image" runs_once
-pinned_by_digest() { [[ "$kcov" == kcov/kcov@sha256:* ]]; }
-check "pins kcov by digest" pinned_by_digest
+check "runs tests/coverage.sh once, as root, in the pinned image" runs_once
+pinned_by_digest() { [[ "$kcov" == aljazmc/actions-debian:*@sha256:* ]]; }
+check "pins aljazmc/actions-debian by tag and digest" pinned_by_digest
 check "mounts the repository read-only" \
     grep -qF -- "-v $TMP/work:/src:ro" "$TMP/calls"
 report_next_to_project() {

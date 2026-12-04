@@ -35,6 +35,7 @@ trap 'rm -f "$LOG"' EXIT
 
 # Shared by every check: helpers, plus what all images promise (a uid 1000
 # user that can become root without a password).
+# kcov-skip-start: the checks run in the containers
 PRELUDE='
 set -e
 need() { for c in "$@"; do command -v "$c" > /dev/null || { echo "missing command: $c"; exit 1; }; done; }
@@ -42,6 +43,7 @@ need() { for c in "$@"; do command -v "$c" > /dev/null || { echo "missing comman
 if command -v doas > /dev/null; then doas true; else sudo -n true; fi
 cd "$(mktemp -d)"
 '
+# kcov-skip-end
 
 # A one-note MIDI file, written with octal escapes so any printf can do it.
 MIDI='printf "MThd\000\000\000\006\000\000\000\001\000\140MTrk\000\000\000\014\000\220\074\100\140\200\074\100\000\377\057\000" > note.mid'
@@ -56,6 +58,7 @@ HAXE_MAIN='printf "class Main { static function main() trace(\"smoke ok\"); }\n"
 #   exec     entrypoint ends in exec "$@", so run it as: sh -c CHECK
 #   string   entrypoint runs its arguments as one shell string: CHECK
 #   bypass   skip the entrypoint (it needs network to set up): sh -c CHECK
+# kcov-skip-start: the checks run in the containers
 smoke() {
     case "$1" in
         actions-alpine|actions-debian)
@@ -269,6 +272,7 @@ bpy.ops.render.render(write_still=True)
             ;;
     esac
 }
+# kcov-skip-end
 
 mapfile -t DIRS < <(find . -name Dockerfile -not -path './.git/*' -exec dirname {} \; | sed 's/^\.\///' | sort)
 

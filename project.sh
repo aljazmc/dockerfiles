@@ -10,8 +10,9 @@ DIRS=$(find . -name Dockerfile -not -path './.git/*' -exec dirname {} \; | sed '
 ## the Trivy image of scan and lint, pinned
 TRIVY=aquasec/trivy:0.76.2
 
-## the kcov image of coverage, pinned by digest: kcov v44 on Debian 12
-KCOV=kcov/kcov@sha256:481289ae32e55e5b733019515acd10948a4f76dfed381765577db909664fc603
+## the image of coverage, pinned by tag and digest: Debian 13, where
+## tests/coverage.sh installs kcov from the packages of Debian
+KCOV=aljazmc/actions-debian:13.8-20261130@sha256:36baeabb09810cd38130966c32c70a68b5c9de875d93a24db38bbf57cd44f650
 
 ## image name is the directory path with "/" replaced by "-"
 image_name() {
@@ -308,8 +309,8 @@ done
 }
 
 ## how much of project.sh and tests/smoke_test.sh the tests that need no
-## images run, measured with kcov from its Docker image, so nothing has to be
-## installed; writes the report to coverage/index.html and prints a summary,
+## images run, measured with kcov in aljazmc/actions-debian, so nothing has to
+## be installed; writes the report to coverage/index.html and prints a summary,
 ## and exits 1 if a test fails; see tests/coverage.sh
 coverage() {
 
@@ -327,6 +328,7 @@ docker run --rm \
     -e OWNER="$(id -u):$(id -g)" \
     "${summary[@]}" \
     -w /src \
+    --user root \
     --entrypoint bash \
     "$KCOV" tests/coverage.sh --in-container /coverage
 

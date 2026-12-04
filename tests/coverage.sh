@@ -7,12 +7,13 @@
 # cobertura.xml and coverage.json next to it. With GITHUB_STEP_SUMMARY set,
 # as in CI, the table goes to the job summary too.
 #
-# Needs kcov; `./project.sh coverage` runs it in the pinned kcov image, so
+# Needs kcov; `./project.sh coverage` runs it in aljazmc/actions-debian, so
 # nothing has to be installed. Exits 1 if a test fails.
 #
 # Usage: tests/coverage.sh [--in-container] [output directory, default coverage]
-#   --in-container  as ./project.sh coverage runs it in the kcov image: first
-#                   install git and shellcheck, which the tests need, and in
+#   --in-container  as ./project.sh coverage runs it in aljazmc/actions-debian:
+#                   first install kcov, and git and shellcheck, which the
+#                   tests need, and in
 #                   the end give the report to OWNER, the caller's uid:gid
 
 set -uo pipefail
@@ -24,7 +25,7 @@ OUT=${1:-$ROOT/coverage}
 
 if [ "$CONTAINER" = yes ]; then
     apt-get update -qq > /dev/null &&
-        apt-get install -y -qq --no-install-recommends git shellcheck > /dev/null 2>&1
+        apt-get install -y -qq --no-install-recommends git kcov shellcheck > /dev/null 2>&1
     git config --global --add safe.directory "$ROOT"
 fi
 INCLUDE="$ROOT/project.sh,$ROOT/tests/smoke_test.sh"
@@ -42,7 +43,9 @@ for test in "$ROOT"/tests/*_test.sh; do
     name=$(basename "$test" .sh)
     [ "$name" = smoke_test ] && continue
     # kcov traces bash with xtrace, so keep the test's output in a log
-    if kcov --include-path="$INCLUDE" "$OUT/runs/$name" "$test" > "$OUT/runs/$name.log" 2>&1; then
+    # the checks of tests/smoke_test.sh are strings of shell code that run in
+    # the containers, where kcov can't follow; smoke_cases_test.sh parses them
+    if kcov --include-path="$INCLUDE" --exclude-region=kcov-skip-start:kcov-skip-end "$OUT/runs/$name" "$test" > "$OUT/runs/$name.log" 2>&1; then
         echo "PASS: $name ($(grep -c '^PASS' "$OUT/runs/$name.log") checks)"
     else
         echo "FAIL: $name"
@@ -52,7 +55,7 @@ for test in "$ROOT"/tests/*_test.sh; do
     runs+=("$OUT/runs/$name")
 done
 
-kcov --merge "$OUT/merged" "${runs[@]}" > /dev/null
+kcov --exclude-region=kcov-skip-start:kcov-skip-end --merge "$OUT/merged" "${runs[@]}" > /dev/null
 # the merged report, with its data, at the top of the output directory
 cp -r "$OUT/merged/kcov-merged/." "$OUT/"
 cp -r "$OUT/merged/data" "$OUT/"
