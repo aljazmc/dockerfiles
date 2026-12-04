@@ -22,8 +22,8 @@
 REPO="$TMP/repo"
 mkdir -p "$REPO"
 cd "$REPO" || exit 1
-git init -q
 git() { command git -c user.name=test -c user.email=test@example.invalid "$@"; }
+git init -q
 
 # commit <message>: commit everything, print the commit
 commit() {
