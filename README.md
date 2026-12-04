@@ -261,7 +261,7 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 ./project.sh scan [image...]    # write SBOMs and list HIGH and CRITICAL vulnerabilities
 ./project.sh changed main HEAD  # list the images whose directory changed between two commits
 ./project.sh lint               # check every Dockerfile for HIGH and CRITICAL misconfigurations
-./project.sh coverage           # measure how much of project.sh the tests run, in coverage/
+./project.sh coverage           # measure how much of project.sh and tests/smoke_test.sh the tests run, in coverage/
 ./project.sh notes              # write release notes for the commits since the last tag
 
 tests/smoke_test.sh             # build every image and check that its tools run
@@ -279,6 +279,10 @@ tests/quickstart_test.sh        # test tests/quickstart.sh with docker stubbed o
 tests/quickstart.sh             # run the quick start of README.md with the images from Docker Hub
 tests/quickstart.sh x11-alpine  # run the quick start of an image's README
 ```
+
+`coverage` runs the tests under kcov from Debian's packages, in `aljazmc/actions-debian` pinned by tag and digest, so nothing has to be installed. The checks of `tests/smoke_test.sh` are shell code for the containers, between `kcov-skip-start` and `kcov-skip-end`: kcov can't follow them there, and `tests/smoke_cases_test.sh` parses every one of them instead.
+
+`gh act --trust-project-actrc` runs the CI workflow on localhost, with the settings of `.actrc`: every job in `aljazmc/actions-debian`, as root, so it may use the Docker socket. Without `--trust-project-actrc`, act ignores the container options of a project's `.actrc`.
 
 `publish` only pushes an image after it has been built and has passed its smoke test. It tags the image `latest`, with the version reported by the software in the image and with that version plus the build date (UTC). Every image is built for `linux/amd64` and `linux/arm64`, unless a `# platforms:` line of its Dockerfile names others: `heaps-buildforlinux` is for `linux/amd64` only, as HashLink's `hl` exists for x86-64 only. CI runs `shellcheck` on every shell script and every test except `tests/smoke_test.sh` on every push to `main` and every pull request. It measures the coverage of `project.sh` and `tests/smoke_test.sh` by those tests with `./project.sh coverage`, which runs them under [kcov](https://github.com/SimonKagstrom/kcov) from its Docker image, writes the table to the job summary and keeps the HTML report as an artifact. It checks every Dockerfile for misconfigurations with `./project.sh lint`, which needs no image and takes seconds, and builds and smoke-tests the images whose directory the push or pull request changed, found with `./project.sh changed`. It scans those images with `IGNORE_UNFIXED=1 FAIL_ON=CRITICAL ./project.sh scan`, so a `CRITICAL` vulnerability with a fix fails the job, and keeps their SBOMs as an artifact of the run. It runs the quick starts of the READMEs of those images, with the images it just built, and the quick start of this README with the images from Docker Hub, with `tests/quickstart.sh`, so the documented commands keep working. It pushes nothing; a change outside the image directories builds no image. The tests need only bash and git, and `shellcheck` for `tests/regression_test.sh`.
 
