@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   shellcheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -25,7 +25,7 @@ jobs:
             xargs -0 -t shellcheck
 
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -46,7 +46,7 @@ jobs:
   # tests/smoke_test.sh they run, in the job summary, with the HTML report
   # kept as an artifact. A failing test fails it too.
   coverage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -65,7 +65,7 @@ jobs:
   # check that it works as written; the build job does the same for the
   # README of every image it builds.
   quickstart:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -75,7 +75,7 @@ jobs:
   # Checks every Dockerfile for misconfigurations with Trivy, without
   # building an image, so it takes seconds; fails on HIGH or CRITICAL.
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -86,7 +86,7 @@ jobs:
   # push, between the commit before it and the one pushed; in a pull
   # request, between its base and its head. Nothing is pushed.
   build:
-    # ubuntu-latest (26.04) has Docker 29.4.2, whose seccomp profile blocks
+    # ubuntu-26.04 has Docker 29.4.2, whose seccomp profile blocks
     # socketcall, which 32-bit programs like Wine's need; fixed in 29.4.3
     runs-on: ubuntu-24.04
     steps:

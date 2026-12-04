@@ -39,7 +39,7 @@ concurrency:
 
 jobs:
   images:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     outputs:
       matrix: ${{ steps.images.outputs.matrix }}
     steps:
@@ -96,7 +96,7 @@ jobs:
   publish:
     needs: images
     if: needs.images.outputs.matrix != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       # one image failing doesn't stop the others
       fail-fast: false
