@@ -7,7 +7,7 @@ LibreOffice with fonts and Poppler on Debian, for converting documents without a
 [![Version](https://img.shields.io/docker/v/aljazmc/libreoffice-debian?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/libreoffice-debian/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
-[![LibreOffice: 25.2.3.2](https://img.shields.io/badge/LibreOffice-25.2.3.2-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/about-us/licenses/)
+[![LibreOffice: 26.8.3.1](https://img.shields.io/badge/LibreOffice-26.8.3.1-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/about-us/licenses/)
 [![LibreOffice license: MPL-2.0](https://img.shields.io/badge/LibreOffice%20license-MPL--2.0-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -19,10 +19,10 @@ LibreOffice with fonts and Poppler on Debian, for converting documents without a
 | | |
 |---|---|
 | **Base image** | `debian:13.8` |
-| **Software** | LibreOffice 25.2.3.2 (Debian package) |
+| **Software** | LibreOffice 26.8.3.1 (Debian package) |
 | **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `libreoffice` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
-| **Tags** | `latest`, `25.2.3.2`, `25.2.3.2-YYYYMMDD` |
+| **Tags** | `latest`, `26.8.3.1`, `26.8.3.1-YYYYMMDD` |
 
 ## Quick start
 
@@ -77,9 +77,9 @@ docker compose run --rm libreoffice sh -c "soffice --headless --convert-to pdf l
 ## Tags
 
 - `latest`: the newest build.
-- `25.2.3.2`: the LibreOffice version in the image, e.g. `aljazmc/libreoffice-debian:25.2.3.2`. Use it to stay on a known version.
-- `25.2.3.2-YYYYMMDD`: the same version, built on that date (UTC), e.g. `25.2.3.2-20261129`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- LibreOffice is the Debian `libreoffice-writer` package, pinned with `LIBREOFFICE_VERSION` in the Dockerfile (`25.2.3`).
+- `26.8.3.1`: the LibreOffice version in the image, e.g. `aljazmc/libreoffice-debian:26.8.3.1`. Use it to stay on a known version.
+- `26.8.3.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.8.3.1-20261207`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- LibreOffice is the Debian `libreoffice-writer` package, pinned with `LIBREOFFICE_VERSION` in the Dockerfile (`26.8.3`).
 
 ## License
 

@@ -3,7 +3,7 @@ FROM debian:13.8
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG DEBIAN_FRONTEND=noninteractive \
-    LIBREOFFICE_VERSION=25.2.3 \
+    LIBREOFFICE_VERSION=26.8.3 \
     RUFF_VERSION=0.17.6 \
     USER=libreoffice
 
