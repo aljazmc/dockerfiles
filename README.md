@@ -6,7 +6,7 @@
 [![Docker pulls](https://img.shields.io/badge/pulls-23%2C000%2B-2496ed?logo=docker&logoColor=white)](https://hub.docker.com/u/aljazmc)
 [![Platforms: amd64 and arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](#building-and-testing)
 [![Alpine 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://alpinelinux.org/)
-[![Debian 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://www.debian.org/)
+[![Debian 13.8.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://www.debian.org/)
 [![Trivy: scanned in CI](https://img.shields.io/badge/Trivy-scanned%20in%20CI-1904da?logo=trivy&logoColor=white)](#sbom-and-vulnerability-scanning)
 [![SBOM: CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX-1a4d7a?logo=owasp&logoColor=white)](#sbom-and-vulnerability-scanning)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025e8c?logo=dependabot&logoColor=white)](.github/dependabot.yml)
@@ -40,32 +40,32 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | Image | Base | Software | Description |
 |---|---|---|---|
 | [actions-alpine](actions/alpine) | Alpine 3.24 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and PHP 8.4 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan. |
-| [actions-debian](actions/debian) | Debian 13 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and PHP 8.4 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan. |
+| [actions-debian](actions/debian) | Debian 13.8 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and PHP 8.4 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan. |
 | [blender-alpine](blender/alpine) | Alpine 3.24 | Blender 5.1 | Alpine package of Blender using Alpine's system Python, with FFmpeg and pytest. |
 | [blender-debian](blender/debian) | Debian forky | Blender 5.2 | Debian forky (testing) package of Blender using the system Python, with FFmpeg and pytest. |
 | [chromium-alpine](chromium/alpine) | Alpine 3.24 | Chromium 158 | node-alpine with Alpine's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |
-| [chromium-debian](chromium/debian) | Debian 13 | Chromium 156 | node-debian with Debian's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |
+| [chromium-debian](chromium/debian) | Debian 13.8 | Chromium 156 | node-debian with Debian's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |
 | [fluidsynth-alpine](fluidsynth/alpine) | Alpine 3.24 | FluidSynth 2.5 | Renders MIDI to audio. TimGM6mb soundfont, FFmpeg, Python 3 with NumPy and pytest. |
-| [fluidsynth-debian](fluidsynth/debian) | Debian 13 | FluidSynth 2.4 | Renders MIDI to audio. FluidR3 soundfont, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest. |
+| [fluidsynth-debian](fluidsynth/debian) | Debian 13.8 | FluidSynth 2.4 | Renders MIDI to audio. FluidR3 soundfont, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest. |
 | [gimp-alpine](gimp/alpine) | Alpine 3.24 | GIMP 3.2 | Alpine package of GIMP, without PostScript, OpenEXR, FITS, QOI and ASCII art, with Ghostscript, Pillow and pytest. |
-| [gimp-debian](gimp/debian) | Debian 13 | GIMP 3.0 | Debian package of GIMP with the AVIF and HEIF encoders, Ghostscript, Pillow and pytest. |
-| [godot-buildforlinux](godot/buildforlinux) | Debian 13 | Godot 4.7 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
-| [godot-buildformac](godot/buildformac) | Debian 13 | Godot 4.7 | Exports ad-hoc signed macOS `.app` bundles. `makedmg` creates `.dmg` images. |
-| [godot-buildforwindows](godot/buildforwindows) | Debian 13 | Godot 4.7 | Exports games as a single Windows `.exe`. |
-| [heaps-buildforlinux](heaps/buildforlinux) | Debian 13 | Heaps 2.1 | Haxe, Neko and HashLink. `bundle` ships the game with its libraries, `makesh` packs it into one `.sh`. |
-| [heaps-buildformac](heaps/buildformac) | Debian 13 | Heaps 2.1 | Haxe, Neko and the macOS build of HashLink. `bundle` creates an `.app`, `makedmg` a `.dmg`. |
-| [heaps-buildforwindows](heaps/buildforwindows) | Debian 13 | Heaps 2.1 | Haxe, Neko, the Windows build of HashLink, mingw-w64 and NSIS. `makeexe` creates a single `.exe`. |
+| [gimp-debian](gimp/debian) | Debian 13.8 | GIMP 3.0 | Debian package of GIMP with the AVIF and HEIF encoders, Ghostscript, Pillow and pytest. |
+| [godot-buildforlinux](godot/buildforlinux) | Debian 13.8 | Godot 4.7 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
+| [godot-buildformac](godot/buildformac) | Debian 13.8 | Godot 4.7 | Exports ad-hoc signed macOS `.app` bundles. `makedmg` creates `.dmg` images. |
+| [godot-buildforwindows](godot/buildforwindows) | Debian 13.8 | Godot 4.7 | Exports games as a single Windows `.exe`. |
+| [heaps-buildforlinux](heaps/buildforlinux) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and HashLink. `bundle` ships the game with its libraries, `makesh` packs it into one `.sh`. |
+| [heaps-buildformac](heaps/buildformac) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and the macOS build of HashLink. `bundle` creates an `.app`, `makedmg` a `.dmg`. |
+| [heaps-buildforwindows](heaps/buildforwindows) | Debian 13.8 | Heaps 2.1 | Haxe, Neko, the Windows build of HashLink, mingw-w64 and NSIS. `makeexe` creates a single `.exe`. |
 | [image-spinner](image-spinner) | Alpine 3.24 | Alpine 3.24 | `abuild`, GRUB, syslinux (amd64), squashfs-tools and xorriso for building custom ISO images with `mkimage.sh`. |
 | [inkscape-alpine](inkscape/alpine) | Alpine 3.24 | Inkscape 1.4.2 | Inkscape with every Python extension and the import/export helpers. |
-| [inkscape-debian](inkscape/debian) | Debian 13 | Inkscape 1.4 | Inkscape with every Python extension and the import/export helpers. |
+| [inkscape-debian](inkscape/debian) | Debian 13.8 | Inkscape 1.4 | Inkscape with every Python extension and the import/export helpers. |
 | [libreoffice-alpine](libreoffice/alpine) | Alpine 3.24 | LibreOffice 25.8 | Writer, Calc, Draw and Impress with the fonts of libreoffice-debian, Poppler, Pillow and pytest. |
-| [libreoffice-debian](libreoffice/debian) | Debian 13 | LibreOffice 25.2 | Writer, Calc, Draw and Impress with Lato, Liberation, TeX Gyre, URW and other fonts, Poppler, Pillow and pytest. |
+| [libreoffice-debian](libreoffice/debian) | Debian 13.8 | LibreOffice 25.2 | Writer, Calc, Draw and Impress with Lato, Liberation, TeX Gyre, URW and other fonts, Poppler, Pillow and pytest. |
 | [node-alpine](node/alpine) | Alpine 3.24 | Node.js 26 | Node.js 26 (unofficial musl build), Corepack, bash and git. |
-| [node-debian](node/debian) | Debian 13 | Node.js 26 | Node.js 26 (official build, GPG verified), Corepack and git. |
+| [node-debian](node/debian) | Debian 13.8 | Node.js 26 | Node.js 26 (official build, GPG verified), Corepack and git. |
 | [wine-alpine](wine/alpine) | Alpine 3.24 | Wine 11.0 | Stable Wine release for 32-bit and 64-bit Windows applications. |
-| [wine-debian](wine/debian) | Debian 13 | Wine 11.23 | WineHQ development build for 32-bit and 64-bit Windows applications. |
+| [wine-debian](wine/debian) | Debian 13.8 | Wine 11.23 | WineHQ development build for 32-bit and 64-bit Windows applications. |
 | [x11-alpine](x11/alpine) | Alpine 3.24 | libX11 1.8 | xterm, GTK 2, Mesa, Vulkan and audio libraries. A base for GUI apps that use the host's X server. |
-| [x11-debian](x11/debian) | Debian 13 | libX11 1.8 | xterm, GTK 2 engines, Mesa, Vulkan and audio libraries. A base for GUI apps that use the host's X server. |
+| [x11-debian](x11/debian) | Debian 13.8 | libX11 1.8 | xterm, GTK 2 engines, Mesa, Vulkan and audio libraries. A base for GUI apps that use the host's X server. |
 
 Every image includes [ShellCheck](https://www.shellcheck.net/) from its distribution's repository. The images whose work is Python scripts (blender-*, fluidsynth-*, gimp-*, inkscape-* and libreoffice-*) and the actions images also include [Ruff](https://docs.astral.sh/ruff/), installed with pip at 0.17.6, the version the GitHub Actions of the profile's repositories use.
 
