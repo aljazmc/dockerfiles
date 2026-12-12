@@ -49,9 +49,9 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | [fluidsynth-debian](fluidsynth/debian) | Debian 13.8 | FluidSynth 2.4 | Renders MIDI to audio. FluidR3 soundfont, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest. |
 | [gimp-alpine](gimp/alpine) | Alpine 3.25 | GIMP 3.2 | Alpine package of GIMP, without PostScript, OpenEXR, FITS, QOI and ASCII art, with Ghostscript, Pillow and pytest. |
 | [gimp-debian](gimp/debian) | Debian 13.8 | GIMP 3.0 | Debian package of GIMP with the AVIF and HEIF encoders, Ghostscript, Pillow and pytest. |
-| [godot-buildforlinux](godot/buildforlinux) | Debian 13.8 | Godot 4.7 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
-| [godot-buildformac](godot/buildformac) | Debian 13.8 | Godot 4.7 | Exports ad-hoc signed macOS `.app` bundles. `makedmg` creates `.dmg` images. |
-| [godot-buildforwindows](godot/buildforwindows) | Debian 13.8 | Godot 4.7 | Exports games as a single Windows `.exe`. |
+| [godot-buildforlinux](godot/buildforlinux) | Debian 13.8 | Godot 4.8 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
+| [godot-buildformac](godot/buildformac) | Debian 13.8 | Godot 4.8 | Exports ad-hoc signed macOS `.app` bundles. `makedmg` creates `.dmg` images. |
+| [godot-buildforwindows](godot/buildforwindows) | Debian 13.8 | Godot 4.8 | Exports games as a single Windows `.exe`. |
 | [heaps-buildforlinux](heaps/buildforlinux) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and HashLink. `bundle` ships the game with its libraries, `makesh` packs it into one `.sh`. |
 | [heaps-buildformac](heaps/buildformac) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and the macOS build of HashLink. `bundle` creates an `.app`, `makedmg` a `.dmg`. |
 | [heaps-buildforwindows](heaps/buildforwindows) | Debian 13.8 | Heaps 2.1 | Haxe, Neko, the Windows build of HashLink, mingw-w64 and NSIS. `makeexe` creates a single `.exe`. |
@@ -81,7 +81,7 @@ Every image is published with three tags:
 | Tag | Meaning |
 |---|---|
 | `latest` | The newest build. |
-| `<version>` | The version of the software the image is named after, e.g. `aljazmc/blender-debian:5.2.3` or `aljazmc/godot-buildforlinux:4.7.2`. |
+| `<version>` | The version of the software the image is named after, e.g. `aljazmc/blender-debian:5.2.3` or `aljazmc/godot-buildforlinux:4.8`. |
 | `<version>-<YYYYMMDD>` | The same version, built on that date (UTC), e.g. `aljazmc/blender-debian:5.2.3-20261126`. Every build gets its own tag that never moves. |
 
 These versions are pinned in the Dockerfiles (`BLENDER_VERSION`, `GODOT_VERSION`, ...), so a version tag always refers to the same version of the software. The `chromium` images take the newest Chromium of their distribution, which replaces the ones before it for security, so it isn't pinned. Some images are tagged differently: `image-spinner` and `actions-alpine` with their Alpine Linux version, `actions-debian` with its Debian version and the `x11` images with their libX11 version. Use `<version>` to stay on a version of the software, and `<version>-<YYYYMMDD>` to stay on one exact build.

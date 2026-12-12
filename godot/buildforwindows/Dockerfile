@@ -4,7 +4,7 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG TARGETARCH \
     DEBIAN_FRONTEND=noninteractive \
-    GODOT_VERSION="4.7.2"
+    GODOT_VERSION="4.8"
 
 ENV USER=godot \
     XDG_DATA_HOME=/usr/local/share

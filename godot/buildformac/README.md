@@ -7,7 +7,7 @@ Godot with its macOS export templates, for exporting ad-hoc signed macOS `.app` 
 [![Version](https://img.shields.io/docker/v/aljazmc/godot-buildformac?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/godot-buildformac/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
-[![Godot: 4.7.2](https://img.shields.io/badge/Godot-4.7.2-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org/license/)
+[![Godot: 4.8](https://img.shields.io/badge/Godot-4.8-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org/license/)
 [![Godot license: MIT](https://img.shields.io/badge/Godot%20license-MIT-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -19,10 +19,10 @@ Godot with its macOS export templates, for exporting ad-hoc signed macOS `.app` 
 | | |
 |---|---|
 | **Base image** | `debian:13.8` |
-| **Software** | Godot 4.7.2 (official build) with export templates |
+| **Software** | Godot 4.8 (official build) with export templates |
 | **Also included** | `makedmg` (`.dmg` disk images), xorriso, ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
-| **Tags** | `latest`, `4.7.2`, `4.7.2-YYYYMMDD` |
+| **Tags** | `latest`, `4.8`, `4.8-YYYYMMDD` |
 
 ## Quick start
 
@@ -175,8 +175,8 @@ The result is `build/hello.dmg`. Open it on a Mac and drag `Hello.app` to `Appli
 ## Tags
 
 - `latest`: the newest build.
-- `4.7.2`: the Godot version in the image, e.g. `aljazmc/godot-buildformac:4.7.2`. Use it to stay on a known version.
-- `4.7.2-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.7.2-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `4.8`: the Godot version in the image, e.g. `aljazmc/godot-buildformac:4.8`. Use it to stay on a known version.
+- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
 - Godot is the official build and export templates from GitHub, pinned with `GODOT_VERSION` in the Dockerfile.
 
 ## License
