@@ -1,13 +1,13 @@
 # aljazmc/wine-alpine
 
-The stable Wine release on Alpine Linux, for running 32-bit and 64-bit Windows applications.
+The development release of Wine on Alpine Linux, for running 32-bit and 64-bit Windows applications.
 
 [![Docker pulls](https://img.shields.io/docker/pulls/aljazmc/wine-alpine?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/wine-alpine)
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/wine-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/wine-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/wine-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/wine-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
-[![Wine: 11.0](https://img.shields.io/badge/Wine-11.0-800000?logo=wine&logoColor=white)](https://www.winehq.org/license)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Wine: 11.21](https://img.shields.io/badge/Wine-11.21-800000?logo=wine&logoColor=white)](https://www.winehq.org/license)
 [![Wine license: LGPL-2.1-or-later](https://img.shields.io/badge/Wine%20license-LGPL--2.1--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -18,11 +18,11 @@ The stable Wine release on Alpine Linux, for running 32-bit and 64-bit Windows a
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.24.4` |
-| **Software** | Wine 11.0 (Alpine package, stable release) |
+| **Base image** | `alpine:3.25.0` |
+| **Software** | Wine 11.21 (Alpine package, development release) |
 | **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, ShellCheck |
 | **User** | `wine` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
-| **Tags** | `latest`, `11.0`, `11.0-YYYYMMDD` |
+| **Tags** | `latest`, `11.21`, `11.21-YYYYMMDD` |
 
 ## Quick start
 
@@ -86,9 +86,9 @@ docker compose run --rm wine sh -c "printenv"
 ## Tags
 
 - `latest`: the newest build.
-- `11.0`: the Wine version in the image, e.g. `aljazmc/wine-alpine:11.0`. Use it to stay on a known version.
-- `11.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.0-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Wine is the Alpine `wine` package (a stable release), pinned with `WINE_VERSION` in the Dockerfile (`wine~11.0`).
+- `11.21`: the Wine version in the image, e.g. `aljazmc/wine-alpine:11.21`. Use it to stay on a known version.
+- `11.21-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.21-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- Wine is the Alpine `wine` package (a development release), pinned with `WINE_VERSION` in the Dockerfile (`wine~11.21`).
 
 ## License
 

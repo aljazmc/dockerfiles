@@ -6,8 +6,8 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/chromium-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/chromium-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/chromium-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/chromium-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
-[![Chromium: 158.0.8127.36](https://img.shields.io/badge/Chromium-158.0.8127.36-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Chromium: 158.0.8127.107](https://img.shields.io/badge/Chromium-158.0.8127.107-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
 [![Chromium license: BSD-3-Clause](https://img.shields.io/badge/Chromium%20license-BSD--3--Clause-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -18,11 +18,11 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 
 | | |
 |---|---|
-| **Base image** | `aljazmc/node-alpine:26.13.1` (Alpine 3.24) |
-| **Software** | Chromium 158.0.8127.36 (Alpine package) with SwiftShader |
+| **Base image** | `aljazmc/node-alpine:26.13.1` (Alpine 3.25) |
+| **Software** | Chromium 158.0.8127.107 (Alpine package) with SwiftShader |
 | **Also included** | Node.js 26.13.1 with Corepack, npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck, the FreeFont fonts |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
-| **Tags** | `latest`, `158.0.8127.36`, `158.0.8127.36-YYYYMMDD` (the version of Chromium) |
+| **Tags** | `latest`, `158.0.8127.107`, `158.0.8127.107-YYYYMMDD` (the version of Chromium) |
 
 ## Quick start
 
@@ -87,9 +87,9 @@ docker compose run --rm chromium yarn playwright test
 ## Tags
 
 - `latest`: the newest build.
-- `158.0.8127.36`: the Chromium version in the image, e.g. `aljazmc/chromium-alpine:158.0.8127.36`. Use it to stay on a known version.
-- `158.0.8127.36-YYYYMMDD`: the same version, built on that date (UTC), e.g. `158.0.8127.36-20261129`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Chromium isn't pinned: every build takes the newest one of Alpine 3.24, which replaces the ones before it for security.
+- `158.0.8127.107`: the Chromium version in the image, e.g. `aljazmc/chromium-alpine:158.0.8127.107`. Use it to stay on a known version.
+- `158.0.8127.107-YYYYMMDD`: the same version, built on that date (UTC), e.g. `158.0.8127.107-20261207`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- Chromium isn't pinned: every build takes the newest one of Alpine 3.25, which replaces the ones before it for security.
 
 ## License
 

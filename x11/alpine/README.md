@@ -6,7 +6,7 @@ A base image for GUI applications on Alpine Linux that use the host's X server, 
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/x11-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/x11-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/x11-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/x11-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![libX11: 1.8.14](https://img.shields.io/badge/libX11-1.8.14-f28834?logo=xdotorg&logoColor=white)](https://gitlab.freedesktop.org/xorg/lib/libx11/-/blob/master/COPYING)
 [![libX11 license: X11 (MIT)](https://img.shields.io/badge/libX11%20license-X11%20(MIT)-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ A base image for GUI applications on Alpine Linux that use the host's X server, 
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.24.4` |
+| **Base image** | `alpine:3.25.0` |
 | **Software** | libX11 1.8.14 |
 | **Also included** | xterm, GTK 2, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, gcompat, ShellCheck |
 | **User** | `x11` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
@@ -82,7 +82,7 @@ docker compose run --rm x11 sh -c "printenv"
 
 - `latest`: the newest build.
 - `1.8.14`: the libX11 version in the image, e.g. `aljazmc/x11-alpine:1.8.14`. Use it to stay on a known version.
-- `1.8.14-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.14-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `1.8.14-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.14-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
 - libX11 is the Alpine `libx11` package, pinned with `LIBX11_VERSION` in the Dockerfile (`libx11~1.8.14`).
 
 ## License

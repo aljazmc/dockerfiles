@@ -6,7 +6,7 @@ Node.js with Corepack for Yarn Berry and pnpm on Alpine Linux, for JavaScript pr
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/node-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/node-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/node-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/node-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![Node.js: 26.13.1](https://img.shields.io/badge/Node.js-26.13.1-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
 [![Node.js license: MIT](https://img.shields.io/badge/Node.js%20license-MIT-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Node.js with Corepack for Yarn Berry and pnpm on Alpine Linux, for JavaScript pr
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.24.4` |
+| **Base image** | `alpine:3.25.0` |
 | **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
 | **Also included** | npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
@@ -82,7 +82,7 @@ docker-compose run --rm node sh -c "printenv"
 
 - `latest`: the newest build.
 - `26.13.1`: the Node version in the image, e.g. `aljazmc/node-alpine:26.13.1`. Use it to stay on a known version.
-- `26.13.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.13.1-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `26.13.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.13.1-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
 - Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g node@26.13.1`). Node.js is pinned to 26.13.0 with `NODE_VERSION`.
 
 ## License

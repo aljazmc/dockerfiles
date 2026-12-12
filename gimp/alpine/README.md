@@ -6,7 +6,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/gimp-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/gimp-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/gimp-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/gimp-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![GIMP: 3.2.4](https://img.shields.io/badge/GIMP-3.2.4-5c5543?logo=gimp&logoColor=white)](https://www.gimp.org/about/COPYING)
 [![GIMP license: GPL-3.0-or-later](https://img.shields.io/badge/GIMP%20license-GPL--3.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.24.4` |
+| **Base image** | `alpine:3.25.0` |
 | **Software** | GIMP 3.2.4 (Alpine package) |
 | **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip); `$GIMP` names the console, `gimp-console` |
 | **User** | `gimp` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
@@ -77,7 +77,7 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 
 - `latest`: the newest build.
 - `3.2.4`: the GIMP version in the image, e.g. `aljazmc/gimp-alpine:3.2.4`. Use it to stay on a known version.
-- `3.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.2.4-20261129`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `3.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.2.4-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
 - GIMP is the Alpine `gimp` package, pinned to the 3.2 series with `GIMP_VERSION` in the Dockerfile (`gimp~3.2`).
 
 ## License

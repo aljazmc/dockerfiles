@@ -6,8 +6,8 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Alpine Linux, for renderi
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/fluidsynth-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/fluidsynth-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/fluidsynth-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/fluidsynth-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.24.4](https://img.shields.io/badge/Alpine-3.24.4-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
-[![FluidSynth: 2.5.4](https://img.shields.io/badge/FluidSynth-2.5.4-2f6db5)](https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE)
+[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![FluidSynth: 2.6.3](https://img.shields.io/badge/FluidSynth-2.6.3-2f6db5)](https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE)
 [![FluidSynth license: LGPL-2.1-or-later](https://img.shields.io/badge/FluidSynth%20license-LGPL--2.1--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -18,11 +18,11 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Alpine Linux, for renderi
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.24.4` |
-| **Software** | FluidSynth 2.5.4 (Alpine package) |
+| **Base image** | `alpine:3.25.0` |
+| **Software** | FluidSynth 2.6.3 (Alpine package) |
 | **Also included** | TimGM6mb General MIDI soundfont (`/usr/share/soundfonts/default.sf2`, also in `$SOUNDFONT`), FFmpeg, Python 3 with NumPy, pytest and pip, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip) |
 | **User** | `fluidsynth` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
-| **Tags** | `latest`, `2.5.4`, `2.5.4-YYYYMMDD` |
+| **Tags** | `latest`, `2.6.3`, `2.6.3-YYYYMMDD` |
 
 ## Quick start
 
@@ -96,9 +96,9 @@ docker compose run --rm fluidsynth sh -c "fluidsynth -ni -F song.wav /usr/share/
 ## Tags
 
 - `latest`: the newest build.
-- `2.5.4`: the FluidSynth version in the image, e.g. `aljazmc/fluidsynth-alpine:2.5.4`. Use it to stay on a known version.
-- `2.5.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.5.4-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- FluidSynth is the Alpine `fluidsynth` package, pinned with `FLUIDSYNTH_VERSION` in the Dockerfile (`fluidsynth~2.5.4`).
+- `2.6.3`: the FluidSynth version in the image, e.g. `aljazmc/fluidsynth-alpine:2.6.3`. Use it to stay on a known version.
+- `2.6.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.6.3-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- FluidSynth is the Alpine `fluidsynth` package, pinned with `FLUIDSYNTH_VERSION` in the Dockerfile (`fluidsynth~2.6.3`).
 
 ## License
 
