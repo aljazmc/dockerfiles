@@ -105,7 +105,7 @@ docker run --rm -v .:/home/blender -w /home/blender aljazmc/blender-alpine blend
 docker run --rm -it -v .:/home/blender -w /home/blender aljazmc/blender-alpine sh
 
 # render frame 1 of scene.blend
-docker run --rm -v .:/home/blender -w /home/blender aljazmc/blender-alpine:5.1.2 \
+docker run --rm -v .:/home/blender -w /home/blender aljazmc/blender-alpine:5.2.4 \
     sh -c "blender -b scene.blend -o //render_#### -f 1"
 ```
 
