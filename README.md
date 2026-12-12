@@ -59,7 +59,7 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | [inkscape-alpine](inkscape/alpine) | Alpine 3.24 | Inkscape 1.4.2 | Inkscape with every Python extension and the import/export helpers. |
 | [inkscape-debian](inkscape/debian) | Debian 13.8 | Inkscape 1.4 | Inkscape with every Python extension and the import/export helpers. |
 | [libreoffice-alpine](libreoffice/alpine) | Alpine 3.24 | LibreOffice 25.8 | Writer, Calc, Draw and Impress with the fonts of libreoffice-debian, Poppler, Pillow and pytest. |
-| [libreoffice-debian](libreoffice/debian) | Debian 13.8 | LibreOffice 25.2 | Writer, Calc, Draw and Impress with Lato, Liberation, TeX Gyre, URW and other fonts, Poppler, Pillow and pytest. |
+| [libreoffice-debian](libreoffice/debian) | Debian 13.8 | LibreOffice 26.8 | Writer, Calc, Draw and Impress with Lato, Liberation, TeX Gyre, URW and other fonts, Poppler, Pillow and pytest. |
 | [node-alpine](node/alpine) | Alpine 3.24 | Node.js 26 | Node.js 26 (unofficial musl build), Corepack, bash and git. |
 | [node-debian](node/debian) | Debian 13.8 | Node.js 26 | Node.js 26 (official build, GPG verified), Corepack and git. |
 | [wine-alpine](wine/alpine) | Alpine 3.24 | Wine 11.0 | Stable Wine release for 32-bit and 64-bit Windows applications. |
