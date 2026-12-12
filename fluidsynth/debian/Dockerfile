@@ -4,7 +4,7 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG DEBIAN_FRONTEND=noninteractive \
     FLUIDSYNTH_VERSION=2.4.4 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=fluidsynth
 
 ENV LANG=C \

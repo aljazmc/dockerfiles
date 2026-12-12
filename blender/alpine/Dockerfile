@@ -3,7 +3,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG BLENDER_VERSION=5.2 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=blender
 
 ENV LANG=C \

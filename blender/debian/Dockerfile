@@ -5,7 +5,7 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 ARG BLENDER_VERSION=5.2 \
     DEBIAN_FRONTEND=noninteractive \
     DRACO_VERSION=2.2.0 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=blender
 
 ENV LANG=C \

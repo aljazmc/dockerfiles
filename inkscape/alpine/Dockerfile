@@ -3,7 +3,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG INKSCAPE_VERSION=1.4.2 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=inkscape
 
 ENV LANG=C \

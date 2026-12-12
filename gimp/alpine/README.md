@@ -20,7 +20,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | GIMP 3.2.4 (Alpine package) |
-| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip); `$GIMP` names the console, `gimp-console` |
+| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, gcompat, ShellCheck, Ruff 0.17.7 (pip); `$GIMP` names the console, `gimp-console` |
 | **User** | `gimp` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.2.4`, `3.2.4-YYYYMMDD` |
 

@@ -38,7 +38,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG LIBREOFFICE_VERSION=25.8 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=libreoffice
 
 ENV LANG=C.UTF-8 \

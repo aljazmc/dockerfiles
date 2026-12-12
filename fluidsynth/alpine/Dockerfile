@@ -3,7 +3,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG FLUIDSYNTH_VERSION=2.6.3 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=fluidsynth
 
 ENV LANG=C \

@@ -20,7 +20,7 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck, Ruff 0.17.6 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
+| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
 | **User** | `actions` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.25.0`, `3.25.0-YYYYMMDD` (the Alpine Linux version) |
 

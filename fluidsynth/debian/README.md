@@ -20,7 +20,7 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Debian, for rendering MID
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | FluidSynth 2.4.4 (Debian package) |
-| **Also included** | FluidR3 General MIDI soundfont (`/usr/share/sounds/sf2/FluidR3_GM.sf2`), FFmpeg, Python 3 with NumPy, mido, rtmidi, pytest, pip and venv, ShellCheck, Ruff 0.17.6 (pip) |
+| **Also included** | FluidR3 General MIDI soundfont (`/usr/share/sounds/sf2/FluidR3_GM.sf2`), FFmpeg, Python 3 with NumPy, mido, rtmidi, pytest, pip and venv, ShellCheck, Ruff 0.17.7 (pip) |
 | **User** | `fluidsynth` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.4.4`, `2.4.4-YYYYMMDD` |
 

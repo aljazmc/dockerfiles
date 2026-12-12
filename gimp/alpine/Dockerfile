@@ -3,7 +3,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG GIMP_VERSION=3.2 \
-    RUFF_VERSION=0.17.6 \
+    RUFF_VERSION=0.17.7 \
     USER=gimp
 
 ENV GIMP=gimp-console \
