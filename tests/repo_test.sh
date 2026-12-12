@@ -10,6 +10,7 @@
 #     alone
 #   - the actions, Blender and FluidSynth images install FFmpeg
 #   - the images based on Alpine install gcompat
+#   - every shell script ends in .sh
 #   - Dependabot updates the base image of every image and the GitHub
 #     Actions
 #   - .gitignore ignores no tracked file, keeps the files of a new image and
@@ -107,6 +108,16 @@ for dir in "${DIRS[@]}"; do
 done
 check "the Alpine images install gcompat${nogcompat[*]:+; not: ${nogcompat[*]}}" \
     [ "${#nogcompat[@]}" -eq 0 ]
+
+# a shell script is known by its shebang, so one without .sh stands out
+unnamed=()
+while IFS= read -r file; do
+    IFS= read -r line < "$file" || true
+    [[ "$file" != *.sh && "$line" =~ ^#!.*/(env )?(ba|da|k)?sh( |$) ]] &&
+        unnamed+=("$file")
+done < <(git ls-files)
+check "every shell script ends in .sh${unnamed[*]:+; not: ${unnamed[*]}}" \
+    [ "${#unnamed[@]}" -eq 0 ]
 
 # .github/dependabot.yml: the docker directories, globs like "/*/alpine",
 # where * stands for one path segment, cover every image directory
