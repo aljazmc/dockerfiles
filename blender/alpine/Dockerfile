@@ -2,7 +2,7 @@ FROM alpine:3.25.0
 
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
-ARG BLENDER_VERSION=5.1 \
+ARG BLENDER_VERSION=5.2 \
     RUFF_VERSION=0.17.6 \
     USER=blender
 
@@ -21,7 +21,7 @@ runtimeDeps="
     findutils
     gcompat
     libpulse
-    mimalloc
+    mimalloc3
     pipewire-alsa
     py3-blender
     py3-cattrs
@@ -63,7 +63,7 @@ echo "permit nopass :$USER as root" > /etc/doas.d/doas.conf
 EOF
 
 # Blender 5.1.2 often crashes in its PLY exporter with the allocator of musl
-ENV LD_PRELOAD=/usr/lib/libmimalloc.so.2
+ENV LD_PRELOAD=/usr/lib/libmimalloc.so.3
 
 USER $USER
 WORKDIR /home/$USER
