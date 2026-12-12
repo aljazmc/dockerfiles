@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-APP="${1:?usage: makedmg <app bundle> <output.dmg>}"
-OUT="${2:?usage: makedmg <app bundle> <output.dmg>}"
+APP="${1:?usage: makedmg.sh <app bundle> <output.dmg>}"
+OUT="${2:?usage: makedmg.sh <app bundle> <output.dmg>}"
 NAME="$(basename "$APP" .app)"
 STAGE="$(mktemp -d)"
 chmod 755 "$STAGE"

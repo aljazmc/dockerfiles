@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-DIR="${1:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
-RUN="${2:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
-OUT="${3:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
+DIR="${1:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
+RUN="${2:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
+OUT="${3:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
 NSI="$(mktemp --suffix=.nsi)"
 
 cat <<EOF > "$NSI"

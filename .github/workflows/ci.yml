@@ -14,8 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Many scripts have no .sh extension (makesh, makedmg, bundle, ...),
-      # so pick files by their shebang instead of by name.
+      # Every script ends in .sh, which tests/repo_test.sh checks; picking
+      # files by their shebang also lints one that was named without it.
       - name: Run shellcheck
         run: |
           git ls-files -z |

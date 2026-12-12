@@ -20,7 +20,7 @@ Haxe, Neko, HashLink and the Heaps game engine, for compiling Heaps games and bu
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink 1.16 (built from source), g++, SDL3, OpenAL, `bundle` and `makesh`, ShellCheck 0.12.0 |
+| **Also included** | Haxe, Neko, HashLink 1.16 (built from source), g++, SDL3, OpenAL, `bundle.sh` and `makesh.sh`, ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 
@@ -62,7 +62,7 @@ docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/h
 docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "haxe compile.hxml"
 
 # bundle it with HashLink and its libraries: dist/hello and dist/hello.tar.gz
-docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "bundle hello.hl"
+docker run --rm --platform linux/amd64 -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforlinux "bundle.sh hello.hl"
 ```
 
 <!-- quickstart check
@@ -125,7 +125,7 @@ The commands expect a Heaps project in the current directory with a `compile.hxm
 A compiled `.hl` file needs the HashLink runtime (`hl`, `libhl.so`, `*.hdll`) and the libraries the `.hdll` files depend on (SDL3, OpenAL, libpng, libturbojpeg, libvorbis, libuv, ...). To run the game on a machine without Haxe and HashLink installed, copy all of them next to the `.hl` file together with a small launcher script.
 
 ```
-## the image contains this script as the `bundle` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforlinux/bundle)):
+## the image contains this script as the `bundle.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforlinux/bundle.sh)):
 #!/bin/bash
 set -e
 
@@ -175,7 +175,7 @@ chmod +x "$DIST/$NAME"
 tar -czf "dist/$NAME.tar.gz" -C dist "$NAME"
 
 ## option 1: bundle HashLink bytecode, run by hl
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl"
 
 ## option 2: bundle a native executable (HL/C, compiled with gcc)
 
@@ -193,7 +193,7 @@ haxe compile-hlc.hxml &&
 gcc -O2 -std=c11 -I out out/main.c -o hello \
     -lhl -L/usr/local/lib -l:fmt.hdll -l:heaps.hdll -l:openal.hdll -l:sdl.hdll -l:ui.hdll -l:uv.hdll \
     -luv -lm &&
-bundle hello
+bundle.sh hello
 '
 
 ## both options make the `dist/hello` directory and the `dist/hello.tar.gz` archive. To run the game, extract the archive on the target machine and start the launcher:
@@ -202,8 +202,8 @@ tar -xzf hello.tar.gz
 ```
 
 ### Notes
-- `bundle` takes a `.hl` file, which the launcher runs with `hl`, or an executable of HL/C, which it runs as `<name>.bin`. HL/C needs HashLink 1, which is why the image has HashLink 1.16, the last 1.x release: the C code Haxe 4.3 makes doesn't compile with the `hl.h` of HashLink 2.
-- `HDLLS` lists the HashLink libraries that are copied. Add `ssl`, `sqlite` or `mysql` if the project uses them. Their dependencies are picked up automatically. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle .`), edit it and run `./bundle` instead.
+- `bundle.sh` takes a `.hl` file, which the launcher runs with `hl`, or an executable of HL/C, which it runs as `<name>.bin`. HL/C needs HashLink 1, which is why the image has HashLink 1.16, the last 1.x release: the C code Haxe 4.3 makes doesn't compile with the `hl.h` of HashLink 2.
+- `HDLLS` lists the HashLink libraries that are copied. Add `ssl`, `sqlite` or `mysql` if the project uses them. Their dependencies are picked up automatically. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle.sh .`), edit it and run `./bundle.sh` instead.
 - `BUNDLE_LIBS` lists the libraries that are copied from the image. Everything else, such as glibc, X11, Wayland, GPU drivers, ALSA, PulseAudio and PipeWire, is expected on the target machine.
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.
 - The libraries come from Debian 13 (trixie), so the target machine needs glibc 2.38 or newer (e.g. Ubuntu 24.04, Debian 13, Fedora 39 or newer; not Debian 12 or Ubuntu 22.04) and an X11 or Wayland desktop. `objdump -T dist/hello/* | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -n1` shows the version a bundle needs.
@@ -214,13 +214,13 @@ tar -xzf hello.tar.gz
 The `.sh` file is a small shell script with the game appended as a `.tar.gz` archive. When it starts, it extracts the game to a temporary directory, runs it with the same arguments, returns its exit code and deletes the directory when the game exits. It only needs `sh`, `tar`, `gzip` and `mktemp`, which every GNU/Linux distribution has.
 
 ```
-## the image contains this script as the `makesh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforlinux/makesh)):
+## the image contains this script as the `makesh.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforlinux/makesh.sh)):
 #!/bin/bash
 set -e
 
-DIR="${1:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-RUN="${2:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-OUT="${3:?usage: makesh <directory> <executable in the directory> <output.sh>}"
+DIR="${1:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+RUN="${2:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+OUT="${3:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
 
 cat <<EOF > "$OUT"
 #!/bin/sh
@@ -238,13 +238,13 @@ tar -czf - -C "$DIR" . >> "$OUT"
 chmod +x "$OUT"
 
 ## create the archive:
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl && makesh dist/hello hello dist/hello.sh"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl && makesh.sh dist/hello hello dist/hello.sh"
 ```
 
 The result is `dist/hello.sh`. Copy it to the target machine and start it with `./hello.sh`.
 
 ### Notes
-- Usage: `makesh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
+- Usage: `makesh.sh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
 - The game is extracted on every start. If `/tmp` is mounted with `noexec`, point `TMPDIR` to another directory: `TMPDIR=~/.cache ./hello.sh`.
 - The requirements of the bundle (glibc 2.38 or newer, X11 or Wayland desktop) apply to the `.sh` archive too.
 - The game runs from a temporary directory that is removed when it exits, so write files that should persist, like saved games, to the user's data directory (`$XDG_DATA_HOME`, by default `~/.local/share`). `hxd.Save` writes to the working directory by default.

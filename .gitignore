@@ -17,10 +17,10 @@ coverage/
 !/*/*/README.md
 !/*/*/docker-entrypoint.sh
 !/*/*/*.sources
-!/*/*/bundle
-!/*/*/makedmg
-!/*/*/makeexe
-!/*/*/makesh
+!/*/*/bundle.sh
+!/*/*/makedmg.sh
+!/*/*/makeexe.sh
+!/*/*/makesh.sh
 
 !/image-spinner/Dockerfile
 !/image-spinner/README.md

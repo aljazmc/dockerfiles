@@ -58,7 +58,7 @@ echo "${USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/90-$USER"
 EOT
 
 COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
-COPY --chmod="+x" bundle docker-entrypoint.sh makedmg /usr/local/bin/
+COPY --chmod="+x" bundle.sh docker-entrypoint.sh makedmg.sh /usr/local/bin/
 
 USER $USER
 WORKDIR /home/$USER

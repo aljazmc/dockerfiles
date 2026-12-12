@@ -20,7 +20,7 @@ Godot with its Linux export templates, for exporting Godot games for GNU/Linux a
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Godot 4.8 (official build) with export templates |
-| **Also included** | `makesh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, ShellCheck 0.12.0 |
+| **Also included** | `makesh.sh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `4.8`, `4.8-YYYYMMDD` |
 
@@ -74,7 +74,7 @@ docker run --rm aljazmc/godot-buildforlinux "godot --headless --version && ls \$
 docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildforlinux "godot --headless --import && mkdir -p build/linux && godot --headless --export-release Linux build/linux/hello.x86_64"
 
 # pack the game into one self-extracting build/hello.sh
-docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildforlinux "makesh build/linux hello.x86_64 build/hello.sh"
+docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildforlinux "makesh.sh build/linux hello.x86_64 build/hello.sh"
 ```
 
 <!-- quickstart check
@@ -163,13 +163,13 @@ Extract the archive on the target machine and run `./hello.x86_64`.
 The `.sh` file is a small shell script with the game appended as a `.tar.gz` archive. When it starts, it extracts the game to a temporary directory, runs it with the same arguments, returns its exit code and deletes the directory when the game exits. It only needs `sh`, `tar`, `gzip` and `mktemp`, which every GNU/Linux distribution has.
 
 ```
-## the image contains this script as the `makesh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/godot/buildforlinux/makesh)):
+## the image contains this script as the `makesh.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/godot/buildforlinux/makesh.sh)):
 #!/bin/bash
 set -e
 
-DIR="${1:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-RUN="${2:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-OUT="${3:?usage: makesh <directory> <executable in the directory> <output.sh>}"
+DIR="${1:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+RUN="${2:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+OUT="${3:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
 
 cat <<EOF > "$OUT"
 #!/bin/sh
@@ -187,13 +187,13 @@ tar -czf - -C "$DIR" . >> "$OUT"
 chmod +x "$OUT"
 
 ## create the archive:
-docker compose run --rm godot "godot --headless --import && mkdir -p build/linux && godot --headless --export-release Linux build/linux/hello.x86_64 && makesh build/linux hello.x86_64 build/hello.sh"
+docker compose run --rm godot "godot --headless --import && mkdir -p build/linux && godot --headless --export-release Linux build/linux/hello.x86_64 && makesh.sh build/linux hello.x86_64 build/hello.sh"
 ```
 
 The result is `build/hello.sh`. Copy it to the target machine and start it with `./hello.sh`.
 
 ### Notes
-- Usage: `makesh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
+- Usage: `makesh.sh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
 - The game is extracted on every start. If `/tmp` is mounted with `noexec`, point `TMPDIR` to another directory: `TMPDIR=~/.cache ./hello.sh`.
 - With `binary_format/embed_pck=true` the exported `hello.x86_64` already is a single file. The `.sh` archive is useful when the game needs more files next to the executable, e.g. GDExtension libraries or a separate `hello.pck`.
 

@@ -20,7 +20,7 @@ Haxe, Neko, the macOS build of HashLink and the Heaps game engine, for compiling
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink for macOS (x86_64), `bundle` and `makedmg`, xorriso, zip, ShellCheck 0.12.0 |
+| **Also included** | Haxe, Neko, HashLink for macOS (x86_64), `bundle.sh` and `makedmg.sh`, xorriso, zip, ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 
@@ -58,7 +58,7 @@ docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildformac "haxe 
 docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildformac "haxe compile.hxml"
 
 # bundle it into dist/hello.app and make dist/hello.dmg
-docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildformac "bundle hello.hl && makedmg dist/hello.app dist/hello.dmg"
+docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildformac "bundle.sh hello.hl && makedmg.sh dist/hello.app dist/hello.dmg"
 ```
 
 <!-- quickstart check
@@ -101,7 +101,7 @@ The commands expect a Heaps project in the current directory with a `compile.hxm
 The image contains the macOS (x86_64) build of HashLink (`hl`, `libhl.2.dylib`, `libopenal.1.dylib`, `*.hdll` and headers) in `$HASHLINK_MACOS` (`/usr/local/hashlink-macos`). SDL3 is linked into `sdl.hdll`, so no other libraries are needed. It is the same HashLink version as the Haxe libraries (`hlsdl`, ...) installed in the container, so a project compiled in the container runs on macOS when all of these files are copied into an `.app` bundle.
 
 ```
-###### the image contains this script as the `bundle` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildformac/bundle)):
+###### the image contains this script as the `bundle.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildformac/bundle.sh)):
 #!/bin/bash
 set -e
 
@@ -157,13 +157,13 @@ EOF
 (cd dist && zip -qry "$NAME-macos.zip" "$NAME.app")
 
 ## compile and bundle the project:
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl"
 ```
 
 The result is the `dist/hello.app` bundle and the `dist/hello-macos.zip` archive. Extract the archive on a Mac and open `hello.app`.
 
 ### Notes
-- `HDLLS` lists the HashLink libraries that are copied. Add `ssl` or `sqlite` if the project uses them. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle .`), edit it and run `./bundle` instead.
+- `HDLLS` lists the HashLink libraries that are copied. Add `ssl` or `sqlite` if the project uses them. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle.sh .`), edit it and run `./bundle.sh` instead.
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.
 - `hl` reads the `.hl` file from the current directory, so `launcher` changes to `Contents/MacOS` before it starts the game.
 - The HashLink JIT only exists for x86_64. On Apple Silicon the game runs through Rosetta 2 (macOS asks to install it the first time).
@@ -175,15 +175,15 @@ The result is the `dist/hello.app` bundle and the `dist/hello-macos.zip` archive
 
 ## How to make a .dmg disk image
 
-Applications for macOS are `.app` bundles and they are usually distributed in a `.dmg` disk image. Opening the `.dmg` shows the app next to a link to the `Applications` folder, and the app is installed by dragging it there. `makedmg` creates such an image with `xorriso` (installed in the image).
+Applications for macOS are `.app` bundles and they are usually distributed in a `.dmg` disk image. Opening the `.dmg` shows the app next to a link to the `Applications` folder, and the app is installed by dragging it there. `makedmg.sh` creates such an image with `xorriso` (installed in the image).
 
 ```
-## the image contains this script as the `makedmg` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildformac/makedmg)):
+## the image contains this script as the `makedmg.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildformac/makedmg.sh)):
 #!/bin/bash
 set -e
 
-APP="${1:?usage: makedmg <app bundle> <output.dmg>}"
-OUT="${2:?usage: makedmg <app bundle> <output.dmg>}"
+APP="${1:?usage: makedmg.sh <app bundle> <output.dmg>}"
+OUT="${2:?usage: makedmg.sh <app bundle> <output.dmg>}"
 NAME="$(basename "$APP" .app)"
 STAGE="$(mktemp -d)"
 chmod 755 "$STAGE"
@@ -195,13 +195,13 @@ xorriso -as mkisofs -quiet -V "$NAME" -hfsplus -R -o "$OUT" "$STAGE"
 rm -rf "$STAGE"
 
 ## create the disk image:
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl && makedmg dist/hello.app dist/hello.dmg"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl && makedmg.sh dist/hello.app dist/hello.dmg"
 ```
 
 The result is `dist/hello.dmg`. Open it on a Mac and drag `hello.app` to `Applications`.
 
 ### Notes
-- Usage: `makedmg <app bundle> <output.dmg>`.
+- Usage: `makedmg.sh <app bundle> <output.dmg>`.
 - The image is an uncompressed hybrid ISO 9660 / HFS+ image with an Apple partition map, which macOS mounts like any other `.dmg`. Compressed `.dmg` images (UDZO) can only be created with `hdiutil` on macOS.
 - Browsers mark downloaded `.dmg` files with the quarantine flag and macOS passes it on to the app, so the notes about Gatekeeper above apply to the app copied from the `.dmg` too.
 - An app started directly from the mounted `.dmg` runs from a read-only directory, and `launcher` changes to `Contents/MacOS`, so write files that should persist, like saved games, to `~/Library/Application Support`. `hxd.Save` writes to the working directory by default.

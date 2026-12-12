@@ -20,7 +20,7 @@ Haxe, Neko, the Windows build of HashLink, mingw-w64, NSIS and the Heaps game en
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink 1.16 for Windows (x86_64), mingw-w64, NSIS, `bundle` and `makeexe`, ShellCheck 0.12.0 |
+| **Also included** | Haxe, Neko, HashLink 1.16 for Windows (x86_64), mingw-w64, NSIS, `bundle.sh` and `makeexe.sh`, ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 
@@ -58,7 +58,7 @@ docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforwindows "h
 docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforwindows "haxe compile.hxml"
 
 # bundle it with hl.exe and make one dist/hello.exe
-docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforwindows "bundle hello.hl && makeexe dist/hello-win64 hello.exe dist/hello.exe"
+docker run --rm -v .:/home/heaps -w /home/heaps aljazmc/heaps-buildforwindows "bundle.sh hello.hl && makeexe.sh dist/hello-win64 hello.exe dist/hello.exe"
 ```
 
 <!-- quickstart check
@@ -100,7 +100,7 @@ The commands expect a Heaps project in the current directory with a `compile.hxm
 The image contains the Windows build of HashLink 1.16 (`hl.exe`, `libhl.dll`, `*.hdll`, `SDL3.dll`, `OpenAL32.dll`, `vcruntime140.dll`, import libraries and headers) in `$HASHLINK_WIN64` (`/usr/local/hashlink-win64`). It is the same HashLink version as the Haxe libraries (`hlsdl`, `hldx`, ...) installed in the container, so a project compiled in the container runs on Windows when all of these files are copied next to it. It is HashLink 1.16, the last 1.x release, and not a build of HashLink 2, because the C code Haxe 4.3 makes for HL/C (option 2 below) needs the `hl.h` of HashLink 1.
 
 ```
-## the image contains this script as the `bundle` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforwindows/bundle)):
+## the image contains this script as the `bundle.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforwindows/bundle.sh)):
 #!/bin/bash
 set -e
 
@@ -139,7 +139,7 @@ fi
 (cd dist && zip -qr "$NAME-win64.zip" "$NAME-win64")
 
 ## option 1: bundle HashLink bytecode
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl"
 
 ## `hl.exe` is copied as `hello.exe` and `hello.hl` as `hlboot.dat`. `hl.exe` started without arguments runs `hlboot.dat` from the current directory, so double clicking `hello.exe` starts the game.
 
@@ -160,7 +160,7 @@ x86_64-w64-mingw32-gcc -O2 -std=c11 -municode \
     -I out -I "$HASHLINK_WIN64/include" out/main.c -o hello.exe \
     -L "$HASHLINK_WIN64" -l:libhl.lib -l:fmt.lib -l:heaps.lib -l:openal.lib -l:sdl.lib -l:ui.lib -l:uv.lib \
     -ldbghelp &&
-bundle hello.exe
+bundle.sh hello.exe
 '
 ```
 
@@ -169,23 +169,23 @@ bundle hello.exe
 Both options create the `dist/hello-win64` directory and the `dist/hello-win64.zip` archive. Extract the archive on a 64-bit Windows machine and run `hello.exe`.
 
 ### Notes
-- `HDLLS` and `DLLS` list the files copied from `$HASHLINK_WIN64`. Add `ssl`, `sqlite` or `mysql` to `HDLLS` if the project uses them (and `-l:ssl.lib` etc. to the HL/C command). To change the lists, copy the command into the project (`cp /usr/local/bin/bundle .`), edit it and run `./bundle` instead.
+- `HDLLS` and `DLLS` list the files copied from `$HASHLINK_WIN64`. Add `ssl`, `sqlite` or `mysql` to `HDLLS` if the project uses them (and `-l:ssl.lib` etc. to the HL/C command). To change the lists, copy the command into the project (`cp /usr/local/bin/bundle.sh .`), edit it and run `./bundle.sh` instead.
 - To use DirectX instead of SDL, replace `-lib hlsdl` with `-lib hldx` in the `.hxml` file and add `directx` to `HDLLS` (`-l:directx.lib` for HL/C).
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the compiled file.
 - The image only builds for Windows, it can't run the game. The bundle can be tested on Linux with Wine, e.g. with the [aljazmc/wine-debian](https://hub.docker.com/r/aljazmc/wine-debian) image: `cd dist/hello-win64 && wine hello.exe`.
 
 ## How to make a single executable .exe
 
-`makeexe` packs the bundle into one self-extracting `.exe` with [NSIS](https://nsis.sourceforge.io) (`makensis` is installed in the image). When it starts, it silently extracts the bundle to a temporary directory, runs the game from there with the same arguments, returns its exit code and deletes the directory when the game exits.
+`makeexe.sh` packs the bundle into one self-extracting `.exe` with [NSIS](https://nsis.sourceforge.io) (`makensis` is installed in the image). When it starts, it silently extracts the bundle to a temporary directory, runs the game from there with the same arguments, returns its exit code and deletes the directory when the game exits.
 
 ```
-## the image contains this script as the `makeexe` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforwindows/makeexe)):
+## the image contains this script as the `makeexe.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/heaps/buildforwindows/makeexe.sh)):
 #!/bin/bash
 set -e
 
-DIR="${1:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
-RUN="${2:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
-OUT="${3:?usage: makeexe <directory> <executable in the directory> <output.exe>}"
+DIR="${1:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
+RUN="${2:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
+OUT="${3:?usage: makeexe.sh <directory> <executable in the directory> <output.exe>}"
 NSI="$(mktemp --suffix=.nsi)"
 
 cat <<EOF > "$NSI"
@@ -220,14 +220,14 @@ makensis -NOCD -V2 "$NSI"
 rm "$NSI"
 
 ## create the executable:
-docker compose run --rm heaps "haxe compile.hxml && bundle hello.hl && makeexe dist/hello-win64 hello.exe dist/hello.exe"
+docker compose run --rm heaps "haxe compile.hxml && bundle.sh hello.hl && makeexe.sh dist/hello-win64 hello.exe dist/hello.exe"
 ```
 
 The result is `dist/hello.exe`, a single file that runs on 64-bit Windows. It works the same way for both bundle options (HashLink bytecode and HL/C).
 
 ### Notes
-- Usage: `makeexe <directory> <executable in the directory> <output.exe>`. The whole directory is packed and the executable is started from inside it, so files next to it (DLLs, `hlboot.dat`, `assets`, ...) are found.
-- The `.exe` has the default NSIS icon. To use your own, copy the command into the project (`cp /usr/local/bin/makeexe .`), add `Icon "icon.ico"` below `OutFile` and run `./makeexe` instead.
+- Usage: `makeexe.sh <directory> <executable in the directory> <output.exe>`. The whole directory is packed and the executable is started from inside it, so files next to it (DLLs, `hlboot.dat`, `assets`, ...) are found.
+- The `.exe` has the default NSIS icon. To use your own, copy the command into the project (`cp /usr/local/bin/makeexe.sh .`), add `Icon "icon.ico"` below `OutFile` and run `./makeexe.sh` instead.
 - Self-extracting executables are sometimes flagged by antivirus heuristics or SmartScreen. Signing the `.exe` helps.
 - The game runs from a temporary directory that is removed when it exits, so write files that should persist, like saved games, to the user's data directory (`%APPDATA%`). `hxd.Save` writes to the working directory by default.
 

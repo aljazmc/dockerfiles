@@ -49,12 +49,12 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | [fluidsynth-debian](fluidsynth/debian) | Debian 13.8 | FluidSynth 2.4 | Renders MIDI to audio. FluidR3 soundfont, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest. |
 | [gimp-alpine](gimp/alpine) | Alpine 3.25 | GIMP 3.2 | Alpine package of GIMP, without PostScript, OpenEXR, FITS, QOI and ASCII art, with Ghostscript, Pillow and pytest. |
 | [gimp-debian](gimp/debian) | Debian 13.8 | GIMP 3.0 | Debian package of GIMP with the AVIF and HEIF encoders, Ghostscript, Pillow and pytest. |
-| [godot-buildforlinux](godot/buildforlinux) | Debian 13.8 | Godot 4.8 | Exports and runs games for GNU/Linux. `makesh` packs a game into one self-extracting `.sh`. |
-| [godot-buildformac](godot/buildformac) | Debian 13.8 | Godot 4.8 | Exports ad-hoc signed macOS `.app` bundles. `makedmg` creates `.dmg` images. |
+| [godot-buildforlinux](godot/buildforlinux) | Debian 13.8 | Godot 4.8 | Exports and runs games for GNU/Linux. `makesh.sh` packs a game into one self-extracting `.sh`. |
+| [godot-buildformac](godot/buildformac) | Debian 13.8 | Godot 4.8 | Exports ad-hoc signed macOS `.app` bundles. `makedmg.sh` creates `.dmg` images. |
 | [godot-buildforwindows](godot/buildforwindows) | Debian 13.8 | Godot 4.8 | Exports games as a single Windows `.exe`. |
-| [heaps-buildforlinux](heaps/buildforlinux) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and HashLink. `bundle` ships the game with its libraries, `makesh` packs it into one `.sh`. |
-| [heaps-buildformac](heaps/buildformac) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and the macOS build of HashLink. `bundle` creates an `.app`, `makedmg` a `.dmg`. |
-| [heaps-buildforwindows](heaps/buildforwindows) | Debian 13.8 | Heaps 2.1 | Haxe, Neko, the Windows build of HashLink, mingw-w64 and NSIS. `makeexe` creates a single `.exe`. |
+| [heaps-buildforlinux](heaps/buildforlinux) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and HashLink. `bundle.sh` ships the game with its libraries, `makesh.sh` packs it into one `.sh`. |
+| [heaps-buildformac](heaps/buildformac) | Debian 13.8 | Heaps 2.1 | Haxe, Neko and the macOS build of HashLink. `bundle.sh` creates an `.app`, `makedmg.sh` a `.dmg`. |
+| [heaps-buildforwindows](heaps/buildforwindows) | Debian 13.8 | Heaps 2.1 | Haxe, Neko, the Windows build of HashLink, mingw-w64 and NSIS. `makeexe.sh` creates a single `.exe`. |
 | [image-spinner](image-spinner) | Alpine 3.25 | Alpine 3.25 | `abuild`, GRUB, syslinux (amd64), squashfs-tools and xorriso for building custom ISO images with `mkimage.sh`. |
 | [inkscape-alpine](inkscape/alpine) | Alpine 3.25 | Inkscape 1.4.2 | Inkscape with every Python extension and the import/export helpers. |
 | [inkscape-debian](inkscape/debian) | Debian 13.8 | Inkscape 1.4 | Inkscape with every Python extension and the import/export helpers. |

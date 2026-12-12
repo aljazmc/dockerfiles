@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-DIR="${1:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-RUN="${2:?usage: makesh <directory> <executable in the directory> <output.sh>}"
-OUT="${3:?usage: makesh <directory> <executable in the directory> <output.sh>}"
+DIR="${1:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+RUN="${2:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
+OUT="${3:?usage: makesh.sh <directory> <executable in the directory> <output.sh>}"
 
 cat <<EOF > "$OUT"
 #!/bin/sh

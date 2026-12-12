@@ -20,7 +20,7 @@ Godot with its macOS export templates, for exporting ad-hoc signed macOS `.app` 
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Godot 4.8 (official build) with export templates |
-| **Also included** | `makedmg` (`.dmg` disk images), xorriso, ShellCheck 0.12.0 |
+| **Also included** | `makedmg.sh` (`.dmg` disk images), xorriso, ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `4.8`, `4.8-YYYYMMDD` |
 
@@ -76,7 +76,7 @@ docker run --rm aljazmc/godot-buildformac "godot --headless --version && ls \$XD
 docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildformac "godot --headless --import && mkdir -p build/macos && godot --headless --export-release macOS build/macos/hello.zip"
 
 # unpack it and make build/hello.dmg
-docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildformac "unzip -oq build/macos/hello.zip -d build/macos && makedmg build/macos/Hello.app build/hello.dmg"
+docker run --rm -v .:/home/godot -w /home/godot aljazmc/godot-buildformac "unzip -oq build/macos/hello.zip -d build/macos && makedmg.sh build/macos/Hello.app build/hello.dmg"
 ```
 
 <!-- quickstart check
@@ -140,15 +140,15 @@ The result is the `build/macos/hello.zip` archive with `Hello.app` inside. Extra
 
 ## How to make a .dmg disk image
 
-Applications for macOS are `.app` bundles and they are usually distributed in a `.dmg` disk image. Opening the `.dmg` shows the app next to a link to the `Applications` folder, and the app is installed by dragging it there. `makedmg` creates such an image with `xorriso` (installed in the image).
+Applications for macOS are `.app` bundles and they are usually distributed in a `.dmg` disk image. Opening the `.dmg` shows the app next to a link to the `Applications` folder, and the app is installed by dragging it there. `makedmg.sh` creates such an image with `xorriso` (installed in the image).
 
 ```
-## the image contains this script as the `makedmg` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/godot/buildformac/makedmg)):
+## the image contains this script as the `makedmg.sh` command ([source](https://github.com/aljazmc/dockerfiles/blob/main/godot/buildformac/makedmg.sh)):
 #!/bin/bash
 set -e
 
-APP="${1:?usage: makedmg <app bundle> <output.dmg>}"
-OUT="${2:?usage: makedmg <app bundle> <output.dmg>}"
+APP="${1:?usage: makedmg.sh <app bundle> <output.dmg>}"
+OUT="${2:?usage: makedmg.sh <app bundle> <output.dmg>}"
 NAME="$(basename "$APP" .app)"
 STAGE="$(mktemp -d)"
 chmod 755 "$STAGE"
@@ -160,13 +160,13 @@ xorriso -as mkisofs -quiet -V "$NAME" -hfsplus -R -o "$OUT" "$STAGE"
 rm -rf "$STAGE"
 
 ## create the disk image:
-docker compose run --rm godot "godot --headless --import && mkdir -p build/macos && godot --headless --export-release macOS build/macos/hello.zip && unzip -oq build/macos/hello.zip -d build/macos && makedmg build/macos/Hello.app build/hello.dmg"
+docker compose run --rm godot "godot --headless --import && mkdir -p build/macos && godot --headless --export-release macOS build/macos/hello.zip && unzip -oq build/macos/hello.zip -d build/macos && makedmg.sh build/macos/Hello.app build/hello.dmg"
 ```
 
 The result is `build/hello.dmg`. Open it on a Mac and drag `Hello.app` to `Applications`.
 
 ### Notes
-- Usage: `makedmg <app bundle> <output.dmg>`.
+- Usage: `makedmg.sh <app bundle> <output.dmg>`.
 - The image is an uncompressed hybrid ISO 9660 / HFS+ image with an Apple partition map, which macOS mounts like any other `.dmg`. Compressed `.dmg` images (UDZO) can only be created with `hdiutil` on macOS.
 - Browsers mark downloaded `.dmg` files with the quarantine flag and macOS passes it on to the app, so the notes about Gatekeeper above apply to the app copied from the `.dmg` too.
 - Godot can export a `.dmg` directly only on macOS, on other systems it exports a `.zip`. The commands above extract the `.app` from the `.zip` first.

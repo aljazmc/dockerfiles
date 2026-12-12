@@ -57,7 +57,7 @@ chown -R "$USER:$USER" "$XDG_DATA_HOME/godot"
 EOT
 
 COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
-COPY --chmod="+x" docker-entrypoint.sh makedmg /usr/local/bin/
+COPY --chmod="+x" docker-entrypoint.sh makedmg.sh /usr/local/bin/
 
 USER $USER
 WORKDIR /home/$USER

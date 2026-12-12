@@ -190,8 +190,8 @@ bpy.ops.render.render(write_still=True)
         godot-buildforlinux|godot-buildformac|godot-buildforwindows)
             RUN="string"
             case "$1" in
-                *linux)   template=linux_release.x86_64;       tools="makesh" ;;
-                *mac)     template=macos.zip;                  tools="makedmg xorriso" ;;
+                *linux)   template=linux_release.x86_64;       tools="makesh.sh" ;;
+                *mac)     template=macos.zip;                  tools="makedmg.sh xorriso" ;;
                 *windows) template=windows_release_x86_64.exe; tools="zip" ;;
             esac
             CHECK="
@@ -203,15 +203,15 @@ bpy.ops.render.render(write_still=True)
         heaps-buildforlinux|heaps-buildformac|heaps-buildforwindows)
             RUN="bypass"
             CHECK="
-                need haxe haxelib neko bundle
+                need haxe haxelib neko bundle.sh
                 echo \"haxe \$(haxe --version)\"
                 $HAXE_MAIN
                 haxe --main Main --hl main.hl && test -s main.hl && echo 'compiled Main.hx to main.hl'
             "
             case "$1" in
-                *linux)   CHECK+='need hl makesh; hl main.hl | grep "smoke ok"' ;;
-                *mac)     CHECK+='need makedmg xorriso zip; ls "$HASHLINK_MACOS/hl"' ;;
-                *windows) CHECK+='need makeexe makensis x86_64-w64-mingw32-gcc; ls "$HASHLINK_WIN64/hl.exe"; x86_64-w64-mingw32-gcc --version | head -n1' ;;
+                *linux)   CHECK+='need hl makesh.sh; hl main.hl | grep "smoke ok"' ;;
+                *mac)     CHECK+='need makedmg.sh xorriso zip; ls "$HASHLINK_MACOS/hl"' ;;
+                *windows) CHECK+='need makeexe.sh makensis x86_64-w64-mingw32-gcc; ls "$HASHLINK_WIN64/hl.exe"; x86_64-w64-mingw32-gcc --version | head -n1' ;;
             esac
             ;;
         image-spinner)
