@@ -33,7 +33,7 @@ for copyright in /usr/share/doc/fonts-*/copyright; do
 done
 EOF
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
