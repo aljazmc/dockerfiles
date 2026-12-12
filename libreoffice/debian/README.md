@@ -20,7 +20,7 @@ LibreOffice with fonts and Poppler on Debian, for converting documents without a
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | LibreOffice 26.8.3.1 (Debian package) |
-| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, ShellCheck, Ruff 0.17.7 (pip) |
+| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `libreoffice` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `26.8.3.1`, `26.8.3.1-YYYYMMDD` |
 

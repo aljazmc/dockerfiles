@@ -14,7 +14,6 @@ commonDeps=(
     ca-certificates
     curl
     libfontconfig1
-    shellcheck
     sudo
     unzip
 )
@@ -58,6 +57,7 @@ echo "${USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/90-$USER"
 chown -R "$USER:$USER" "$XDG_DATA_HOME/godot"
 EOT
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 
 USER $USER

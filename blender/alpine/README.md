@@ -20,7 +20,7 @@ Blender and FFmpeg on Alpine Linux, for rendering scenes and running Python scri
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | Blender 5.2.4 (Alpine package, with Alpine's system Python) |
-| **Also included** | FFmpeg, mimalloc, Python 3 with `bpy`, NumPy, pytest and Requests, xterm, bash, gcompat, ShellCheck, Ruff 0.17.7 (pip) |
+| **Also included** | FFmpeg, mimalloc, Python 3 with `bpy`, NumPy, pytest and Requests, xterm, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `blender` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `5.2.4`, `5.2.4-YYYYMMDD` |
 

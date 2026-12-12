@@ -32,7 +32,6 @@ blenderDeps=(
     python3-pip
     python3-pytest
     python3-requests
-    shellcheck
 )
 apt-get update
 apt-get full-upgrade -y
@@ -52,6 +51,7 @@ EOF
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

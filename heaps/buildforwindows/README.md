@@ -20,7 +20,7 @@ Haxe, Neko, the Windows build of HashLink, mingw-w64, NSIS and the Heaps game en
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink 1.16 for Windows (x86_64), mingw-w64, NSIS, `bundle` and `makeexe`, ShellCheck |
+| **Also included** | Haxe, Neko, HashLink 1.16 for Windows (x86_64), mingw-w64, NSIS, `bundle` and `makeexe`, ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 

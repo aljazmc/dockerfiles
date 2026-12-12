@@ -20,7 +20,7 @@ Haxe, Neko, the macOS build of HashLink and the Heaps game engine, for compiling
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink for macOS (x86_64), `bundle` and `makedmg`, xorriso, zip, ShellCheck |
+| **Also included** | Haxe, Neko, HashLink for macOS (x86_64), `bundle` and `makedmg`, xorriso, zip, ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 

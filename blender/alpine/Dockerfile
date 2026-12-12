@@ -29,7 +29,6 @@ runtimeDeps="
     py3-pip
     py3-pytest
     py3-requests
-    shellcheck
     xterm
 "
 libraries="
@@ -68,6 +67,7 @@ ENV LD_PRELOAD=/usr/lib/libmimalloc.so.3
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

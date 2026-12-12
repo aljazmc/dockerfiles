@@ -20,7 +20,7 @@ LibreOffice with fonts and Poppler on Alpine Linux, for converting documents wit
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | LibreOffice 25.8.7.3 (Alpine package) |
-| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, gcompat, ShellCheck, Ruff 0.17.7 (pip) |
+| **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `libreoffice` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `25.8.7.3`, `25.8.7.3-YYYYMMDD` |
 

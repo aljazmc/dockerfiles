@@ -18,7 +18,6 @@ runtimeDeps=(
     "fluidsynth=$FLUIDSYNTH_VERSION*"
     libpulse0
     pipewire-alsa
-    shellcheck
     sudo
 )
 python=(
@@ -45,6 +44,7 @@ EOF
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

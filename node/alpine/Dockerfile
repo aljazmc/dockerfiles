@@ -12,7 +12,7 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
 
 RUN <<EOF
 apk upgrade --no-cache
-apk add --no-cache bash ca-certificates doas gcompat git libstdc++ shellcheck
+apk add --no-cache bash ca-certificates doas gcompat git libstdc++
 apk add --no-cache --virtual .build-deps curl
 
 addgroup -g 1000 "$USER"
@@ -55,6 +55,7 @@ RUN npm install -g "corepack@$COREPACK_VERSION"
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

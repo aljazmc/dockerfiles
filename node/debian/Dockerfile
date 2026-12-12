@@ -20,7 +20,6 @@ runtimeDeps=(
     gpg
     gpg-agent
     libatomic1
-    shellcheck
     sudo
     tar
     xz-utils
@@ -72,6 +71,7 @@ RUN npm install -g "corepack@$COREPACK_VERSION"
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

@@ -20,7 +20,7 @@ A Debian image for running GitHub Actions workflows locally with [act](https://g
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Node.js 26.13.1 (official build, GPG verified) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), git, Docker CE CLI with buildx and compose, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest, ShellCheck, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
+| **Also included** | npm, Yarn (through Corepack), git, Docker CE CLI with buildx and compose, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
 | **User** | `actions` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `13.8`, `13.8-YYYYMMDD` (the Debian version) |
 

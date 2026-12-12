@@ -20,7 +20,7 @@ The WineHQ development build on Debian, for running 32-bit and 64-bit Windows ap
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Wine 11.23 (WineHQ `winehq-devel`) |
-| **Also included** | 32-bit and 64-bit Mesa, Vulkan and SDL2 libraries, GnuTLS, ShellCheck |
+| **Also included** | 32-bit and 64-bit Mesa, Vulkan and SDL2 libraries, GnuTLS, ShellCheck 0.12.0 |
 | **User** | `wine` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `11.23`, `11.23-YYYYMMDD` |
 

@@ -20,7 +20,7 @@ Node.js with Corepack for Yarn Berry and pnpm on Alpine Linux, for JavaScript pr
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck |
+| **Also included** | npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck 0.12.0 |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `26.13.1`, `26.13.1-YYYYMMDD` |
 

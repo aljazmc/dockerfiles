@@ -17,7 +17,6 @@ runtimeDeps="
     grub
     mtools
     rsync
-    shellcheck
     squashfs-tools
     xorriso
 "
@@ -33,6 +32,7 @@ addgroup "$USER" abuild
 echo "permit nopass :$USER as root" > /etc/doas.d/doas.conf
 EOT
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 
 USER $USER

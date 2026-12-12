@@ -20,7 +20,7 @@ Godot with its Windows export templates, for exporting Godot games as a single W
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Godot 4.7.2 (official build) with export templates |
-| **Also included** | zip, ShellCheck |
+| **Also included** | zip, ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `4.7.2`, `4.7.2-YYYYMMDD` |
 

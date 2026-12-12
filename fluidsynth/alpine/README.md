@@ -20,7 +20,7 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Alpine Linux, for renderi
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | FluidSynth 2.6.3 (Alpine package) |
-| **Also included** | TimGM6mb General MIDI soundfont (`/usr/share/soundfonts/default.sf2`, also in `$SOUNDFONT`), FFmpeg, Python 3 with NumPy, pytest and pip, bash, gcompat, ShellCheck, Ruff 0.17.7 (pip) |
+| **Also included** | TimGM6mb General MIDI soundfont (`/usr/share/soundfonts/default.sf2`, also in `$SOUNDFONT`), FFmpeg, Python 3 with NumPy, pytest and pip, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `fluidsynth` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `2.6.3`, `2.6.3-YYYYMMDD` |
 

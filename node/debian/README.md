@@ -20,7 +20,7 @@ Node.js with Corepack for Yarn Berry and pnpm on Debian, for JavaScript projects
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Node.js 26.13.1 (official build, GPG verified) with Corepack 0.36.0 |
-| **Also included** | npm, Yarn (through Corepack), git, bash, ShellCheck |
+| **Also included** | npm, Yarn (through Corepack), git, bash, ShellCheck 0.12.0 |
 | **User** | `node` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `26.13.1`, `26.13.1-YYYYMMDD` |
 

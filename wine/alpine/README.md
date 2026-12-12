@@ -20,7 +20,7 @@ The development release of Wine on Alpine Linux, for running 32-bit and 64-bit W
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | Wine 11.21 (Alpine package, development release) |
-| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, ShellCheck |
+| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, ShellCheck 0.12.0 |
 | **User** | `wine` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `11.21`, `11.21-YYYYMMDD` |
 

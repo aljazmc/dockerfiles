@@ -67,7 +67,7 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 | [x11-alpine](x11/alpine) | Alpine 3.25 | libX11 1.8 | xterm, GTK 2, Mesa, Vulkan and audio libraries. A base for GUI apps that use the host's X server. |
 | [x11-debian](x11/debian) | Debian 13.8 | libX11 1.8 | xterm, GTK 2 engines, Mesa, Vulkan and audio libraries. A base for GUI apps that use the host's X server. |
 
-Every image includes [ShellCheck](https://www.shellcheck.net/) from its distribution's repository. The images whose work is Python scripts (blender-*, fluidsynth-*, gimp-*, inkscape-* and libreoffice-*) and the actions images also include [Ruff](https://docs.astral.sh/ruff/), installed with pip at 0.17.7, the version the GitHub Actions of the profile's repositories use.
+Every image includes [ShellCheck](https://www.shellcheck.net/) 0.12.0, copied from its official Docker image. The images whose work is Python scripts (blender-*, fluidsynth-*, gimp-*, inkscape-* and libreoffice-*) and the actions images also include [Ruff](https://docs.astral.sh/ruff/), installed with pip at 0.17.7, the version the GitHub Actions of the profile's repositories use.
 
 ### Alpine or Debian?
 

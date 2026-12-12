@@ -26,7 +26,6 @@ runtimeDeps="
     libwmf
     rsvg-convert
     ruby
-    shellcheck
     xterm
 "
 python="
@@ -78,6 +77,7 @@ EOF
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

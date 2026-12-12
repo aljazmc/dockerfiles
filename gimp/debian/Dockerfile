@@ -19,7 +19,6 @@ runtimeDeps=(
     "gimp=$GIMP_VERSION-*"
     libheif-plugin-aomenc
     libheif-plugin-x265
-    shellcheck
     sudo
 )
 python=(
@@ -45,6 +44,7 @@ EOF
 USER $USER
 WORKDIR /home/$USER
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" docker-entrypoint.sh /usr/local/bin/
 ENTRYPOINT ["docker-entrypoint.sh"]
 

@@ -20,7 +20,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | Inkscape 1.4.2 (Alpine package) |
-| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, ShellCheck, Ruff 0.17.7 (pip) |
+| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.4.2`, `1.4.2-YYYYMMDD` |
 

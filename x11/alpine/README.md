@@ -20,7 +20,7 @@ A base image for GUI applications on Alpine Linux that use the host's X server, 
 |---|---|
 | **Base image** | `alpine:3.25.0` |
 | **Software** | libX11 1.8.14 |
-| **Also included** | xterm, GTK 2, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, gcompat, ShellCheck |
+| **Also included** | xterm, GTK 2, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, gcompat, ShellCheck 0.12.0 |
 | **User** | `x11` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.8.14`, `1.8.14-YYYYMMDD` |
 

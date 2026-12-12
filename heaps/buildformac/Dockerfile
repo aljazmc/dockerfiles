@@ -26,7 +26,6 @@ commonDeps=(
     libsqlite3-0
     neko
     rsync
-    shellcheck
     sudo
     zlib1g
 )
@@ -58,6 +57,7 @@ echo "$USER:$USER" | chpasswd
 echo "${USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/90-$USER"
 EOT
 
+COPY --from=koalaman/shellcheck:v0.12.0 /bin/shellcheck /usr/local/bin/
 COPY --chmod="+x" bundle docker-entrypoint.sh makedmg /usr/local/bin/
 
 USER $USER
