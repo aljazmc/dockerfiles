@@ -3,7 +3,7 @@ FROM alpine:3.25.0
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG USER=wine \
-    WINE_VERSION=11.0
+    WINE_VERSION=11.21
 
 ENV PATH="$PATH:/home/$USER"
 
