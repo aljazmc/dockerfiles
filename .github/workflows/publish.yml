@@ -96,7 +96,9 @@ jobs:
   publish:
     needs: images
     if: needs.images.outputs.matrix != '[]'
-    runs-on: ubuntu-26.04
+    # ubuntu-26.04 has Docker 29.4.2, whose seccomp profile blocks
+    # socketcall, which 32-bit programs like Wine's need; fixed in 29.4.3
+    runs-on: ubuntu-24.04
     strategy:
       # one image failing doesn't stop the others
       fail-fast: false
