@@ -18,9 +18,9 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 
 | | |
 |---|---|
-| **Base image** | `aljazmc/node-alpine:26.13.1` (Alpine 3.25) |
+| **Base image** | `aljazmc/node-alpine:26.15.0` (Alpine 3.25) |
 | **Software** | Chromium 158.0.8127.107 (Alpine package) with SwiftShader |
-| **Also included** | Node.js 26.13.1 with Corepack, npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck 0.12.0, the FreeFont fonts |
+| **Also included** | Node.js 26.15.0 with Corepack, npm, Yarn (through Corepack), bash, gcompat, git, ShellCheck 0.12.0, the FreeFont fonts |
 | **User** | `node` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `158.0.8127.107`, `158.0.8127.107-YYYYMMDD` (the version of Chromium) |
 

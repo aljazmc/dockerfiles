@@ -18,9 +18,9 @@ Chromium with Node.js on Debian, for browser tests with Playwright, with WebGL r
 
 | | |
 |---|---|
-| **Base image** | `aljazmc/node-debian:26.13.1` (Debian 13) |
+| **Base image** | `aljazmc/node-debian:26.15.0` (Debian 13) |
 | **Software** | Chromium 156.0.8078.114 (Debian package) with SwiftShader |
-| **Also included** | Node.js 26.13.1 with Corepack, npm, Yarn (through Corepack), bash, git, ShellCheck 0.12.0, the FreeFont fonts |
+| **Also included** | Node.js 26.15.0 with Corepack, npm, Yarn (through Corepack), bash, git, ShellCheck 0.12.0, the FreeFont fonts |
 | **User** | `node` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `156.0.8078.114`, `156.0.8078.114-YYYYMMDD` (the version of Chromium) |
 

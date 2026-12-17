@@ -1,4 +1,4 @@
-FROM aljazmc/node-debian:26.13.1
+FROM aljazmc/node-debian:26.15.0
 
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 

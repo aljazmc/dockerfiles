@@ -1,4 +1,4 @@
-FROM aljazmc/node-alpine:26.13.1
+FROM aljazmc/node-alpine:26.15.0
 
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 

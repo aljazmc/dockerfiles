@@ -12,7 +12,7 @@ TRIVY=aquasec/trivy:0.77.0
 
 ## the image of coverage, pinned by tag and digest: Debian 13, where
 ## tests/coverage.sh installs kcov from the packages of Debian
-KCOV=aljazmc/actions-debian:13.8-20261214@sha256:99b5c63a4f51478e218d082e4134c1d31f18a51fbdd9ecb9cfda110128970235
+KCOV=aljazmc/actions-debian:13.8-20261217@sha256:91ad6b7a05bdec457efd910062f76071c778b6ca05c528c89f5e64abe331dc9e
 
 ## image name is the directory path with "/" replaced by "-"
 image_name() {
