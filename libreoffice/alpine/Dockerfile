@@ -25,8 +25,8 @@ apt-get dist-clean
 
 # the files behind the links into other folders, and the licenses
 mkdir -p /out/licenses
-cp -rL /usr/share/fonts /out/fonts
-cp -rL /usr/share/texmf/fonts/opentype/public/tex-gyre /out/fonts
+cp -RL /usr/share/fonts /out/fonts
+cp -RL /usr/share/texmf/fonts/opentype/public/tex-gyre /out/fonts
 for copyright in /usr/share/doc/fonts-*/copyright; do
     mkdir -p "/out/licenses/$(basename "$(dirname "$copyright")")"
     cp "$copyright" "/out/licenses/$(basename "$(dirname "$copyright")")/"
