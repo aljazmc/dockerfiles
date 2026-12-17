@@ -27,6 +27,7 @@ runtimeDeps="
     rsvg-convert
     ruby
     xterm
+    xvfb-run
 "
 python="
     gtksourceview4

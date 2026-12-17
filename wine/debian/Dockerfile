@@ -12,6 +12,8 @@ RUN <<'EOF'
 runtimeDeps=(
     ca-certificates
     sudo
+    xauth
+    xvfb
 )
 buildDeps=(
     gpg

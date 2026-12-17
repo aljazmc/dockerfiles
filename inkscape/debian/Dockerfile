@@ -25,7 +25,9 @@ runtimeDeps=(
     libwmf-bin
     ruby
     sudo
+    xauth
     xterm
+    xvfb
 )
 python=(
     gir1.2-gtk-3.0

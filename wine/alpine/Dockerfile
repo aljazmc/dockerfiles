@@ -12,6 +12,7 @@ runtimeDeps="
     ca-certificates
     doas
     gcompat
+    xvfb-run
 "
 libraries="
     dbus-libs

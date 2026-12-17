@@ -17,6 +17,7 @@ runtimeDeps="
     libpulse
     pipewire-alsa
     xterm
+    xvfb-run
 "
 libraries="
     libdecor

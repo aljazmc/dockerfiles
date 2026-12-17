@@ -20,7 +20,7 @@ A base image for GUI applications on Debian that use the host's X server, GPU an
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | libX11 1.8.12 |
-| **Also included** | xterm, GTK 2 engines, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, ShellCheck 0.12.0 |
+| **Also included** | xterm, GTK 2 engines, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, Xvfb, ShellCheck 0.12.0 |
 | **User** | `x11` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `1.8.12`, `1.8.12-YYYYMMDD` |
 
@@ -71,11 +71,23 @@ docker compose run --rm x11 sh -c "sh"
 docker compose run --rm x11 sh -c "printenv"
 ```
 
+## Without a display
+
+GUI apps can be tested where there is no display, e.g. in CI. `xvfb-run` starts the command on a virtual X server:
+
+```sh
+# run a command in xterm, on a virtual display
+docker run --rm --init aljazmc/x11-debian xvfb-run -a xterm -e true
+```
+
+- `--init` is needed when `xvfb-run` is the only command of the container: as process 1 it waits forever for the signal that the X server is ready. With Docker Compose, set `init: true`.
+- OpenGL is rendered by Mesa on the CPU.
+
 ## Notes
 
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
-- There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
+- No X server or audio server runs inside the container, unless you start Xvfb ([Without a display](#without-a-display)). Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 
 ## Tags
 

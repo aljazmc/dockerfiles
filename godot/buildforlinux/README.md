@@ -20,7 +20,7 @@ Godot with its Linux export templates, for exporting Godot games for GNU/Linux a
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Godot 4.8 (official build) with export templates |
-| **Also included** | `makesh.sh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, ShellCheck 0.12.0 |
+| **Also included** | `makesh.sh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, Xvfb, ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `4.8`, `4.8-YYYYMMDD` |
 
@@ -196,6 +196,17 @@ The result is `build/hello.sh`. Copy it to the target machine and start it with 
 - Usage: `makesh.sh <directory> <executable in the directory> <output.sh>`. The whole directory is packed and the executable is started from inside it.
 - The game is extracted on every start. If `/tmp` is mounted with `noexec`, point `TMPDIR` to another directory: `TMPDIR=~/.cache ./hello.sh`.
 - With `binary_format/embed_pck=true` the exported `hello.x86_64` already is a single file. The `.sh` archive is useful when the game needs more files next to the executable, e.g. GDExtension libraries or a separate `hello.pck`.
+
+## Testing without a display
+
+`godot --headless` runs scripts, imports and exports, but draws nothing, so tests that read pixels, take screenshots or record with `--write-movie` need a display. `xvfb-run` starts Godot on a virtual X server, where Mesa renders OpenGL on the CPU:
+
+```sh
+# record the first 10 frames of the project of the current directory as PNG files
+docker run --rm --init -v .:/home/godot -w /home/godot aljazmc/godot-buildforlinux "godot --headless --import && mkdir -p build/frames && xvfb-run -a -s '-screen 0 1280x720x24' godot --audio-driver Dummy --rendering-driver opengl3 --write-movie build/frames/frame.png --quit-after 10"
+```
+
+- `--init` is needed when `xvfb-run` is the last command of the container: as process 1 it waits forever for the signal that the X server is ready. With Docker Compose, set `init: true`.
 
 ## Tags
 

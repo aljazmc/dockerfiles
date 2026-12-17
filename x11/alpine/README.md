@@ -20,7 +20,7 @@ A base image for GUI applications on Alpine Linux that use the host's X server, 
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | libX11 1.8.14 |
-| **Also included** | xterm, GTK 2, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, gcompat, ShellCheck 0.12.0 |
+| **Also included** | xterm, GTK 2, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, gcompat, Xvfb, ShellCheck 0.12.0 |
 | **User** | `x11` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.8.14`, `1.8.14-YYYYMMDD` |
 
@@ -71,11 +71,23 @@ docker compose run --rm x11 sh -c "sh"
 docker compose run --rm x11 sh -c "printenv"
 ```
 
+## Without a display
+
+GUI apps can be tested where there is no display, e.g. in CI. `xvfb-run` starts the command on a virtual X server:
+
+```sh
+# run a command in xterm, on a virtual display
+docker run --rm --init aljazmc/x11-alpine xvfb-run -a xterm -e true
+```
+
+- `--init` is needed when `xvfb-run` is the only command of the container: as process 1 it waits forever for the signal that the X server is ready. With Docker Compose, set `init: true`.
+- OpenGL is rendered by Mesa on the CPU.
+
 ## Notes
 
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
-- There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
+- No X server or audio server runs inside the container, unless you start Xvfb ([Without a display](#without-a-display)). Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 
 ## Tags

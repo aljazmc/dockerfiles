@@ -20,7 +20,7 @@ The development release of Wine on Alpine Linux, for running 32-bit and 64-bit W
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | Wine 11.21 (Alpine package, development release) |
-| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, ShellCheck 0.12.0 |
+| **Also included** | Mesa, Vulkan, SDL2, GnuTLS, PipeWire ALSA plugin, gcompat, Xvfb, ShellCheck 0.12.0 |
 | **User** | `wine` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `11.21`, `11.21-YYYYMMDD` |
 
@@ -74,12 +74,25 @@ docker compose run --rm wine sh -c "sh"
 docker compose run --rm wine sh -c "printenv"
 ```
 
+## Without a display
+
+Windows programs that open a window need a display, also in CI. `xvfb-run` starts the command on a virtual X server:
+
+```sh
+# open Notepad for five seconds, on a virtual display
+docker run --rm --init -e WINEDLLOVERRIDES="mscoree,mshtml=" aljazmc/wine-alpine xvfb-run -a sh -c "wineboot; wine notepad & sleep 5; wineserver -k"
+```
+
+- `--init` is needed when `xvfb-run` is the only command of the container: as process 1 it waits forever for the signal that the X server is ready. With Docker Compose, set `init: true`.
+- A Wine server that was started without a display keeps running without one for a while, and programs started then open no window: stop it first with `wineserver -k`.
+- OpenGL is rendered by Mesa on the CPU.
+
 ## Notes
 
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
-- There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
+- No X server or audio server runs inside the container, unless you start Xvfb ([Without a display](#without-a-display)). Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - On the first start of a new prefix Wine asks to install Wine Mono (needed for .NET applications) and Wine Gecko (needed for applications with an embedded browser). To skip both, set `WINEDLLOVERRIDES="mscoree,mshtml="`, e.g. `docker compose run --rm -e WINEDLLOVERRIDES="mscoree,mshtml=" wine sh -c "wineboot -i"`.
 - 32-bit and 64-bit Windows applications are supported, with OpenGL and Vulkan (DXVK, VKD3D).
 

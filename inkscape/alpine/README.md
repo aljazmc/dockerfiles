@@ -20,7 +20,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | Inkscape 1.4.2 (Alpine package) |
-| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
+| **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, Xvfb, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.4.2`, `1.4.2-YYYYMMDD` |
 
@@ -83,11 +83,24 @@ docker compose run --rm inkscape sh -c "sh"
 docker compose run --rm inkscape sh -c "inkscape drawing.svg --export-type=pdf"
 ```
 
+## Without a display
+
+Inkscape exports, queries and edits drawings without a display, but loads the actions of its extensions only with one. `xvfb-run` starts the command on a virtual X server:
+
+```sh
+# turn drawing.svg into shades of gray with the extension Color > Grayscale
+docker run --rm --init -v .:/home/inkscape -w /home/inkscape aljazmc/inkscape-alpine xvfb-run -a inkscape drawing.svg --actions="select-all;org.inkscape.color.grayscale.noprefs;export-filename:gray.svg;export-do"
+```
+
+- `--init` is needed when `xvfb-run` is the only command of the container: as process 1 it waits forever for the signal that the X server is ready. With Docker Compose, set `init: true`.
+- `inkscape --action-list` lists the actions. With `LC_ALL=C` of the image the list stops at the first description that is not ASCII: add `-e LC_ALL=C.UTF-8`.
+- OpenGL is rendered by Mesa on the CPU.
+
 ## Notes
 
 - Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
-- There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
+- No X server or audio server runs inside the container, unless you start Xvfb ([Without a display](#without-a-display)). Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - Every bundled Python extension works, including the GTK based ones (`python3-gi`), plotter output (`pyserial`), web image import (`requests`), optimized SVG (`scour`) and the import/export helpers (`ghostscript`, `fig2dev`, `imagemagick`, `libwmf`, `rsvg-convert`).
 - `scour` is installed with `pip` because Alpine only packages it in the testing repository.

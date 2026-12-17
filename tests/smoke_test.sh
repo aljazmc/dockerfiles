@@ -199,6 +199,14 @@ bpy.ops.render.render(write_still=True)
                 echo \"godot \$(godot --headless --version)\"
                 ls \"\$XDG_DATA_HOME\"/godot/export_templates/*/$template
             "
+            # a frame of an empty scene, which godot --headless can't draw
+            if [ "$1" = godot-buildforlinux ]; then
+                CHECK+='printf "config_version=5\n[application]\nrun/main_scene=\"res://main.tscn\"\n" > project.godot
+                printf "[gd_scene format=3]\n[node name=\"Main\" type=\"Node\"]\n" > main.tscn
+                xvfb-run -a godot --audio-driver Dummy --rendering-driver opengl3 --write-movie frame.png --quit-after 2 > /dev/null 2>&1
+                test -s frame00000000.png
+                echo "rendered a frame on a virtual display"'
+            fi
             ;;
         heaps-buildforlinux|heaps-buildformac|heaps-buildforwindows)
             RUN="bypass"
@@ -231,14 +239,25 @@ bpy.ops.render.render(write_still=True)
                 inkscape --version 2> /dev/null
                 $SVG
                 inkscape in.svg -o out.png 2> /dev/null && test -s out.png && echo 'exported in.svg to out.png'
+                # extensions are actions only with a display; red becomes gray
+                xvfb-run -a inkscape in.svg --actions='select-all;org.inkscape.color.grayscale.noprefs;export-filename:gray.svg;export-do' > /dev/null 2>&1
+                grep -q '#4c4c4c' gray.svg
+                echo 'ran an extension on a virtual display'
                 python3 -c 'import lxml, numpy, scour, gi; print(\"python extension modules ok\")'
             "
             ;;
         wine-alpine|wine-debian)
             RUN="exec"
             CHECK='
-                need wine wineserver
+                need wine wineserver xvfb-run
                 wine --version
+                # Notepad stays open until it is closed; without a display it exits at once
+                export WINEDLLOVERRIDES="mscoree,mshtml=" WINEDEBUG=-all
+                status=0
+                xvfb-run -a sh -c "wineboot --init; timeout 10 wine notepad" > /dev/null 2>&1 || status=$?
+                # 124 from the timeout of Debian, 143 from the one of Alpine
+                case "$status" in 124|143) ;; *) echo "notepad exited with $status"; exit 1 ;; esac
+                echo "opened Notepad on a virtual display"
             '
             ;;
         x11-alpine|x11-debian)
@@ -246,6 +265,9 @@ bpy.ops.render.render(write_still=True)
             CHECK='
                 need xterm
                 xterm -version
+                xvfb-run -a xterm -e touch opened
+                test -e opened
+                echo "opened xterm on a virtual display"
             '
             ;;
         *)

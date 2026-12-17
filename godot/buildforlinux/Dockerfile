@@ -41,6 +41,8 @@ linuxDeps=(
     libxrender1
     mesa-vulkan-drivers
     pipewire-bin
+    xauth
+    xvfb
 )
 apt-get update
 apt-get upgrade -y

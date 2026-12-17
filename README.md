@@ -117,13 +117,23 @@ Each image's README has a quick start of its own, which CI runs too, and example
 
 ## Running GUI applications
 
-The images don't contain an X server or an audio server. GUI apps use the host's X server and the host's PipeWire or PulseAudio:
+GUI apps use the host's X server and the host's PipeWire or PulseAudio:
 
 - mount `/tmp/.X11-unix` and `~/.Xauthority`, and pass `DISPLAY`,
 - mount `$XDG_RUNTIME_DIR` to `/run/user/1000` for audio,
 - pass `/dev/dri` and `/dev/snd`, and add the host's `render`, `video` and `audio` groups to the container user (`--group-add` or `group_add`). The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`. Without these groups, apps fall back to software rendering.
 
 The container user has uid 1000, so files it creates in a mounted directory belong to the first user on most hosts.
+
+### Without a display
+
+For tests where there is no display, e.g. in CI, the Inkscape, Wine and X11 images and `godot-buildforlinux` include Xvfb, a virtual X server. Run the container with `--init`, without which `xvfb-run` can wait forever:
+
+```sh
+docker run --rm --init aljazmc/x11-alpine xvfb-run -a xterm -e true
+```
+
+The other images don't need it: Blender (`-b`), GIMP (`gimp-console`), LibreOffice and Chromium (`--headless`) and Heaps (`SDL_VIDEODRIVER=offscreen`) work without a display.
 
 ## Troubleshooting
 

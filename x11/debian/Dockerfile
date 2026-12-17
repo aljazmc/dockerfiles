@@ -17,7 +17,9 @@ runtimeDeps=(
     libpulse0
     pipewire-alsa
     sudo
+    xauth
     xterm
+    xvfb
 )
 libraries=(
     libdecor-0-0
