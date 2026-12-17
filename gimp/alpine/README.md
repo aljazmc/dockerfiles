@@ -6,7 +6,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/gimp-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/gimp-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/gimp-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/gimp-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![GIMP: 3.2.4](https://img.shields.io/badge/GIMP-3.2.4-5c5543?logo=gimp&logoColor=white)](https://www.gimp.org/about/COPYING)
 [![GIMP license: GPL-3.0-or-later](https://img.shields.io/badge/GIMP%20license-GPL--3.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
+| **Base image** | `alpine:3.25.1` |
 | **Software** | GIMP 3.2.4 (Alpine package) |
 | **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip); `$GIMP` names the console, `gimp-console` |
 | **User** | `gimp` (uid 1000) with passwordless `doas` (`doas apk add ...`) |

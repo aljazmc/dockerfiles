@@ -6,8 +6,8 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/actions-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/actions-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
-[![Node.js: 26.13.1](https://img.shields.io/badge/Node.js-26.13.1-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Node.js: 26.15.0](https://img.shields.io/badge/Node.js-26.15.0-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
 [![Node.js license: MIT](https://img.shields.io/badge/Node.js%20license-MIT-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -18,11 +18,11 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
-| **Software** | Node.js 26.13.1 (unofficial musl build, sha256 checked) with Corepack 0.36.0 |
+| **Base image** | `alpine:3.25.1` |
+| **Software** | Node.js 26.15.0 (unofficial musl build, sha256 checked) with Corepack 0.37.0 |
 | **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
 | **User** | `actions` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
-| **Tags** | `latest`, `3.25.0`, `3.25.0-YYYYMMDD` (the Alpine Linux version) |
+| **Tags** | `latest`, `3.25.1`, `3.25.1-YYYYMMDD` (the Alpine Linux version) |
 
 ## Quick start
 
@@ -89,9 +89,9 @@ docker-compose run --rm node sh -c "printenv"
 ## Tags
 
 - `latest`: the newest build.
-- `3.25.0`: the Alpine Linux version in the image, e.g. `aljazmc/actions-alpine:3.25.0`. Use it to stay on a known version.
-- `3.25.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.0-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.36.0`). Node.js is pinned to 26.13.1 with `NODE_VERSION`.
+- `3.25.1`: the Alpine Linux version in the image, e.g. `aljazmc/actions-alpine:3.25.1`. Use it to stay on a known version.
+- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.37.0`). Node.js is pinned to 26.15.0 with `NODE_VERSION`.
 - PHP is the distribution's package of the 8.4 series. Composer (sha256 checked) and the PHP tools are pinned with `COMPOSER_VERSION`, `PHPUNIT_VERSION`, `PHPCS_VERSION`, `WPCS_VERSION`, `PHP_CS_FIXER_VERSION` and `PHPSTAN_VERSION`; Composer refuses versions with known vulnerabilities, so the build fails when one of them has to be raised.
 
 ## License

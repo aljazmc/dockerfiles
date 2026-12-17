@@ -3,9 +3,9 @@ FROM debian:13.8
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG TARGETARCH \
-    COREPACK_VERSION="0.36.0" \
+    COREPACK_VERSION="0.37.0" \
     DEBIAN_FRONTEND=noninteractive \
-    NODE_VERSION="26.13.1" \
+    NODE_VERSION="26.15.0" \
     USER=node
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \

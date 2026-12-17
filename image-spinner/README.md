@@ -6,8 +6,8 @@ The Alpine Linux build tools, for building custom Alpine ISO images with `mkimag
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/image-spinner/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/image-spinner/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/image-spinner?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/image-spinner/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://gitlab.alpinelinux.org/alpine/abuild)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://gitlab.alpinelinux.org/alpine/abuild)
 [![Alpine license: GPL-2.0-only](https://img.shields.io/badge/Alpine%20license-GPL--2.0--only-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -18,11 +18,11 @@ The Alpine Linux build tools, for building custom Alpine ISO images with `mkimag
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
-| **Software** | Alpine Linux 3.25.0 build tools: abuild, alpine-conf, `mkimage.sh` of the aports tree |
+| **Base image** | `alpine:3.25.1` |
+| **Software** | Alpine Linux 3.25.1 build tools: abuild, alpine-conf, `mkimage.sh` of the aports tree |
 | **Also included** | abuild, alpine-conf, git, GRUB, syslinux with `isohybrid` (amd64 only, Alpine has no other), mtools, squashfs-tools, xorriso, rsync, gcompat, ShellCheck 0.12.0 |
 | **User** | `aljazmc` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
-| **Tags** | `latest`, `3.25.0`, `3.25.0-YYYYMMDD` |
+| **Tags** | `latest`, `3.25.1`, `3.25.1-YYYYMMDD` |
 
 ## Quick start
 
@@ -87,9 +87,9 @@ docker compose run --rm spinner "sh aports/scripts/mkimage.sh --tag edge --outdi
 ## Tags
 
 - `latest`: the newest build.
-- `3.25.0`: the Alpine Linux version in the image, e.g. `aljazmc/image-spinner:3.25.0`. Use it to stay on a known version.
-- `3.25.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.0-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Alpine Linux is the version of the `alpine:3.25.0` base image.
+- `3.25.1`: the Alpine Linux version in the image, e.g. `aljazmc/image-spinner:3.25.1`. Use it to stay on a known version.
+- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- Alpine Linux is the version of the `alpine:3.25.1` base image.
 
 ## License
 

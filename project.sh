@@ -8,11 +8,11 @@ cd "${DOCKERFILES_DIR:-$(dirname "$0")}" || exit 1
 DIRS=$(find . -name Dockerfile -not -path './.git/*' -exec dirname {} \; | sed 's/^\.\///' | sort)
 
 ## the Trivy image of scan and lint, pinned
-TRIVY=aquasec/trivy:0.76.2
+TRIVY=aquasec/trivy:0.77.0
 
 ## the image of coverage, pinned by tag and digest: Debian 13, where
 ## tests/coverage.sh installs kcov from the packages of Debian
-KCOV=aljazmc/actions-debian:13.8-20261130@sha256:36baeabb09810cd38130966c32c70a68b5c9de875d93a24db38bbf57cd44f650
+KCOV=aljazmc/actions-debian:13.8-20261214@sha256:99b5c63a4f51478e218d082e4134c1d31f18a51fbdd9ecb9cfda110128970235
 
 ## image name is the directory path with "/" replaced by "-"
 image_name() {

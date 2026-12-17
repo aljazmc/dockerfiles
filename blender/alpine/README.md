@@ -6,7 +6,7 @@ Blender and FFmpeg on Alpine Linux, for rendering scenes and running Python scri
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/blender-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/blender-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/blender-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/blender-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![Blender: 5.2.4](https://img.shields.io/badge/Blender-5.2.4-e87d0d?logo=blender&logoColor=white)](https://www.blender.org/about/license/)
 [![Blender license: GPL-2.0-or-later](https://img.shields.io/badge/Blender%20license-GPL--2.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Blender and FFmpeg on Alpine Linux, for rendering scenes and running Python scri
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
+| **Base image** | `alpine:3.25.1` |
 | **Software** | Blender 5.2.4 (Alpine package, with Alpine's system Python) |
 | **Also included** | FFmpeg, mimalloc, Python 3 with `bpy`, NumPy, pytest and Requests, xterm, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `blender` (uid 1000) with passwordless `doas` (`doas apk add ...`) |

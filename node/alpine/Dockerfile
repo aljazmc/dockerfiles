@@ -1,10 +1,10 @@
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 SHELL ["/bin/sh", "-euxo", "pipefail", "-c"]
 
 ARG TARGETARCH \
-    COREPACK_VERSION="0.36.0" \
-    NODE_VERSION="26.13.1" \
+    COREPACK_VERSION="0.37.0" \
+    NODE_VERSION="26.15.0" \
     USER=node
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \

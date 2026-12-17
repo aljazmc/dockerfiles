@@ -6,7 +6,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/inkscape-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/inkscape-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/inkscape-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/inkscape-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![Inkscape: 1.4.2](https://img.shields.io/badge/Inkscape-1.4.2-000000?logo=inkscape&logoColor=white)](https://inkscape.org/about/license/)
 [![Inkscape license: GPL-2.0-or-later](https://img.shields.io/badge/Inkscape%20license-GPL--2.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
+| **Base image** | `alpine:3.25.1` |
 | **Software** | Inkscape 1.4.2 (Alpine package) |
 | **Also included** | Python 3 extension modules, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `doas` (`doas apk add ...`) |

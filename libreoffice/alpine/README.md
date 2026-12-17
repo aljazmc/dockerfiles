@@ -6,7 +6,7 @@ LibreOffice with fonts and Poppler on Alpine Linux, for converting documents wit
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/libreoffice-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/libreoffice-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/libreoffice-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/libreoffice-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![LibreOffice: 25.8.7.3](https://img.shields.io/badge/LibreOffice-25.8.7.3-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/about-us/licenses/)
 [![LibreOffice license: MPL-2.0](https://img.shields.io/badge/LibreOffice%20license-MPL--2.0-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ LibreOffice with fonts and Poppler on Alpine Linux, for converting documents wit
 
 | | |
 |---|---|
-| **Base image** | `alpine:3.25.0` |
+| **Base image** | `alpine:3.25.1` |
 | **Software** | LibreOffice 25.8.7.3 (Alpine package) |
 | **Also included** | Writer, Calc, Draw and Impress, the fonts DejaVu, Lato, Liberation, Noto Sans Mono, Quicksand, TeX Gyre, Tuffy and URW base 35, Poppler (`pdfinfo`, `pdftotext`, `pdffonts`), Python 3 with Pillow, pytest and pip, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `libreoffice` (uid 1000) with passwordless `doas` (`doas apk add ...`) |

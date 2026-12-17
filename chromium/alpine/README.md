@@ -6,7 +6,7 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/chromium-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/chromium-alpine/tags)
 [![Version](https://img.shields.io/docker/v/aljazmc/chromium-alpine?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/chromium-alpine/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
-[![Alpine: 3.25.0](https://img.shields.io/badge/Alpine-3.25.0-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
+[![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://hub.docker.com/_/alpine)
 [![Chromium: 158.0.8127.107](https://img.shields.io/badge/Chromium-158.0.8127.107-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
 [![Chromium license: BSD-3-Clause](https://img.shields.io/badge/Chromium%20license-BSD--3--Clause-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)

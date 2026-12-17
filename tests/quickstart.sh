@@ -30,7 +30,7 @@ trap 'cleanup; rm -rf "$TMP"' EXIT
 # to the work directory, and remove what they leave from inside a container
 cleanup() {
     [ -d "$TMP/work" ] || return 0
-    docker run --rm -v "$TMP/work:/work" alpine:3.24.4 \
+    docker run --rm -v "$TMP/work:/work" alpine:3.25.1 \
         sh -c 'rm -rf /work/* /work/.[!.]*' > /dev/null 2>&1
     rm -rf "$TMP/work"
 }

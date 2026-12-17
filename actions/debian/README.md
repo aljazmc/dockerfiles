@@ -7,7 +7,7 @@ A Debian image for running GitHub Actions workflows locally with [act](https://g
 [![Version](https://img.shields.io/docker/v/aljazmc/actions-debian?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-debian/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
-[![Node.js: 26.13.1](https://img.shields.io/badge/Node.js-26.13.1-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
+[![Node.js: 26.15.0](https://img.shields.io/badge/Node.js-26.15.0-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
 [![Node.js license: MIT](https://img.shields.io/badge/Node.js%20license-MIT-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
@@ -19,7 +19,7 @@ A Debian image for running GitHub Actions workflows locally with [act](https://g
 | | |
 |---|---|
 | **Base image** | `debian:13.8` |
-| **Software** | Node.js 26.13.1 (official build, GPG verified) with Corepack 0.36.0 |
+| **Software** | Node.js 26.15.0 (official build, GPG verified) with Corepack 0.37.0 |
 | **Also included** | npm, Yarn (through Corepack), git, Docker CE CLI with buildx and compose, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
 | **User** | `actions` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `13.8`, `13.8-YYYYMMDD` (the Debian version) |
@@ -90,7 +90,7 @@ docker-compose run --rm node sh -c "printenv"
 - `latest`: the newest build.
 - `13.8`: the Debian Linux version in the image, e.g. `aljazmc/actions-debian:13.8`. Use it to stay on a known version.
 - `13.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `13.8-20261127`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.36.0`). Node.js is pinned to 26.13.1 with `NODE_VERSION`.
+- Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.37.0`). Node.js is pinned to 26.15.0 with `NODE_VERSION`.
 - PHP is the distribution's package of the 8.4 series. Composer (sha256 checked) and the PHP tools are pinned with `COMPOSER_VERSION`, `PHPUNIT_VERSION`, `PHPCS_VERSION`, `WPCS_VERSION`, `PHP_CS_FIXER_VERSION` and `PHPSTAN_VERSION`; Composer refuses versions with known vulnerabilities, so the build fails when one of them has to be raised.
 
 ## License

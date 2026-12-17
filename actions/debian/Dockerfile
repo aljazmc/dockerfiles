@@ -3,14 +3,14 @@ FROM debian:13.8
 SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 
 ARG TARGETARCH \
-    COMPOSER_VERSION="2.11.3" \
-    COREPACK_VERSION="0.36.0" \
+    COMPOSER_VERSION="2.11.4" \
+    COREPACK_VERSION="0.37.0" \
     DEBIAN_FRONTEND=noninteractive \
-    NODE_VERSION="26.13.1" \
+    NODE_VERSION="26.15.0" \
     PHPCS_VERSION="3.13.6" \
-    PHPSTAN_VERSION="2.3.7" \
-    PHPUNIT_VERSION="13.4.8" \
-    PHP_CS_FIXER_VERSION="3.95.32" \
+    PHPSTAN_VERSION="2.4.0" \
+    PHPUNIT_VERSION="13.5.4" \
+    PHP_CS_FIXER_VERSION="3.95.33" \
     PHP_VERSION="8.4" \
     RUFF_VERSION="0.17.7" \
     USER=actions \
