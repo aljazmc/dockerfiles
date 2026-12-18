@@ -43,6 +43,7 @@ ARG LIBREOFFICE_VERSION=25.8 \
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
+    PYTHONPATH=/usr/lib/libreoffice/program \
     PATH="$PATH:/home/$USER"
 
 COPY --from=fonts /out/fonts /usr/share/fonts/debian
@@ -61,6 +62,14 @@ runtimeDeps="
     libreoffice-writer~$LIBREOFFICE_VERSION
     poppler-utils
 "
+## packing, checking and uploading extensions
+extensionDeps="
+    ca-certificates
+    curl
+    libxml2-utils
+    unzip
+    zip
+"
 python="
     py3-pillow
     py3-pip
@@ -68,7 +77,7 @@ python="
     python3
 "
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $python
+apk add --no-cache $runtimeDeps $extensionDeps $python
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 fc-cache -f
 

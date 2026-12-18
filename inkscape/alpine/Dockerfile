@@ -8,6 +8,7 @@ ARG INKSCAPE_VERSION=1.4.2 \
 
 ENV LANG=C \
     LC_ALL=C \
+    PYTHONPATH=/usr/share/inkscape/extensions \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
@@ -48,6 +49,15 @@ python="
     py3-tinycss2
     python3
 "
+## packing, checking and uploading extensions
+extensionDeps="
+    ca-certificates
+    curl
+    libxml2-utils
+    py3-pytest
+    unzip
+    zip
+"
 libraries="
     libxcursor
     libxi
@@ -64,7 +74,7 @@ libraries="
     wayland-libs-egl
 "
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $python $libraries
+apk add --no-cache $runtimeDeps $python $extensionDeps $libraries
 
 # scour is only packaged in Alpine's testing repository
 pip3 install --no-cache-dir --break-system-packages scour

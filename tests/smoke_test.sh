@@ -116,6 +116,13 @@ bpy.ops.render.render(write_still=True)
 " > /dev/null 2>&1
                 test -s out.avif && echo "rendered out.avif"'
             fi
+            # an extension built by Blender itself, as for extensions.blender.org
+            CHECK+='need curl zip unzip xmllint
+                mkdir ext
+                printf "%s\n" "schema_version = \"1.0.0\"" "id = \"smoke\"" "version = \"1.0.0\"" "name = \"Smoke\"" "tagline = \"Smoke test\"" "maintainer = \"smoke\"" "type = \"add-on\"" "blender_version_min = \"4.2.0\"" "license = [\"SPDX:MIT\"]" > ext/blender_manifest.toml
+                printf "def register():\n    pass\n\n\ndef unregister():\n    pass\n" > ext/__init__.py
+                blender -b --factory-startup --command extension build --source-dir ext --output-dir . > /dev/null
+                unzip -l smoke-1.0.0.zip | grep -q blender_manifest.toml && echo "built the extension smoke-1.0.0.zip"'
             ;;
         gimp-alpine|gimp-debian)
             RUN="exec"
@@ -147,6 +154,16 @@ bpy.ops.render.render(write_still=True)
                 done
                 python3 -c "import PIL, pytest; print(\"Pillow\", PIL.__version__)"
             '
+            # Python UNO, and an extension packed, checked and installed, as for
+            # extensions.libreoffice.org
+            CHECK+='need curl zip unzip xmllint unopkg
+                python3 -c "import uno; print(\"UNO\", uno.getComponentContext() is not None)"
+                mkdir -p ext/META-INF
+                printf "<?xml version=\"1.0\"?><description xmlns=\"http://openoffice.org/extensions/description/2006\"><identifier value=\"smoke.test\"/><version value=\"1.0.0\"/></description>\n" > ext/description.xml
+                printf "<?xml version=\"1.0\"?><manifest:manifest xmlns:manifest=\"http://openoffice.org/2001/manifest\"/>\n" > ext/META-INF/manifest.xml
+                xmllint --noout ext/description.xml ext/META-INF/manifest.xml
+                (cd ext && zip -qr ../smoke.oxt .)
+                HOME="$PWD" unopkg add -s smoke.oxt && HOME="$PWD" unopkg list 2> /dev/null | grep -q smoke.test && echo "installed the extension smoke.oxt"'
             ;;
         node-alpine|node-debian)
             RUN="exec"
@@ -245,6 +262,10 @@ bpy.ops.render.render(write_still=True)
                 echo 'ran an extension on a virtual display'
                 python3 -c 'import lxml, numpy, scour, gi; print(\"python extension modules ok\")'
             "
+            # inkex outside Inkscape, as the tests of extensions import it
+            CHECK+="need curl zip unzip xmllint
+                python3 -c 'import inkex, pytest; print(\"inkex\", inkex.__version__)'
+                xmllint --noout /usr/share/inkscape/extensions/color_grayscale.inx && echo 'validated an .inx'"
             ;;
         wine-alpine|wine-debian)
             RUN="exec"

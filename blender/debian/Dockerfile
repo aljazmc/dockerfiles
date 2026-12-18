@@ -19,6 +19,13 @@ runDeps=(
     ca-certificates
     sudo
 )
+## packing, checking and uploading extensions
+extensionDeps=(
+    curl
+    libxml2-utils
+    unzip
+    zip
+)
 blenderDeps=(
     ffmpeg
     libegl1
@@ -35,7 +42,7 @@ blenderDeps=(
 )
 apt-get update
 apt-get full-upgrade -y
-apt-get install -y --no-install-recommends "${runDeps[@]}" "${blenderDeps[@]}" "blender=$BLENDER_VERSION*"
+apt-get install -y --no-install-recommends "${runDeps[@]}" "${extensionDeps[@]}" "${blenderDeps[@]}" "blender=$BLENDER_VERSION*"
 python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages --disable-pip-version-check "ruff==$RUFF_VERSION"
 python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages --disable-pip-version-check --target=/usr/share/blender/scripts/modules "DracoPy==$DRACO_VERSION"
 

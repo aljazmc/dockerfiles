@@ -9,6 +9,7 @@ ARG DEBIAN_FRONTEND=noninteractive \
 
 ENV LANG=C \
     LC_ALL=C \
+    PYTHONPATH=/usr/share/inkscape/extensions \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
@@ -52,6 +53,15 @@ python=(
     python3-tinycss2
     python3-webencodings
 )
+## packing, checking and uploading extensions
+extensionDeps=(
+    ca-certificates
+    curl
+    libxml2-utils
+    python3-pytest
+    unzip
+    zip
+)
 libraries=(
     libegl1
     libgl1
@@ -70,7 +80,7 @@ libraries=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${python[@]}" "${libraries[@]}"
+apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${python[@]}" "${extensionDeps[@]}" "${libraries[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

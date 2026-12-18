@@ -32,6 +32,16 @@ fonts=(
     fonts-tuffy
     fonts-urw-base35
 )
+## writing, packing, checking and uploading extensions
+extensionDeps=(
+    ca-certificates
+    curl
+    libxml2-utils
+    "libreoffice-script-provider-python=4:$LIBREOFFICE_VERSION*"
+    "python3-uno=4:$LIBREOFFICE_VERSION*"
+    unzip
+    zip
+)
 python=(
     python3
     python3-pil
@@ -41,7 +51,7 @@ python=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${fonts[@]}" "${python[@]}"
+apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${fonts[@]}" "${python[@]}" "${extensionDeps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

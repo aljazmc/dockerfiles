@@ -31,6 +31,14 @@ runtimeDeps="
     py3-requests
     xterm
 "
+## packing, checking and uploading extensions
+extensionDeps="
+    ca-certificates
+    curl
+    libxml2-utils
+    unzip
+    zip
+"
 libraries="
     libdecor
     libxcursor
@@ -53,7 +61,7 @@ libraries="
     wayland-libs-egl
 "
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $libraries
+apk add --no-cache $runtimeDeps $extensionDeps $libraries
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 
 addgroup -g 1000 "$USER"
