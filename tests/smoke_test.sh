@@ -234,7 +234,13 @@ bpy.ops.render.render(write_still=True)
                 haxe --main Main --hl main.hl && test -s main.hl && echo 'compiled Main.hx to main.hl'
             "
             case "$1" in
-                *linux)   CHECK+='need hl makesh.sh; hl main.hl | grep "smoke ok"' ;;
+                *linux)   CHECK+='need hl makesh.sh; hl main.hl | grep "smoke ok"
+                    # a library packed and installed as haxelib.org takes it
+                    need curl zip unzip
+                    mkdir -p lib/src && cp Main.hx lib/src/
+                    printf "%s" "{\"name\": \"smoke\", \"license\": \"MIT\", \"version\": \"1.0.0\", \"classPath\": \"src\", \"contributors\": [\"smoke\"], \"releasenote\": \"smoke\"}" > lib/haxelib.json
+                    (cd lib && zip -qr ../smoke.zip .)
+                    haxelib newrepo > /dev/null && haxelib install smoke.zip --always > /dev/null && haxelib path smoke | grep -q "src/" && echo "installed the library smoke.zip"' ;;
                 *mac)     CHECK+='need makedmg.sh xorriso zip; ls "$HASHLINK_MACOS/hl"' ;;
                 *windows) CHECK+='need makeexe.sh makensis x86_64-w64-mingw32-gcc; ls "$HASHLINK_WIN64/hl.exe"; x86_64-w64-mingw32-gcc --version | head -n1' ;;
             esac

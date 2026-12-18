@@ -51,9 +51,15 @@ linuxDeps=(
     make
     pipewire-bin
 )
+## packing, checking and submitting haxelib libraries
+haxelibDeps=(
+    curl
+    unzip
+    zip
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${linuxDeps[@]}"
+apt-get install -y --no-install-recommends "${commonDeps[@]}" "${linuxDeps[@]}" "${haxelibDeps[@]}"
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink
