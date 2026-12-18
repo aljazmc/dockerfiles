@@ -81,7 +81,7 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 
 - `latest`: the newest build.
 - `3.2.4`: the GIMP version in the image, e.g. `aljazmc/gimp-alpine:3.2.4`. Use it to stay on a known version.
-- `3.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.2.4-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `3.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.2.4-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - GIMP is the Alpine `gimp` package, pinned to the 3.2 series with `GIMP_VERSION` in the Dockerfile (`gimp~3.2`).
 
 ## License

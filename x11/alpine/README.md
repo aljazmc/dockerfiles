@@ -98,7 +98,7 @@ docker run --rm --init aljazmc/x11-alpine xvfb-run -a xterm -e true
 
 - `latest`: the newest build.
 - `1.8.14`: the libX11 version in the image, e.g. `aljazmc/x11-alpine:1.8.14`. Use it to stay on a known version.
-- `1.8.14-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.14-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `1.8.14-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.14-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - libX11 is the Alpine `libx11` package, pinned with `LIBX11_VERSION` in the Dockerfile (`libx11~1.8.14`).
 
 ## License

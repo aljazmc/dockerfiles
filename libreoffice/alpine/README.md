@@ -85,7 +85,7 @@ docker compose run --rm libreoffice sh -c "soffice --headless --convert-to pdf l
 
 - `latest`: the newest build.
 - `25.8.7.3`: the LibreOffice version in the image, e.g. `aljazmc/libreoffice-alpine:25.8.7.3`. Use it to stay on a known version.
-- `25.8.7.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `25.8.7.3-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `25.8.7.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `25.8.7.3-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - LibreOffice is the Alpine `libreoffice-writer` package, pinned to the 25.8 series with `LIBREOFFICE_VERSION` in the Dockerfile (`libreoffice-writer~25.8`).
 
 ## License

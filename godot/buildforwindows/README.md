@@ -105,7 +105,7 @@ docker compose run --rm godot "godot --headless --import && godot --headless --e
 
 ## How to export the project
 
-The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `Windows Desktop` preset, like this one. Godot doesn't create the output directory, so the commands do.
+The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `Windows Desktop` preset, like this one. Godot does not create the output directory, so the commands do.
 
 ```ini
 [preset.0]
@@ -140,21 +140,21 @@ The result is `build/windows/hello.exe` and the `build/hello-win64.zip` archive.
 - For an arm64 build, set `binary_format/architecture="arm64"` in `export_presets.cfg`.
 - `--import` imports the project's resources first. It is only needed when resources were added or changed outside of the editor.
 - `build/.gdignore` keeps Godot from importing the exported files.
-- The executable isn't signed, so SmartScreen may ask for confirmation: "More info" → "Run anyway".
-- The image only builds for Windows, it can't run the game. The game can be tested on Linux with Wine, e.g. with the [aljazmc/wine-debian](https://hub.docker.com/r/aljazmc/wine-debian) image.
+- The executable is not signed, so SmartScreen may ask for confirmation: "More info" → "Run anyway".
+- The image only builds for Windows, it cannot run the game. The game can be tested on Linux with Wine, e.g. with the [aljazmc/wine-debian](https://hub.docker.com/r/aljazmc/wine-debian) image.
 
 ## How to make a single executable .exe
 
 Nothing else is needed: with `binary_format/embed_pck=true` (set in the generated `export_presets.cfg`) the exported `build/windows/hello.exe` already is a single executable with the game data inside. Copy it to a 64-bit Windows machine and run it.
 
 ### Notes
-- If the project needs more files next to the executable, e.g. GDExtension DLLs or a separate `hello.pck`, pack them into one self-extracting `.exe` with NSIS like in [heaps/buildforwindows](https://github.com/aljazmc/dockerfiles/tree/main/heaps/buildforwindows) (`makensis` isn't installed in this image: `sudo apt-get update && sudo apt-get install nsis`).
+- If the project needs more files next to the executable, e.g. GDExtension DLLs or a separate `hello.pck`, pack them into one self-extracting `.exe` with NSIS like in [heaps/buildforwindows](https://github.com/aljazmc/dockerfiles/tree/main/heaps/buildforwindows) (`makensis` is not installed in this image: `sudo apt-get update && sudo apt-get install nsis`).
 
 ## Tags
 
 - `latest`: the newest build.
 - `4.8`: the Godot version in the image, e.g. `aljazmc/godot-buildforwindows:4.8`. Use it to stay on a known version.
-- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Godot is the official build and export templates from GitHub, pinned with `GODOT_VERSION` in the Dockerfile.
 
 ## License

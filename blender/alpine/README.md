@@ -95,7 +95,7 @@ docker compose run --rm blender sh -c "blender -b scene.blend -o //render_#### -
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
 - Blender uses Alpine's system Python, so `blender -b file.blend --python script.py` works.
 - `LD_PRELOAD` makes every program use the allocator of mimalloc, because Blender 5.1.2 often crashes in its PLY exporter with the one of musl. To run without it: `docker run -e LD_PRELOAD= ...`.
-- Alpine builds Blender without USD, so `bpy.ops.wm.usd_export` is missing, and OpenImageIO without WebP, so Blender can't write it: render a PNG and convert it with `ffmpeg -i render.png -c:v libwebp render.webp`.
+- Alpine builds Blender without USD, so `bpy.ops.wm.usd_export` is missing, and OpenImageIO without WebP, so Blender cannot write it: render a PNG and convert it with `ffmpeg -i render.png -c:v libwebp render.webp`.
 - `ffmpeg` is included for encoding rendered frames into video.
 - `bash` and `findutils` (GNU `find`) are included for bash scripts that use `find -printf`.
 
@@ -103,7 +103,7 @@ docker compose run --rm blender sh -c "blender -b scene.blend -o //render_#### -
 
 - `latest`: the newest build.
 - `5.2.4`: the Blender version in the image, e.g. `aljazmc/blender-alpine:5.2.4`. Use it to stay on a known version.
-- `5.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `5.2.4-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `5.2.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `5.2.4-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Blender is the Alpine `blender` package, pinned to the 5.2 series with `BLENDER_VERSION` in the Dockerfile (`blender~5.2`), so the newest 5.2.x patch release in Alpine 3.25 is installed.
 
 ## License

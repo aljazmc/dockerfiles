@@ -98,7 +98,7 @@ docker compose run --rm fluidsynth sh -c "fluidsynth -ni -F song.wav /usr/share/
 
 - `latest`: the newest build.
 - `2.4.4`: the FluidSynth version in the image, e.g. `aljazmc/fluidsynth-debian:2.4.4`. Use it to stay on a known version.
-- `2.4.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.4.4-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `2.4.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.4.4-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - FluidSynth is the Debian `fluidsynth` package, pinned with `FLUIDSYNTH_VERSION` in the Dockerfile (`fluidsynth=2.4.4*`), so Debian security updates of 2.4.4 are still installed.
 
 ## License

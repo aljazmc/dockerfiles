@@ -173,9 +173,9 @@ The result is the `dist/hello.app` bundle and the `dist/hello-macos.zip` archive
 - `hl` reads the `.hl` file from the current directory, so `launcher` changes to `Contents/MacOS` before it starts the game.
 - The HashLink JIT only exists for x86_64. On Apple Silicon the game runs through Rosetta 2 (macOS asks to install it the first time).
 - HashLink's macOS `openal.hdll` lacks the EFX functions (`alGenEffects`, `alGenFilters`, ... 33 in all), which Heaps' OpenAL driver calls, so a game compiled with `-lib hlopenal` stops at its start with `Failed to load function openal@...`. Leave `-lib hlopenal` out of the macOS `.hxml` (the game has no sound then) until HashLink's macOS build has them.
-- Only HashLink bytecode can be bundled. A native HL/C build for macOS needs the Apple SDK and its compiler, which can't be shipped in this image.
+- Only HashLink bytecode can be bundled. A native HL/C build for macOS needs the Apple SDK and its compiler, which cannot be shipped in this image.
 - The image has HashLink's latest build (`latest`), not 1.16 like `heaps-buildforlinux` and `heaps-buildforwindows`: HashLink publishes no macOS build of its 1.x releases. Bytecode compiled with this image runs with its `hl`; compile the macOS build of a game in this image, not in the others.
-- The bundle isn't signed or notarized. macOS blocks apps downloaded from the internet, so right click `hello.app` and choose "Open", or remove the quarantine flag with `xattr -dr com.apple.quarantine hello.app`.
+- The bundle is not signed or notarized. macOS blocks apps downloaded from the internet, so right click `hello.app` and choose "Open", or remove the quarantine flag with `xattr -dr com.apple.quarantine hello.app`.
 - Change `com.example.$NAME` in `Info.plist` to your own bundle identifier.
 
 ## How to make a .dmg disk image
@@ -215,7 +215,7 @@ The result is `dist/hello.dmg`. Open it on a Mac and drag `hello.app` to `Applic
 
 - `latest`: the newest build.
 - `2.1.0`: the Heaps version in the image, e.g. `aljazmc/heaps-buildformac:2.1.0`. Use it to stay on a known version.
-- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Heaps is installed from haxelib on the first start of the container (into `~/haxelib`), pinned with the `HEAPS_VERSION` environment variable set in the Dockerfile. An existing `~/haxelib` directory is kept as it is.
 
 ## License

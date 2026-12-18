@@ -177,7 +177,7 @@ Both options create the `dist/hello-win64` directory and the `dist/hello-win64.z
 - `HDLLS` and `DLLS` list the files copied from `$HASHLINK_WIN64`. Add `ssl`, `sqlite` or `mysql` to `HDLLS` if the project uses them (and `-l:ssl.lib` etc. to the HL/C command). To change the lists, copy the command into the project (`cp /usr/local/bin/bundle.sh .`), edit it and run `./bundle.sh` instead.
 - To use DirectX instead of SDL, replace `-lib hlsdl` with `-lib hldx` in the `.hxml` file and add `directx` to `HDLLS` (`-l:directx.lib` for HL/C).
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the compiled file.
-- The image only builds for Windows, it can't run the game. The bundle can be tested on Linux with Wine, e.g. with the [aljazmc/wine-debian](https://hub.docker.com/r/aljazmc/wine-debian) image: `cd dist/hello-win64 && wine hello.exe`.
+- The image only builds for Windows, it cannot run the game. The bundle can be tested on Linux with Wine, e.g. with the [aljazmc/wine-debian](https://hub.docker.com/r/aljazmc/wine-debian) image: `cd dist/hello-win64 && wine hello.exe`.
 
 ## How to make a single executable .exe
 
@@ -240,7 +240,7 @@ The result is `dist/hello.exe`, a single file that runs on 64-bit Windows. It wo
 
 - `latest`: the newest build.
 - `2.1.0`: the Heaps version in the image, e.g. `aljazmc/heaps-buildforwindows:2.1.0`. Use it to stay on a known version.
-- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Heaps is installed from haxelib on the first start of the container (into `~/haxelib`), pinned with the `HEAPS_VERSION` environment variable set in the Dockerfile. An existing `~/haxelib` directory is kept as it is.
 
 ## License

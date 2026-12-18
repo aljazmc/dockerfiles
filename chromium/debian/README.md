@@ -7,7 +7,7 @@ Chromium with Node.js on Debian, for browser tests with Playwright, with WebGL r
 [![Version](https://img.shields.io/docker/v/aljazmc/chromium-debian?sort=semver&logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/chromium-debian/tags)
 [![platforms: amd64 | arm64](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-2496ed?logo=docker&logoColor=white)](https://github.com/aljazmc/dockerfiles#building-and-testing)
 [![Debian: 13.8](https://img.shields.io/badge/Debian-13.8-a81d33?logo=debian&logoColor=white)](https://hub.docker.com/_/debian)
-[![Chromium: 156.0.8078.114](https://img.shields.io/badge/Chromium-156.0.8078.114-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
+[![Chromium: 156.0.8078.149](https://img.shields.io/badge/Chromium-156.0.8078.149-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
 [![Chromium license: BSD-3-Clause](https://img.shields.io/badge/Chromium%20license-BSD--3--Clause-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
 [![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
@@ -24,10 +24,10 @@ Chromium with Node.js on Debian, for browser tests with Playwright, with WebGL r
 | | |
 |---|---|
 | **Base image** | `aljazmc/node-debian:26.15.0` (Debian 13) |
-| **Software** | Chromium 156.0.8078.114 (Debian package) with SwiftShader |
+| **Software** | Chromium 156.0.8078.149 (Debian package) with SwiftShader |
 | **Also included** | Node.js 26.15.0 with Corepack, npm, Yarn (through Corepack), bash, git, ShellCheck 0.12.0, the FreeFont fonts |
 | **User** | `node` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
-| **Tags** | `latest`, `156.0.8078.114`, `156.0.8078.114-YYYYMMDD` (the version of Chromium) |
+| **Tags** | `latest`, `156.0.8078.149`, `156.0.8078.149-YYYYMMDD` (the version of Chromium) |
 
 ## Quick start
 
@@ -86,14 +86,14 @@ docker compose run --rm chromium yarn playwright test
 - It is [aljazmc/node-debian](https://github.com/aljazmc/dockerfiles/tree/main/node/debian) with Chromium; Chromium is the Debian package `chromium`, which brings SwiftShader.
 - Playwright's own Chromium needs `npx playwright install --with-deps chromium`. The one of the image needs nothing else.
 - The `Failed to connect to the bus` messages are harmless: there is no D-Bus in the container.
-- Chromium's sandbox needs privileges that containers don't have, so start it with `--no-sandbox`, which Playwright does by default, and only open pages you trust.
+- Chromium's sandbox needs privileges that containers do not have, so start it with `--no-sandbox`, which Playwright does by default, and only open pages you trust.
 
 ## Tags
 
 - `latest`: the newest build.
-- `156.0.8078.114`: the Chromium version in the image, e.g. `aljazmc/chromium-debian:156.0.8078.114`. Use it to stay on a known version.
-- `156.0.8078.114-YYYYMMDD`: the same version, built on that date (UTC), e.g. `156.0.8078.114-20261129`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
-- Chromium isn't pinned: every build takes the newest one of Debian 13, which replaces the ones before it for security.
+- `156.0.8078.149`: the Chromium version in the image, e.g. `aljazmc/chromium-debian:156.0.8078.149`. Use it to stay on a known version.
+- `156.0.8078.149-YYYYMMDD`: the same version, built on that date (UTC), e.g. `156.0.8078.149-20261217`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
+- Chromium is not pinned: every build takes the newest one of Debian 13, which replaces the ones before it for security.
 
 ## License
 

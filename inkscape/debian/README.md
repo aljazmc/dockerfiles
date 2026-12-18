@@ -111,7 +111,7 @@ docker run --rm --init -v .:/home/inkscape -w /home/inkscape aljazmc/inkscape-de
 
 - `latest`: the newest build.
 - `1.4`: the Inkscape version in the image, e.g. `aljazmc/inkscape-debian:1.4`. Use it to stay on a known version.
-- `1.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.4-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `1.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.4-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Inkscape is the Debian `inkscape` package, pinned with `INKSCAPE_VERSION` in the Dockerfile (`inkscape=1.4-*`), so Debian updates of 1.4 are still installed.
 
 ## License

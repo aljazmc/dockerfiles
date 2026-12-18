@@ -104,7 +104,7 @@ docker run --rm --init -e WINEDLLOVERRIDES="mscoree,mshtml=" aljazmc/wine-alpine
 
 - `latest`: the newest build.
 - `11.21`: the Wine version in the image, e.g. `aljazmc/wine-alpine:11.21`. Use it to stay on a known version.
-- `11.21-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.21-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `11.21-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.21-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Wine is the Alpine `wine` package (a development release), pinned with `WINE_VERSION` in the Dockerfile (`wine~11.21`).
 
 ## License

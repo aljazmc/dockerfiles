@@ -87,13 +87,13 @@ docker compose run --rm spinner "sh aports/scripts/mkimage.sh --tag edge --outdi
 ## Notes
 
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
-- If `aports/README.md` doesn't exist, the aports repository is cloned into a temporary directory and then moved into `aports`. It comes from [Alpine's GitLab](https://gitlab.alpinelinux.org/alpine/aports), or, when GitLab refuses the machine, as it does GitHub's runners with HTTP 418, from [its mirror on GitHub](https://github.com/alpinelinux/aports). Set `APORTS_URL` to clone from other URLs, tried in turn: `docker run -e APORTS_URL="https://github.com/alpinelinux/aports.git" ...`.
+- If `aports/README.md` does not exist, the aports repository is cloned into a temporary directory and then moved into `aports`. It comes from [Alpine's GitLab](https://gitlab.alpinelinux.org/alpine/aports), or, when GitLab refuses the machine, as it does GitHub's runners with HTTP 418, from [its mirror on GitHub](https://github.com/alpinelinux/aports). Set `APORTS_URL` to clone from other URLs, tried in turn: `docker run -e APORTS_URL="https://github.com/alpinelinux/aports.git" ...`.
 
 ## Tags
 
 - `latest`: the newest build.
 - `3.25.1`: the Alpine Linux version in the image, e.g. `aljazmc/image-spinner:3.25.1`. Use it to stay on a known version.
-- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Alpine Linux is the version of the `alpine:3.25.1` base image.
 
 ## License

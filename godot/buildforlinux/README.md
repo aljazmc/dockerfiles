@@ -124,7 +124,7 @@ docker compose run --rm godot "godot --headless --import && mkdir -p build/linux
 
 ## How to export the project
 
-The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `Linux` preset, like this one. Godot doesn't create the output directory, so the commands do.
+The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `Linux` preset, like this one. Godot does not create the output directory, so the commands do.
 
 ```ini
 [preset.0]
@@ -217,7 +217,7 @@ docker run --rm --init -v .:/home/godot -w /home/godot aljazmc/godot-buildforlin
 
 - `latest`: the newest build.
 - `4.8`: the Godot version in the image, e.g. `aljazmc/godot-buildforlinux:4.8`. Use it to stay on a known version.
-- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Godot is the official build and export templates from GitHub, pinned with `GODOT_VERSION` in the Dockerfile.
 
 ## License

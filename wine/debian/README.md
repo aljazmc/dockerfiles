@@ -103,7 +103,7 @@ docker run --rm --init -e WINEDLLOVERRIDES="mscoree,mshtml=" aljazmc/wine-debian
 
 - `latest`: the newest build.
 - `11.23`: the Wine version in the image, e.g. `aljazmc/wine-debian:11.23`. Use it to stay on a known version.
-- `11.23-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.23-20261130`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `11.23-YYYYMMDD`: the same version, built on that date (UTC), e.g. `11.23-20261130`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Wine is the WineHQ development build (`winehq-devel`), pinned with `WINE_VERSION` in the Dockerfile (`winehq-devel=11.23~*`).
 
 ## License

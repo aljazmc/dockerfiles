@@ -107,7 +107,7 @@ docker compose run --rm godot "godot --headless --import && mkdir -p build/macos
 
 ## How to export the project
 
-The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `macOS` preset, like this one. A universal build, for Intel and Apple silicon Macs, also needs `textures/vram_compression/import_etc2_astc=true` in the `[rendering]` section of `project.godot`. Godot doesn't create the output directory, so the commands do.
+The commands expect a Godot 4 project in the current directory with an `export_presets.cfg` that has a `macOS` preset, like this one. A universal build, for Intel and Apple silicon Macs, also needs `textures/vram_compression/import_etc2_astc=true` in the `[rendering]` section of `project.godot`. Godot does not create the output directory, so the commands do.
 
 ```ini
 [preset.0]
@@ -138,8 +138,8 @@ The result is the `build/macos/hello.zip` archive with `Hello.app` inside. Extra
 ### Notes
 - MacOS exports need `textures/vram_compression/import_etc2_astc=true` in `project.godot`, otherwise the export fails with a configuration error. The generated project already has it. Add it to your own projects too.
 - `application/bundle_identifier` is required. Change `com.example.hello` to your own identifier.
-- `codesign/codesign=1` signs the app ad-hoc with Godot's built-in signer. Without a signature the app doesn't start on Apple Silicon.
-- The app isn't notarized, so macOS blocks it on the first start. Allow it in "System Settings" → "Privacy & Security" → "Open Anyway", or remove the quarantine flag with `xattr -dr com.apple.quarantine Hello.app`.
+- `codesign/codesign=1` signs the app ad-hoc with Godot's built-in signer. Without a signature the app does not start on Apple Silicon.
+- The app is not notarized, so macOS blocks it on the first start. Allow it in "System Settings" → "Privacy & Security" → "Open Anyway", or remove the quarantine flag with `xattr -dr com.apple.quarantine Hello.app`.
 - `--import` imports the project's resources first. It is only needed when resources were added or changed outside of the editor.
 - `build/.gdignore` keeps Godot from importing the exported files.
 
@@ -181,7 +181,7 @@ The result is `build/hello.dmg`. Open it on a Mac and drag `Hello.app` to `Appli
 
 - `latest`: the newest build.
 - `4.8`: the Godot version in the image, e.g. `aljazmc/godot-buildformac:4.8`. Use it to stay on a known version.
-- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `4.8-YYYYMMDD`: the same version, built on that date (UTC), e.g. `4.8-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Godot is the official build and export templates from GitHub, pinned with `GODOT_VERSION` in the Dockerfile.
 
 ## License

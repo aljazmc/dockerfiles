@@ -207,7 +207,7 @@ tar -xzf hello.tar.gz
 ```
 
 ### Notes
-- `bundle.sh` takes a `.hl` file, which the launcher runs with `hl`, or an executable of HL/C, which it runs as `<name>.bin`. HL/C needs HashLink 1, which is why the image has HashLink 1.16, the last 1.x release: the C code Haxe 4.3 makes doesn't compile with the `hl.h` of HashLink 2.
+- `bundle.sh` takes a `.hl` file, which the launcher runs with `hl`, or an executable of HL/C, which it runs as `<name>.bin`. HL/C needs HashLink 1, which is why the image has HashLink 1.16, the last 1.x release: the C code Haxe 4.3 makes does not compile with the `hl.h` of HashLink 2.
 - `HDLLS` lists the HashLink libraries that are copied. Add `ssl`, `sqlite` or `mysql` if the project uses them. Their dependencies are picked up automatically. To change the lists, copy the command into the project (`cp /usr/local/bin/bundle.sh .`), edit it and run `./bundle.sh` instead.
 - `BUNDLE_LIBS` lists the libraries that are copied from the image. Everything else, such as glibc, X11, Wayland, GPU drivers, ALSA, PulseAudio and PipeWire, is expected on the target machine.
 - If the project loads resources from the `res` directory at runtime (`hxd.Res.initLocal()`), the directory is copied too. With `hxd.Res.initEmbed()` the resources are already inside the `.hl` file.
@@ -258,7 +258,7 @@ The result is `dist/hello.sh`. Copy it to the target machine and start it with `
 
 - `latest`: the newest build.
 - `2.1.0`: the Heaps version in the image, e.g. `aljazmc/heaps-buildforlinux:2.1.0`. Use it to stay on a known version.
-- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `2.1.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.1.0-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Heaps is installed from haxelib on the first start of the container (into `~/haxelib`), pinned with the `HEAPS_VERSION` environment variable set in the Dockerfile. An existing `~/haxelib` directory is kept as it is.
 
 ## License

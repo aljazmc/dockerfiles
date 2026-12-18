@@ -82,7 +82,7 @@ docker compose run --rm libreoffice sh -c "soffice --headless --convert-to pdf l
 
 - `latest`: the newest build.
 - `26.8.3.1`: the LibreOffice version in the image, e.g. `aljazmc/libreoffice-debian:26.8.3.1`. Use it to stay on a known version.
-- `26.8.3.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.8.3.1-20261207`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `26.8.3.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.8.3.1-20261207`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - LibreOffice is the Debian `libreoffice-writer` package, pinned with `LIBREOFFICE_VERSION` in the Dockerfile (`26.8.3`).
 
 ## License

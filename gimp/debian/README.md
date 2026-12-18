@@ -79,7 +79,7 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 
 - `latest`: the newest build.
 - `3.0.4`: the GIMP version in the image, e.g. `aljazmc/gimp-debian:3.0.4`. Use it to stay on a known version.
-- `3.0.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.0.4-20261129`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `3.0.4-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.0.4-20261129`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - GIMP is the Debian `gimp` package, pinned with `GIMP_VERSION` in the Dockerfile (`3.0.4`).
 
 ## License

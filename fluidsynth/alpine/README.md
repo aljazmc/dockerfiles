@@ -101,7 +101,7 @@ docker compose run --rm fluidsynth sh -c "fluidsynth -ni -F song.wav /usr/share/
 
 - `latest`: the newest build.
 - `2.6.3`: the FluidSynth version in the image, e.g. `aljazmc/fluidsynth-alpine:2.6.3`. Use it to stay on a known version.
-- `2.6.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.6.3-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `2.6.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `2.6.3-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - FluidSynth is the Alpine `fluidsynth` package, pinned with `FLUIDSYNTH_VERSION` in the Dockerfile (`fluidsynth~2.6.3`).
 
 ## License

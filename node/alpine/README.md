@@ -80,13 +80,13 @@ docker-compose run --rm node sh -c "printenv"
 ## Notes
 
 - It has no browser; [aljazmc/chromium-alpine](https://github.com/aljazmc/dockerfiles/tree/main/chromium/alpine) is this image with Chromium.
-- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine. The Node.js that `actions/setup-node` downloads doesn't run; use the one of the image.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine. The Node.js that `actions/setup-node` downloads does not run; use the one of the image.
 
 ## Tags
 
 - `latest`: the newest build.
 - `26.15.0`: the Node version in the image, e.g. `aljazmc/node-alpine:26.15.0`. Use it to stay on a known version.
-- `26.15.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.15.0-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `26.15.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.15.0-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.37.0`). Node.js is pinned to 26.15.0 with `NODE_VERSION`.
 
 ## License

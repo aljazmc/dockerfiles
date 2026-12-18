@@ -101,7 +101,7 @@ docker compose run --rm blender sh -c "blender -b scene.blend -o //render_#### -
 
 - `latest`: the newest build.
 - `5.2.3`: the Blender version in the image, e.g. `aljazmc/blender-debian:5.2.3`. Use it to stay on a known version.
-- `5.2.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `5.2.3-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `5.2.3-YYYYMMDD`: the same version, built on that date (UTC), e.g. `5.2.3-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Blender is the Debian forky package, pinned to the 5.2 series with `BLENDER_VERSION` in the Dockerfile, so the newest 5.2.x package in forky is installed.
 
 ## License

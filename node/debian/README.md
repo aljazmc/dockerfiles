@@ -84,7 +84,7 @@ docker-compose run --rm node sh -c "printenv"
 
 - `latest`: the newest build.
 - `26.15.0`: the Node version in the image, e.g. `aljazmc/node-debian:26.15.0`. Use it to stay on a known version.
-- `26.15.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.15.0-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `26.15.0-YYYYMMDD`: the same version, built on that date (UTC), e.g. `26.15.0-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.37.0`). Node.js is pinned to 26.15.0 with `NODE_VERSION`.
 
 ## License

@@ -114,7 +114,7 @@ docker run --rm --init -v .:/home/inkscape -w /home/inkscape aljazmc/inkscape-al
 
 - `latest`: the newest build.
 - `1.4.2`: the Inkscape version in the image, e.g. `aljazmc/inkscape-alpine:1.4.2`. Use it to stay on a known version.
-- `1.4.2-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.4.2-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `1.4.2-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.4.2-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Inkscape is the Alpine `inkscape` package, pinned with `INKSCAPE_VERSION` in the Dockerfile (`inkscape~1.4.2`).
 
 ## License

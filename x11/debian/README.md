@@ -97,7 +97,7 @@ docker run --rm --init aljazmc/x11-debian xvfb-run -a xterm -e true
 
 - `latest`: the newest build.
 - `1.8.12`: the libX11 version in the image, e.g. `aljazmc/x11-debian:1.8.12`. Use it to stay on a known version.
-- `1.8.12-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.12-20261122`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `1.8.12-YYYYMMDD`: the same version, built on that date (UTC), e.g. `1.8.12-20261122`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - libX11 is the Debian `libx11-6` package, pinned with `LIBX11_VERSION` in the Dockerfile (`libx11-6=2:1.8.12-*`).
 
 ## License

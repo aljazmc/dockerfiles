@@ -25,7 +25,7 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | Node.js 26.15.0 (unofficial musl build, sha256 checked) with Corepack 0.37.0 |
-| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.3, PHPUnit 13.4.8, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.32 and PHPStan 2.3.7 |
+| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.4, PHPUnit 13.5.4, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.33 and PHPStan 2.4.0 |
 | **User** | `actions` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.25.1`, `3.25.1-YYYYMMDD` (the Alpine Linux version) |
 
@@ -88,13 +88,13 @@ docker-compose run --rm node sh -c "printenv"
 - The PHP tools are for projects without their own. `composer install` gives a project the versions of its `composer.lock` in `vendor/bin`, with their standards and plug-ins; run those there.
 - PHP has the extensions bcmath, ctype, curl, dom, exif, fileinfo, gd, iconv, intl, mbstring, mysqli, openssl, pcntl, pdo_mysql, pdo_sqlite, posix, simplexml, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter and zip, pcov for the coverage of PHPUnit, and no memory limit. Others are packages: `doas apk add php84-*`.
 - PHP_CodeSniffer is a 3.x, which the WordPress standards need; 4.x is a project's `composer require` away.
-- Alpine Linux uses musl instead of glibc. `gcompat` lets simple glibc binaries that actions download run, such as Ruff (`astral-sh/ruff-action`), but not all of them: the Node.js of `actions/setup-node` doesn't; use the one of the image.
+- Alpine Linux uses musl instead of glibc. `gcompat` lets simple glibc binaries that actions download run, such as Ruff (`astral-sh/ruff-action`), but not all of them: the Node.js of `actions/setup-node` does not; use the one of the image.
 
 ## Tags
 
 - `latest`: the newest build.
 - `3.25.1`: the Alpine Linux version in the image, e.g. `aljazmc/actions-alpine:3.25.1`. Use it to stay on a known version.
-- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build gets its own tag that never moves, so use it where you need exactly the same image again.
+- `3.25.1-YYYYMMDD`: the same version, built on that date (UTC), e.g. `3.25.1-20261212`. Every build receives its own tag. To obtain exactly the same image again, pin the digest as well (`<tag>@sha256:...`), since a rebuild on the same day overwrites the tag.
 - Corepack is pinned with `COREPACK_VERSION` in the Dockerfile (`npm install -g corepack@0.37.0`). Node.js is pinned to 26.15.0 with `NODE_VERSION`.
 - PHP is the distribution's package of the 8.4 series. Composer (sha256 checked) and the PHP tools are pinned with `COMPOSER_VERSION`, `PHPUNIT_VERSION`, `PHPCS_VERSION`, `WPCS_VERSION`, `PHP_CS_FIXER_VERSION` and `PHPSTAN_VERSION`; Composer refuses versions with known vulnerabilities, so the build fails when one of them has to be raised.
 
