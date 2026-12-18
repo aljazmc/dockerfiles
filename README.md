@@ -267,7 +267,7 @@ uid=0(root) gid=0(root) groups=0(root),0(root),1(bin),2(daemon),3(sys),4(adm),6(
 ```sh
 ./project.sh publish            # build, smoke test, tag and push every image
 ./project.sh publish x11-alpine # the same for the images given
-./project.sh clean              # remove all local aljazmc/* images
+./project.sh clean              # remove sbom/, coverage/, what images left in their directories and all local aljazmc/* images
 ./project.sh scan [image...]    # write SBOMs and list HIGH and CRITICAL vulnerabilities
 ./project.sh changed main HEAD  # list the images whose directory changed between two commits
 ./project.sh lint               # check every Dockerfile for HIGH and CRITICAL misconfigurations

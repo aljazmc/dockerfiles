@@ -62,13 +62,22 @@ platforms() {
     echo "${line:-linux/amd64,linux/arm64}"
 }
 
+## the generated files: the reports of scan and coverage and, as .gitignore
+## ignores them, what trying out an image leaves in its directory; then every
+## local aljazmc/* image
 clean() {
+
+rm -rf sbom coverage
+if [ -n "$DIRS" ] && git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
+    # shellcheck disable=SC2086 # one path per directory
+    git clean -fdXq -- $DIRS
+fi
 
 for dir in $DIRS; do
 
     image=$(image_name "$dir")
 
-    docker image ls "aljazmc/$image" -q | sort -u | xargs -r docker rmi -f
+    docker image ls "aljazmc/$image" -q | sort -u | xargs -r docker rmi -f > /dev/null
 
 done
 

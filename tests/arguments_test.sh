@@ -3,8 +3,8 @@
 # Bad input is rejected: project.sh without a command, with an unknown
 # command or with one of its helpers (version, image_name) prints its usage
 # and exits 1, and tests/smoke_test.sh fails an image that doesn't exist,
-# all without calling docker. And `project.sh clean` removes the images of
-# every directory with a Dockerfile, and nothing else.
+# all without calling docker. And `project.sh clean` removes the generated
+# files, and the images of every directory with a Dockerfile and nothing else.
 #
 # Usage: tests/arguments_test.sh
 
@@ -53,11 +53,30 @@ rejects "smoke_test.sh with an image that doesn't exist" \
 rejects "smoke_test.sh with a directory that isn't an image" \
     "no directory with a Dockerfile" tests/smoke_test.sh --no-build tests
 
-# clean lists the images of every directory and removes exactly those
+# clean, on a throwaway repository with the Dockerfiles, .gitignore and
+# generated files, with DOCKERFILES_DIR: removes the generated files, keeps the
+# rest, and lists the images of every directory and removes exactly those
+REPO="$TMP/repo"
+while read -r dir; do
+    mkdir -p "$REPO/$dir"
+    cp "$ROOT/$dir/Dockerfile" "$REPO/$dir/"
+done < <(image_dirs)
+cp "$ROOT/.gitignore" "$REPO/"
+git -C "$REPO" init -q
+first=$(image_dirs | head -n1)
+mkdir -p "$REPO/sbom" "$REPO/coverage" "$REPO/$first/.cache"
+touch "$REPO/sbom/x.cdx.json" "$REPO/coverage/index.html" "$REPO/$first/.cache/x" "$REPO/$first/render.png" "$REPO/notes.txt"
 : > "$TMP/calls"
 status=0
-(cd "$ROOT" && PATH="$TMP/bin:$PATH" ./project.sh clean) > "$TMP/output" 2>&1 || status=$?
+DOCKERFILES_DIR="$REPO" PATH="$TMP/bin:$PATH" "$ROOT/project.sh" clean > "$TMP/output" 2>&1 || status=$?
 check "project.sh clean exits 0" [ "$status" -eq 0 ]
+check "project.sh clean prints nothing" [ ! -s "$TMP/output" ]
+for path in sbom coverage "$first/.cache" "$first/render.png"; do
+    check "project.sh clean removes $path" [ ! -e "$REPO/$path" ]
+done
+for path in "$first/Dockerfile" .gitignore notes.txt; do
+    check "project.sh clean keeps $path" [ -f "$REPO/$path" ]
+done
 images | sed 's/^/rmi -f id-/' > "$TMP/expected"
 grep '^rmi ' "$TMP/calls" | sort > "$TMP/actual"
 if diff -u "$TMP/expected" "$TMP/actual"; then
