@@ -10,9 +10,14 @@ LibreOffice with fonts and Poppler on Debian, for converting documents without a
 [![LibreOffice: 26.8.3.1](https://img.shields.io/badge/LibreOffice-26.8.3.1-18a303?logo=libreoffice&logoColor=white)](https://www.libreoffice.org/about-us/licenses/)
 [![LibreOffice license: MPL-2.0](https://img.shields.io/badge/LibreOffice%20license-MPL--2.0-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/libreoffice-debian) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/libreoffice/debian) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `libreoffice`, may run any command as root through `sudo` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -70,7 +75,6 @@ docker compose run --rm libreoffice sh -c "soffice --headless --convert-to pdf l
 
 ## Notes
 
-- Not intended for production use.
 - Give parallel conversions a profile of their own: `soffice -env:UserInstallation=file:///tmp/profile1 --headless ...`.
 - Java is not included, so features that need it, e.g. some of Base, are missing.
 

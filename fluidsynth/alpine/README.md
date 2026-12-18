@@ -10,9 +10,14 @@ FluidSynth with a General MIDI soundfont and FFmpeg on Alpine Linux, for renderi
 [![FluidSynth: 2.6.3](https://img.shields.io/badge/FluidSynth-2.6.3-2f6db5)](https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE)
 [![FluidSynth license: LGPL-2.1-or-later](https://img.shields.io/badge/FluidSynth%20license-LGPL--2.1--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless doas: development only](https://img.shields.io/badge/passwordless%20doas-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/fluidsynth-alpine) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/fluidsynth/alpine) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `fluidsynth`, may run any command as root through `doas` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -85,7 +90,6 @@ docker compose run --rm fluidsynth sh -c "fluidsynth -ni -F song.wav /usr/share/
 
 ## Notes
 
-- Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
 - There is no X server or audio server inside the container. Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.

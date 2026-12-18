@@ -10,9 +10,14 @@ Inkscape with its Python extensions and import and export helpers on Debian, for
 [![Inkscape: 1.4](https://img.shields.io/badge/Inkscape-1.4-000000?logo=inkscape&logoColor=white)](https://inkscape.org/about/license/)
 [![Inkscape license: GPL-2.0-or-later](https://img.shields.io/badge/Inkscape%20license-GPL--2.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/inkscape-debian) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/inkscape/debian) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `inkscape`, may run any command as root through `sudo` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 

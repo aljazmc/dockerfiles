@@ -10,9 +10,14 @@ The development release of Wine on Alpine Linux, for running 32-bit and 64-bit W
 [![Wine: 11.21](https://img.shields.io/badge/Wine-11.21-800000?logo=wine&logoColor=white)](https://www.winehq.org/license)
 [![Wine license: LGPL-2.1-or-later](https://img.shields.io/badge/Wine%20license-LGPL--2.1--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless doas: development only](https://img.shields.io/badge/passwordless%20doas-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/wine-alpine) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/wine/alpine) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `wine`, may run any command as root through `doas` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -90,7 +95,6 @@ docker run --rm --init -e WINEDLLOVERRIDES="mscoree,mshtml=" aljazmc/wine-alpine
 ## Notes
 
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.
-- Not intended for production use.
 - The container user needs the host's `render`, `video` and `audio` groups (`group_add`) to use the GPU and the sound card. Without them, apps fall back to software rendering. The group ids differ between distributions: `stat -c %g /dev/dri/renderD128 /dev/dri/card0 /dev/snd/controlC0`.
 - No X server or audio server runs inside the container, unless you start Xvfb ([Without a display](#without-a-display)). Apps use the host's X server (`DISPLAY`, `/tmp/.X11-unix`) and the host's PipeWire/PulseAudio (`XDG_RUNTIME_DIR`).
 - On the first start of a new prefix Wine asks to install Wine Mono (needed for .NET applications) and Wine Gecko (needed for applications with an embedded browser). To skip both, set `WINEDLLOVERRIDES="mscoree,mshtml="`, e.g. `docker compose run --rm -e WINEDLLOVERRIDES="mscoree,mshtml=" wine sh -c "wineboot -i"`.

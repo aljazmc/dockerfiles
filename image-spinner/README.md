@@ -10,9 +10,14 @@ The Alpine Linux build tools, for building custom Alpine ISO images with `mkimag
 [![Alpine: 3.25.1](https://img.shields.io/badge/Alpine-3.25.1-0d597f?logo=alpinelinux&logoColor=white)](https://gitlab.alpinelinux.org/alpine/abuild)
 [![Alpine license: GPL-2.0-only](https://img.shields.io/badge/Alpine%20license-GPL--2.0--only-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless doas: development only](https://img.shields.io/badge/passwordless%20doas-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/image-spinner) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/image-spinner) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `aljazmc`, may run any command as root through `doas` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 

@@ -10,9 +10,14 @@ GIMP on Alpine Linux, for painting and converting images with Python scripts wit
 [![GIMP: 3.2.4](https://img.shields.io/badge/GIMP-3.2.4-5c5543?logo=gimp&logoColor=white)](https://www.gimp.org/about/COPYING)
 [![GIMP license: GPL-3.0-or-later](https://img.shields.io/badge/GIMP%20license-GPL--3.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless doas: development only](https://img.shields.io/badge/passwordless%20doas-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/gimp-alpine) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/gimp/alpine) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `gimp`, may run any command as root through `doas` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -67,7 +72,6 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 
 ## Notes
 
-- Not intended for production use.
 - Alpine builds GIMP without some file formats: there is no PostScript (`ps`, `eps`), FITS, QOI or ASCII art (`txt`) plug-in, and no OpenEXR. aljazmc/gimp-debian has them all.
 - `gimp-console` is GIMP without a user interface; its Python plug-ins need the system Python with PyGObject, which is included.
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine.

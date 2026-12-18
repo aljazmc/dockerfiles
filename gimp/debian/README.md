@@ -10,9 +10,14 @@ GIMP on Debian, for painting and converting images with Python scripts without a
 [![GIMP: 3.0.4](https://img.shields.io/badge/GIMP-3.0.4-5c5543?logo=gimp&logoColor=white)](https://www.gimp.org/about/COPYING)
 [![GIMP license: GPL-3.0-or-later](https://img.shields.io/badge/GIMP%20license-GPL--3.0--or--later-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/gimp-debian) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/gimp/debian) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `gimp`, may run any command as root through `sudo` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -67,7 +72,6 @@ docker compose run --rm gimp sh -c "gimp-console --version"
 
 ## Notes
 
-- Not intended for production use.
 - `gimp-console` is GIMP without a user interface; its Python plug-ins need the system Python with PyGObject, which is included.
 - GIMP 3.0.4 hung once in the ICO plug-in on a busy machine: give scripts a timeout.
 

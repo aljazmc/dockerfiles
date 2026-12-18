@@ -10,9 +10,14 @@ Chromium with Node.js on Alpine, for browser tests with Playwright, with WebGL r
 [![Chromium: 158.0.8127.107](https://img.shields.io/badge/Chromium-158.0.8127.107-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
 [![Chromium license: BSD-3-Clause](https://img.shields.io/badge/Chromium%20license-BSD--3--Clause-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless doas: development only](https://img.shields.io/badge/passwordless%20doas-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/chromium-alpine) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/chromium/alpine) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `node`, may run any command as root through `doas` without a password (inherited from the Node.js image it is built on), so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -78,7 +83,6 @@ docker compose run --rm chromium yarn playwright test
 
 ## Notes
 
-- Not intended for production use.
 - It is [aljazmc/node-alpine](https://github.com/aljazmc/dockerfiles/tree/main/node/alpine) with Chromium; Chromium and SwiftShader are the Alpine packages `chromium` and `chromium-swiftshader`.
 - Alpine Linux uses musl instead of glibc. `gcompat` lets simple binaries built on glibc distributions (e.g. Debian, Ubuntu, Fedora) run here, but not all of them: prefer Alpine packages or programs built on Alpine. The Chromium that Playwright downloads starts, but failed e2e tests; use the one of the image, as above.
 - The `Failed to connect to the bus` messages are harmless: there is no D-Bus in the container.

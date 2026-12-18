@@ -10,9 +10,14 @@ A Debian image for running GitHub Actions workflows locally with [act](https://g
 [![Node.js: 26.15.0](https://img.shields.io/badge/Node.js-26.15.0-5fa04e?logo=nodedotjs&logoColor=white)](https://github.com/nodejs/node/blob/main/LICENSE)
 [![Node.js license: MIT](https://img.shields.io/badge/Node.js%20license-MIT-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/actions-debian) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/actions/debian) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `actions`, may run any command as root through `sudo` without a password, so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -80,7 +85,6 @@ docker-compose run --rm node sh -c "printenv"
 
 ## Notes
 
-- Not intended for production use.
 - The PHP tools are for projects without their own. `composer install` gives a project the versions of its `composer.lock` in `vendor/bin`, with their standards and plug-ins; run those there.
 - PHP has the extensions bcmath, ctype, curl, dom, exif, fileinfo, gd, iconv, intl, mbstring, mysqli, openssl, pcntl, pdo_mysql, pdo_sqlite, posix, simplexml, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter and zip, pcov for the coverage of PHPUnit, and no memory limit. Others are packages: `sudo apt-get install php8.4-*`.
 - PHP_CodeSniffer is a 3.x, which the WordPress standards need; 4.x is a project's `composer require` away.

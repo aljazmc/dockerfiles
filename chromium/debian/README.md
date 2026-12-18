@@ -10,9 +10,14 @@ Chromium with Node.js on Debian, for browser tests with Playwright, with WebGL r
 [![Chromium: 156.0.8078.114](https://img.shields.io/badge/Chromium-156.0.8078.114-4285f4?logo=googlechrome&logoColor=white)](https://www.chromium.org/)
 [![Chromium license: BSD-3-Clause](https://img.shields.io/badge/Chromium%20license-BSD--3--Clause-blue)](#license)
 [![CI](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/aljazmc/dockerfiles/actions/workflows/ci.yml)
+[![passwordless sudo: development only](https://img.shields.io/badge/passwordless%20sudo-development%20only-e05d44)](#intended-use)
 [![Dockerfile license: MIT](https://img.shields.io/badge/Dockerfile%20license-MIT-blue)](https://github.com/aljazmc/dockerfiles/blob/main/LICENSE)
 
 [Docker Hub](https://hub.docker.com/r/aljazmc/chromium-debian) · [Source](https://github.com/aljazmc/dockerfiles/tree/main/chromium/debian) · [All images](https://github.com/aljazmc/dockerfiles)
+
+## Intended use
+
+> **Notice:** This image is intended for development, testing and continuous integration only. Its default user, `node`, may run any command as root through `sudo` without a password (inherited from the Node.js image it is built on), so the user account inside the container does not limit what a process can do. The image is not intended for production use: do not use it to run services that are reachable from untrusted networks, and do not rely on the container user as a security boundary.
 
 ## Overview
 
@@ -78,7 +83,6 @@ docker compose run --rm chromium yarn playwright test
 
 ## Notes
 
-- Not intended for production use.
 - It is [aljazmc/node-debian](https://github.com/aljazmc/dockerfiles/tree/main/node/debian) with Chromium; Chromium is the Debian package `chromium`, which brings SwiftShader.
 - Playwright's own Chromium needs `npx playwright install --with-deps chromium`. The one of the image needs nothing else.
 - The `Failed to connect to the bus` messages are harmless: there is no D-Bus in the container.
