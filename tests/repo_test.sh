@@ -101,8 +101,8 @@ check "the actions, Blender and FluidSynth images install FFmpeg${noffmpeg[*]:+;
 # Alpine or one of this repository's Alpine images
 nogcompat=()
 for dir in "${DIRS[@]}"; do
-    grep -iE '^FROM[[:space:]]' "$dir/Dockerfile" | tail -n1 |
-        grep -qE '^FROM (alpine:|aljazmc/[a-z0-9]+-alpine:)' || continue
+    grep -qE '^FROM (alpine:|aljazmc/[a-z0-9]+-alpine:)' \
+        <<< "$(grep -iE '^FROM[[:space:]]' "$dir/Dockerfile" | tail -n1)" || continue
     grep -qE '(^|[[:space:]])gcompat([[:space:]]|$)' "$dir/Dockerfile" ||
         nogcompat+=("$dir")
 done

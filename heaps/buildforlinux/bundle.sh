@@ -27,7 +27,7 @@ for HDLL in "${HDLLS[@]}"; do
     cp /usr/local/lib/"$HDLL".hdll "$DIST"/
 done
 if [ -d res ]; then
-    cp -r res "$DIST"/
+    cp -R res "$DIST"/
 fi
 
 ldd "$DIST"/*.hdll "$DIST"/libhl.so \

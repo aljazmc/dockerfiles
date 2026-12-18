@@ -82,8 +82,9 @@ check "no ERROR is followed by a bare exit${bare:+; in: $bare}" [ -z "$bare" ]
 env_frontend=()
 for dockerfile in "${DOCKERFILES[@]}"; do
     # join continuation lines, then look at the ENV instructions
-    sed -e ':a' -e '/\\$/N; s/\\\n//; ta' "$dockerfile" |
-        grep -qE '^ENV .*DEBIAN_FRONTEND' && env_frontend+=("$dockerfile")
+    grep -qE '^ENV .*DEBIAN_FRONTEND' \
+        < <(sed -e ':a' -e '/\\$/N; s/\\\n//; ta' "$dockerfile") &&
+        env_frontend+=("$dockerfile")
 done
 check "DEBIAN_FRONTEND is never an ENV${env_frontend[*]:+; in: ${env_frontend[*]}}" \
     [ "${#env_frontend[@]}" -eq 0 ]
@@ -187,7 +188,7 @@ check "corepack never asks before a download${prompting[*]:+; in: ${prompting[*]
 # scripts by their shebang, linted no test. Every .sh file has one.
 headless=()
 for script in $(git ls-files '*.sh'); do
-    head -n1 "$script" | grep -qE '^#!.*/(env )?(ba|da|k)?sh\b' ||
+    grep -qE '^#!.*/(env )?(ba|da|k)?sh\b' <<< "$(head -n1 "$script")" ||
         headless+=("$script")
 done
 check "every .sh file has a shebang, so CI lints it${headless[*]:+; not: ${headless[*]}}" \

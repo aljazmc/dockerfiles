@@ -57,8 +57,8 @@ done
 
 kcov --exclude-region=kcov-skip-start:kcov-skip-end --merge "$OUT/merged" "${runs[@]}" > /dev/null
 # the merged report, with its data, at the top of the output directory
-cp -r "$OUT/merged/kcov-merged/." "$OUT/"
-cp -r "$OUT/merged/data" "$OUT/"
+cp -R "$OUT/merged/kcov-merged/." "$OUT/"
+cp -R "$OUT/merged/data" "$OUT/"
 
 # one line per file of coverage.json:
 #   {"file": "/w/project.sh", "percent_covered": "51.16", "covered_lines": "44", "total_lines": "86"},

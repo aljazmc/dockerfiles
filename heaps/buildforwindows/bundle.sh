@@ -30,7 +30,7 @@ for DLL in "${DLLS[@]}"; do
     cp "$HASHLINK_WIN64/$DLL.dll" "$DIST"/
 done
 if [ -d res ]; then
-    cp -r res "$DIST"/
+    cp -R res "$DIST"/
 fi
 
 (cd dist && zip -qr "$NAME-win64.zip" "$NAME-win64")

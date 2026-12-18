@@ -19,7 +19,7 @@ for DYLIB in "${DYLIBS[@]}"; do
     cp -L "$HASHLINK_MACOS/$DYLIB.dylib" "$APP/Contents/MacOS"/
 done
 if [ -d res ]; then
-    cp -r res "$APP/Contents/MacOS"/
+    cp -R res "$APP/Contents/MacOS"/
 fi
 
 cat <<EOF > "$APP/Contents/MacOS/launcher"
