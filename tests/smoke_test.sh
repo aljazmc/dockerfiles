@@ -117,7 +117,8 @@ bpy.ops.render.render(write_still=True)
                 test -s out.avif && echo "rendered out.avif"'
             fi
             # an extension built by Blender itself, as for extensions.blender.org
-            CHECK+='need curl zip unzip xmllint
+            CHECK+='
+                need curl zip unzip xmllint
                 mkdir ext
                 printf "%s\n" "schema_version = \"1.0.0\"" "id = \"smoke\"" "version = \"1.0.0\"" "name = \"Smoke\"" "tagline = \"Smoke test\"" "maintainer = \"smoke\"" "type = \"add-on\"" "blender_version_min = \"4.2.0\"" "license = [\"SPDX:MIT\"]" > ext/blender_manifest.toml
                 printf "def register():\n    pass\n\n\ndef unregister():\n    pass\n" > ext/__init__.py
