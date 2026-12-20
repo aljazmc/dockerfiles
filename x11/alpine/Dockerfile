@@ -14,6 +14,7 @@ runtimeDeps="
     doas
     gcompat
     gtk+2.0
+    imagemagick
     libpulse
     pipewire-alsa
     xterm

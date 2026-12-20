@@ -25,7 +25,7 @@ GIMP on Debian, for painting and converting images with Python scripts without a
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | GIMP 3.0.4 (Debian package) |
-| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, bash, ShellCheck 0.12.0, Ruff 0.17.7 (pip); `$GIMP` names the console, `gimp-console` |
+| **Also included** | its Python plug-in support, Ghostscript, the AVIF and HEIF encoders, Python 3 with PyGObject, Pillow, pytest and pip, DejaVu fonts, Xvfb (`xvfb-run`), ImageMagick (`import -window root shot.png`: screenshots of the virtual display), bash, ShellCheck 0.12.0, Ruff 0.17.7 (pip); `$GIMP` names the console, `gimp-console` |
 | **User** | `gimp` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `3.0.4`, `3.0.4-YYYYMMDD` |
 

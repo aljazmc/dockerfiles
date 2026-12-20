@@ -20,6 +20,7 @@ runtimeDeps="
     ffmpeg
     findutils
     gcompat
+    imagemagick
     libpulse
     mimalloc3
     pipewire-alsa
@@ -30,6 +31,7 @@ runtimeDeps="
     py3-pytest
     py3-requests
     xterm
+    xvfb-run
 "
 ## packing, checking and uploading extensions
 extensionDeps="

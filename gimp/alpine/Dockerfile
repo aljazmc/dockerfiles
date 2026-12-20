@@ -20,8 +20,10 @@ runtimeDeps="
     gcompat
     ghostscript
     gimp~$GIMP_VERSION
+    imagemagick
     libheif-aom
     libheif-x265
+    xvfb-run
 "
 python="
     py3-gobject3

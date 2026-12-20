@@ -37,6 +37,7 @@ commonDeps=(
 )
 linuxDeps=(
     g++
+    imagemagick
     libglu1-mesa-dev
     libmbedtls-dev
     libopenal-dev
@@ -50,6 +51,8 @@ linuxDeps=(
     libvorbis-dev
     make
     pipewire-bin
+    xauth
+    xvfb
 )
 ## packing, checking and submitting haxelib libraries
 haxelibDeps=(

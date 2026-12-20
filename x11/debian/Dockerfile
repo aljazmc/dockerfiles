@@ -14,6 +14,7 @@ RUN <<'EOF'
 runtimeDeps=(
     gtk2-engines-murrine
     gtk2-engines-pixbuf
+    imagemagick
     libpulse0
     pipewire-alsa
     sudo

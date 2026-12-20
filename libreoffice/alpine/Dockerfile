@@ -56,11 +56,13 @@ runtimeDeps="
     findutils
     fontconfig
     gcompat
+    imagemagick
     libreoffice-calc~$LIBREOFFICE_VERSION
     libreoffice-draw~$LIBREOFFICE_VERSION
     libreoffice-impress~$LIBREOFFICE_VERSION
     libreoffice-writer~$LIBREOFFICE_VERSION
     poppler-utils
+    xvfb-run
 "
 ## packing, checking and uploading extensions
 extensionDeps="

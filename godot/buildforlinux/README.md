@@ -25,7 +25,7 @@ Godot with its Linux export templates, for exporting Godot games for GNU/Linux a
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Godot 4.8 (official build) with export templates |
-| **Also included** | `makesh.sh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, Xvfb, ShellCheck 0.12.0 |
+| **Also included** | `makesh.sh` (self-extracting `.sh` archives), Mesa, Vulkan, PipeWire, Xvfb, ImageMagick (`import -window root shot.png`: screenshots of the virtual display), ShellCheck 0.12.0 |
 | **User** | `godot` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `4.8`, `4.8-YYYYMMDD` |
 

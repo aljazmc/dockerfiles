@@ -25,7 +25,7 @@ Haxe, Neko, HashLink and the Heaps game engine, for compiling Heaps games and bu
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Heaps 2.1.0 (installed from haxelib on the first start) |
-| **Also included** | Haxe, Neko, HashLink 1.16 (built from source), g++, SDL3, OpenAL, `bundle.sh` and `makesh.sh`, curl, zip and unzip for haxelib libraries, ShellCheck 0.12.0 |
+| **Also included** | Haxe, Neko, HashLink 1.16 (built from source), g++, SDL3, OpenAL, `bundle.sh` and `makesh.sh`, curl, zip and unzip for haxelib libraries, Xvfb (`xvfb-run`), ImageMagick (`import -window root shot.png`: screenshots of the virtual display), ShellCheck 0.12.0 |
 | **User** | `heaps` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `2.1.0`, `2.1.0-YYYYMMDD` |
 

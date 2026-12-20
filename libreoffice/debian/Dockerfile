@@ -14,12 +14,15 @@ ENV LANG=C.UTF-8 \
 RUN <<'EOF'
 runtimeDeps=(
     fontconfig
+    imagemagick
     "libreoffice-calc=4:$LIBREOFFICE_VERSION*"
     "libreoffice-draw=4:$LIBREOFFICE_VERSION*"
     "libreoffice-impress=4:$LIBREOFFICE_VERSION*"
     "libreoffice-writer=4:$LIBREOFFICE_VERSION*"
     poppler-utils
     sudo
+    xauth
+    xvfb
 )
 fonts=(
     fonts-dejavu

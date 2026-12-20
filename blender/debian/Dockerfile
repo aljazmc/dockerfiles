@@ -17,7 +17,10 @@ COPY forky.sources /etc/apt/sources.list.d/
 RUN <<'EOF'
 runDeps=(
     ca-certificates
+    imagemagick
     sudo
+    xauth
+    xvfb
 )
 ## packing, checking and uploading extensions
 extensionDeps=(

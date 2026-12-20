@@ -12,6 +12,7 @@ runtimeDeps="
     ca-certificates
     doas
     gcompat
+    imagemagick
     xvfb-run
 "
 libraries="

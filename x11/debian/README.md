@@ -25,7 +25,7 @@ A base image for GUI applications on Debian that use the host's X server, GPU an
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | libX11 1.8.12 |
-| **Also included** | xterm, GTK 2 engines, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, Xvfb, ShellCheck 0.12.0 |
+| **Also included** | xterm, GTK 2 engines, Mesa, Vulkan, Wayland client libraries, PipeWire ALSA plugin, PulseAudio client, Xvfb, ImageMagick (`import -window root shot.png`: screenshots of the virtual display), ShellCheck 0.12.0 |
 | **User** | `x11` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `1.8.12`, `1.8.12-YYYYMMDD` |
 

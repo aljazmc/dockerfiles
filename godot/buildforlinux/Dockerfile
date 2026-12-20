@@ -18,6 +18,7 @@ commonDeps=(
     unzip
 )
 linuxDeps=(
+    imagemagick
     libasound2t64
     libdbus-1-3
     libdecor-0-0

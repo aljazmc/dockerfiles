@@ -17,9 +17,12 @@ runtimeDeps=(
     fonts-dejavu-core
     ghostscript
     "gimp=$GIMP_VERSION-*"
+    imagemagick
     libheif-plugin-aomenc
     libheif-plugin-x265
     sudo
+    xauth
+    xvfb
 )
 python=(
     python3

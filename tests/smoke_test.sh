@@ -301,6 +301,17 @@ bpy.ops.render.render(write_still=True)
             return 1
             ;;
     esac
+    # the images with a virtual display take PNG screenshots of it
+    case "$1" in
+        blender-*|gimp-*|godot-buildforlinux|heaps-buildforlinux|inkscape-*|libreoffice-*|wine-*|x11-*)
+            CHECK+='
+                need xvfb-run import identify
+                xvfb-run -a -s "-screen 0 320x240x24" import -window root shot.png
+                identify -format "%m %wx%h" shot.png | grep -q "PNG 320x240"
+                echo "took shot.png of a virtual display"
+            '
+            ;;
+    esac
     # the Alpine images have gcompat, for binaries built with glibc
     CHECK+='
                 if [ -f /etc/alpine-release ]; then apk info -e gcompat; fi
