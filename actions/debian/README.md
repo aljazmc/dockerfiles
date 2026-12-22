@@ -109,5 +109,3 @@ The software in the image keeps its own license:
 | [PHP](https://www.php.net/license/) | PHP-3.01 | `/usr/share/doc/php8.4-cli/copyright` |
 | [Composer](https://github.com/composer/composer/blob/main/LICENSE), [PHP CS Fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/blob/master/LICENSE), [PHPStan](https://github.com/phpstan/phpstan/blob/HEAD/LICENSE), [WordPress standards](https://github.com/WordPress/WordPress-Coding-Standards/blob/develop/LICENSE) | MIT | `/opt/php/*/vendor` |
 | [PHPUnit](https://github.com/sebastianbergmann/phpunit/blob/main/LICENSE), [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer/blob/master/licence.txt) | BSD-3-Clause | `/opt/php/*/vendor` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

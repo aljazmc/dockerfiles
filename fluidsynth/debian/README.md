@@ -110,5 +110,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [FluidSynth](https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE) | LGPL-2.1-or-later | `/usr/share/doc/fluidsynth/copyright` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

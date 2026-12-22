@@ -93,5 +93,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [GIMP](https://www.gimp.org/about/COPYING) | GPL-3.0-or-later | `apk info --license gimp` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

@@ -270,5 +270,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [Heaps](https://github.com/HeapsIO/heaps/blob/master/LICENSE) | MIT | `~/haxelib/heaps/*/LICENSE` after the first start |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

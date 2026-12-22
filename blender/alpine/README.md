@@ -115,5 +115,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [Blender](https://www.blender.org/about/license/) | GPL-2.0-or-later | `apk info --license blender` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

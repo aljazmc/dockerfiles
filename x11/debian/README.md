@@ -109,5 +109,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [libX11](https://gitlab.freedesktop.org/xorg/lib/libx11/-/blob/master/COPYING) | X11 (MIT) | `/usr/share/doc/libx11-6/copyright` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

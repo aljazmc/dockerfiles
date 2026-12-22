@@ -229,5 +229,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [Godot Engine](https://godotengine.org/license/) | MIT | `godot --headless --version`, [godotengine.org/license](https://godotengine.org/license/) |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

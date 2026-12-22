@@ -94,5 +94,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [LibreOffice](https://www.libreoffice.org/about-us/licenses/) | MPL-2.0 | `/usr/share/doc/libreoffice-writer/copyright` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

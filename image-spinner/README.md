@@ -106,5 +106,3 @@ The software in the image keeps its own license:
 |---|---|---|
 | [abuild](https://gitlab.alpinelinux.org/alpine/abuild) | GPL-2.0-only | `apk info --license abuild` |
 | [alpine-conf](https://gitlab.alpinelinux.org/alpine/alpine-conf) | MIT | `apk info --license alpine-conf` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

@@ -123,5 +123,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [Inkscape](https://inkscape.org/about/license/) | GPL-2.0-or-later | `/usr/share/doc/inkscape/copyright` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.

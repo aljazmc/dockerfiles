@@ -98,5 +98,3 @@ The software in the image keeps its own license:
 | Software | License | In the image |
 |---|---|---|
 | [Node.js](https://github.com/nodejs/node/blob/main/LICENSE) | MIT | `/usr/local/LICENSE` |
-
-Every other package keeps its license too: `apk info --license <package>` shows it on Alpine, `/usr/share/doc/<package>/copyright` on Debian.
