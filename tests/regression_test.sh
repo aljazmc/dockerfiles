@@ -158,9 +158,11 @@ check "the packages added by fixes are still installed${dropped[*]:+; dropped: $
     [ "${#dropped[@]}" -eq 0 ]
 
 # bb4b99f: syslinux removed from image-spinner, since Alpine has it only for
-# x86, and isohybrid with it. It is installed on amd64.
+# x86, and isohybrid with it. It is installed on amd64, with the other
+# packages of its section.
+# shellcheck disable=SC2016 # $adminDeps is the text to find, not a variable
 check "image-spinner installs syslinux, with isohybrid, on amd64" \
-    grep -qE '^[[:space:]]+apk add --no-cache syslinux$' image-spinner/Dockerfile
+    grep -qE '^[[:space:]]+adminDeps="\$adminDeps syslinux"$' image-spinner/Dockerfile
 
 # 52230ef's CI run: image-spinner left aports/ with mktemp's mode 700, so
 # a host user other than uid 1000 couldn't read it. The clone is opened first.
