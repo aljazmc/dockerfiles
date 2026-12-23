@@ -1,6 +1,6 @@
 # aljazmc/actions-alpine
 
-An Alpine image for running GitHub Actions workflows locally with [act](https://github.com/nektos/act), or as a CI job container: Node.js, Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff.
+An Alpine image for running GitHub Actions workflows locally with [act](https://github.com/nektos/act), or as a CI job container: Node.js, Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and Firefox with Xvfb and ImageMagick for headless browser testing.
 
 [![Docker pulls](https://img.shields.io/docker/pulls/aljazmc/actions-alpine?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-alpine)
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/actions-alpine/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-alpine/tags)
@@ -25,7 +25,7 @@ An Alpine image for running GitHub Actions workflows locally with [act](https://
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | Node.js 26.15.0 (unofficial musl build, sha256 checked) with Corepack 0.37.0 |
-| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.5 with Composer 2.11.4, PHPUnit 13.5.4, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.33 and PHPStan 2.4.0 |
+| **Also included** | npm, Yarn (through Corepack), git, the Docker CLI, FFmpeg, Python 3, bash, gcompat, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.5 with Composer 2.11.4, PHPUnit 13.5.4, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.33 and PHPStan 2.4.0, Firefox (headless, or on a virtual display with Xvfb and `xvfb-run`), ImageMagick and the DejaVu fonts |
 | **User** | `actions` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `3.25.1`, `3.25.1-YYYYMMDD` (the Alpine Linux version) |
 

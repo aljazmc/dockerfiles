@@ -1,6 +1,6 @@
 # aljazmc/actions-debian
 
-A Debian image for running GitHub Actions workflows locally with [act](https://github.com/nektos/act), or as a CI job container: Node.js, Corepack, the Docker CLI, git, FFmpeg, ShellCheck and Ruff.
+A Debian image for running GitHub Actions workflows locally with [act](https://github.com/nektos/act), or as a CI job container: Node.js, Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and Firefox ESR with Xvfb and ImageMagick for headless browser testing.
 
 [![Docker pulls](https://img.shields.io/docker/pulls/aljazmc/actions-debian?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-debian)
 [![Image size](https://img.shields.io/docker/image-size/aljazmc/actions-debian/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/aljazmc/actions-debian/tags)
@@ -25,7 +25,7 @@ A Debian image for running GitHub Actions workflows locally with [act](https://g
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Node.js 26.15.0 (official build, GPG verified) with Corepack 0.37.0 |
-| **Also included** | npm, Yarn (through Corepack), git, Docker CE CLI with buildx and compose, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.4, PHPUnit 13.5.4, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.33 and PHPStan 2.4.0 |
+| **Also included** | npm, Yarn (through Corepack), git, Docker CE CLI with buildx and compose, FFmpeg, Python 3 with NumPy, mido, rtmidi and pytest, ShellCheck 0.12.0, Ruff 0.17.7 (pip), PHP 8.4 with Composer 2.11.4, PHPUnit 13.5.4, PHP_CodeSniffer 3.13.6 with the WordPress standards 3.4.1, PHP CS Fixer 3.95.33 and PHPStan 2.4.0, Firefox ESR (headless, or on a virtual display with Xvfb and `xvfb-run`), ImageMagick |
 | **User** | `actions` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `13.8`, `13.8-YYYYMMDD` (the Debian version) |
 

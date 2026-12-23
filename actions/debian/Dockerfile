@@ -28,6 +28,9 @@ adminDeps=(
     docker-compose-plugin
     sudo
 )
+graphicsDeps=(
+    imagemagick
+)
 libsDeps=(
     libatomic1
 )
@@ -73,6 +76,11 @@ videoDeps=(
 )
 webDeps=(
     curl
+    firefox-esr
+)
+x11Deps=(
+    xauth
+    xvfb
 )
 
 ARCH=""
@@ -84,7 +92,7 @@ esac
 
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${libsDeps[@]}" "${miscDeps[@]}" "${phpDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}"
+apt-get install -y --no-install-recommends "${graphicsDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${phpDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

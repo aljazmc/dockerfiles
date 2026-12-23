@@ -71,6 +71,13 @@ smoke() {
                 shellcheck --version
                 ruff version
                 ffmpeg -hide_banner -version | head -n1
+                # a screenshot of a red page with headless Firefox, measured with
+                # ImageMagick, and the screen of a virtual display
+                need firefox magick xvfb-run
+                firefox --version
+                firefox --headless --screenshot "$PWD/page.png" "data:text/html,<body style=\"margin:0;background:red\"><h1>page</h1>" > /dev/null 2>&1
+                magick page.png -format "%[fx:mean.r>0.9 && mean.g<0.1 ? 1 : 0]" info: | grep -qx 1 && echo "firefox: red page.png"
+                xvfb-run -a magick import -window root screen.png && magick identify -format "xvfb: %wx%h screen.png\n" screen.png
                 # the PHP tools, on a class and its test, with its coverage
                 need php composer phpunit phpcs phpcbf php-cs-fixer phpstan
                 php --version | head -n1

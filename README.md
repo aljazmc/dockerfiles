@@ -40,8 +40,8 @@ All images are published on Docker Hub under [aljazmc](https://hub.docker.com/u/
 
 | Image | Base | Software | Description |
 |---|---|---|---|
-| [actions-alpine](actions/alpine) | Alpine 3.25 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and PHP 8.5 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan. |
-| [actions-debian](actions/debian) | Debian 13.8 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, and PHP 8.4 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan. |
+| [actions-alpine](actions/alpine) | Alpine 3.25 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (unofficial musl build), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, PHP 8.5 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan, and Firefox with Xvfb and ImageMagick for headless testing. |
+| [actions-debian](actions/debian) | Debian 13.8 | Node.js 26 | For running GitHub Actions workflows with act: Node.js 26 (official build, GPG verified), Corepack, the Docker CLI, git, FFmpeg, ShellCheck, Ruff, PHP 8.4 with Composer, PHPUnit, PHP_CodeSniffer, PHP CS Fixer and PHPStan, and Firefox ESR with Xvfb and ImageMagick for headless testing. |
 | [blender-alpine](blender/alpine) | Alpine 3.25 | Blender 5.2 | Alpine package of Blender using Alpine's system Python, with FFmpeg and pytest. |
 | [blender-debian](blender/debian) | Debian forky | Blender 5.2 | Debian forky (testing) package of Blender using the system Python, with FFmpeg and pytest. |
 | [chromium-alpine](chromium/alpine) | Alpine 3.25 | Chromium 159 | node-alpine with Alpine's Chromium and WebGL on SwiftShader, for browser tests with Playwright. |

@@ -24,6 +24,12 @@ adminDeps="
     docker
     docker-cli-compose
 "
+fontsDeps="
+    font-dejavu
+"
+graphicsDeps="
+    imagemagick
+"
 libsDeps="
     gcompat
     libstdc++
@@ -82,9 +88,14 @@ videoDeps="
 "
 webDeps="
     curl
+    firefox
+"
+x11Deps="
+    xvfb
+    xvfb-run
 "
 apk upgrade --no-cache
-apk add --no-cache $adminDeps $libsDeps $miscDeps $phpDeps $pythonDeps $shellsDeps $utilsDeps $vcsDeps $videoDeps $webDeps
+apk add --no-cache $adminDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $phpDeps $pythonDeps $shellsDeps $utilsDeps $vcsDeps $videoDeps $webDeps $x11Deps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 
 addgroup -g 1000 "$USER"
