@@ -10,7 +10,7 @@ ARG TARGETARCH \
     PHPSTAN_VERSION="2.4.0" \
     PHPUNIT_VERSION="13.5.4" \
     PHP_CS_FIXER_VERSION="3.95.33" \
-    PHP_VERSION="8.4" \
+    PHP_VERSION="8.5" \
     RUFF_VERSION="0.17.7" \
     USER=actions \
     WPCS_VERSION="3.4.1"
@@ -38,34 +38,34 @@ pythonDeps="
     py3-requests
 "
 phpDeps="
-    php84~$PHP_VERSION
-    php84-bcmath
-    php84-ctype
-    php84-curl
-    php84-dom
-    php84-exif
-    php84-fileinfo
-    php84-gd
-    php84-iconv
-    php84-intl
-    php84-mbstring
-    php84-mysqli
-    php84-openssl
-    php84-pcntl
-    php84-pdo_mysql
-    php84-pdo_sqlite
-    php84-pecl-pcov
-    php84-phar
-    php84-posix
-    php84-session
-    php84-simplexml
-    php84-sodium
-    php84-sqlite3
-    php84-tokenizer
-    php84-xml
-    php84-xmlreader
-    php84-xmlwriter
-    php84-zip
+    php85~$PHP_VERSION
+    php85-bcmath
+    php85-ctype
+    php85-curl
+    php85-dom
+    php85-exif
+    php85-fileinfo
+    php85-gd
+    php85-iconv
+    php85-intl
+    php85-mbstring
+    php85-mysqli
+    php85-openssl
+    php85-pcntl
+    php85-pdo_mysql
+    php85-pdo_sqlite
+    php85-pecl-pcov
+    php85-phar
+    php85-posix
+    php85-session
+    php85-simplexml
+    php85-sodium
+    php85-sqlite3
+    php85-tokenizer
+    php85-xml
+    php85-xmlreader
+    php85-xmlwriter
+    php85-zip
 "
 dockerDeps="
     docker
@@ -106,9 +106,9 @@ fi
 
 rm -rf /tmp/*
 
-ln -sf php84 /usr/bin/php
+ln -sf php85 /usr/bin/php
 # as on Debian, whose PHP has no limit on the command line
-echo "memory_limit = -1" > /etc/php84/conf.d/99_cli.ini
+echo "memory_limit = -1" > /etc/php85/conf.d/99_cli.ini
 
 # Composer, and the PHP tools, each in a folder of its own as their dependencies
 # may conflict. Projects bring their own versions in vendor/bin with Composer.
