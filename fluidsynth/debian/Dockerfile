@@ -12,15 +12,13 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps=(
-    ffmpeg
-    fluid-soundfont-gm
-    "fluidsynth=$FLUIDSYNTH_VERSION*"
-    libpulse0
-    pipewire-alsa
+adminDeps=(
     sudo
 )
-python=(
+libsDeps=(
+    libpulse0
+)
+pythonDeps=(
     python3
     python3-mido
     python3-numpy
@@ -29,9 +27,17 @@ python=(
     python3-rtmidi
     python3-venv
 )
+soundDeps=(
+    fluid-soundfont-gm
+    "fluidsynth=$FLUIDSYNTH_VERSION*"
+    pipewire-alsa
+)
+videoDeps=(
+    ffmpeg
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${python[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${libsDeps[@]}" "${pythonDeps[@]}" "${soundDeps[@]}" "${videoDeps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

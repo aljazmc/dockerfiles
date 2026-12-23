@@ -12,19 +12,17 @@ ENV LANG=C.UTF-8 \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps=(
-    fontconfig
-    imagemagick
+adminDeps=(
+    sudo
+)
+editorsDeps=(
     "libreoffice-calc=4:$LIBREOFFICE_VERSION*"
     "libreoffice-draw=4:$LIBREOFFICE_VERSION*"
     "libreoffice-impress=4:$LIBREOFFICE_VERSION*"
     "libreoffice-writer=4:$LIBREOFFICE_VERSION*"
-    poppler-utils
-    sudo
-    xauth
-    xvfb
 )
-fonts=(
+fontsDeps=(
+    fontconfig
     fonts-dejavu
     fonts-lato
     fonts-liberation
@@ -35,26 +33,39 @@ fonts=(
     fonts-tuffy
     fonts-urw-base35
 )
-## writing, packing, checking and uploading extensions
-extensionDeps=(
-    ca-certificates
-    curl
-    libxml2-utils
-    "libreoffice-script-provider-python=4:$LIBREOFFICE_VERSION*"
-    "python3-uno=4:$LIBREOFFICE_VERSION*"
-    unzip
-    zip
+graphicsDeps=(
+    imagemagick
 )
-python=(
+miscDeps=(
+    ca-certificates
+)
+pythonDeps=(
+    "libreoffice-script-provider-python=4:$LIBREOFFICE_VERSION*"
     python3
     python3-pil
     python3-pip
     python3-pytest
+    "python3-uno=4:$LIBREOFFICE_VERSION*"
     python3-venv
+)
+textDeps=(
+    libxml2-utils
+)
+utilsDeps=(
+    poppler-utils
+    unzip
+    zip
+)
+webDeps=(
+    curl
+)
+x11Deps=(
+    xauth
+    xvfb
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${fonts[@]}" "${python[@]}" "${extensionDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${editorsDeps[@]}" "${fontsDeps[@]}" "${graphicsDeps[@]}" "${miscDeps[@]}" "${pythonDeps[@]}" "${textDeps[@]}" "${utilsDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

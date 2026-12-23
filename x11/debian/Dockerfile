@@ -11,23 +11,20 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps=(
-    gtk2-engines-murrine
+adminDeps=(
+    sudo
+)
+graphicsDeps=(
     gtk2-engines-pixbuf
     imagemagick
-    libpulse0
-    pipewire-alsa
-    sudo
-    xauth
-    xterm
-    xvfb
 )
-libraries=(
+libsDeps=(
     libdecor-0-0
     libegl1
     libgl1
     libgl1-mesa-dri
     libglx-mesa0
+    libpulse0
     libsndio7.0
     libvorbisfile3
     libvulkan1
@@ -44,9 +41,18 @@ libraries=(
     libxss1
     mesa-vulkan-drivers
 )
+soundDeps=(
+    pipewire-alsa
+)
+x11Deps=(
+    gtk2-engines-murrine
+    xauth
+    xterm
+    xvfb
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${libraries[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${soundDeps[@]}" "${x11Deps[@]}"
 apt-get dist-clean
 
 groupadd --gid 1000 "$USER"

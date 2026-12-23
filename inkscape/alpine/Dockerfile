@@ -12,26 +12,41 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps="
-    aspell
-    aspell-en
-    bash
+adminDeps="
     doas
-    fig2dev
-    findutils
+"
+fontsDeps="
     font-dejavu
-    gcompat
-    ghostscript
+"
+graphicsDeps="
+    fig2dev
     imagemagick
     inkscape~$INKSCAPE_VERSION
-    libwmf
     rsvg-convert
-    ruby
-    xterm
-    xvfb-run
 "
-python="
+libsDeps="
+    gcompat
     gtksourceview4
+    libwmf
+    libxcursor
+    libxi
+    libxinerama
+    libxkbcommon
+    libxkbcommon-x11
+    libxml2-utils
+    libxrandr
+    libxscrnsaver
+    mesa-dri-gallium
+    mesa-egl
+    mesa-gl
+    wayland-libs-client
+    wayland-libs-cursor
+    wayland-libs-egl
+"
+miscDeps="
+    ca-certificates
+"
+pythonDeps="
     py3-beautifulsoup4
     py3-cairo
     py3-cssselect
@@ -45,36 +60,36 @@ python="
     py3-pip
     py3-platformdirs
     py3-pyserial
+    py3-pytest
     py3-requests
     py3-tinycss2
     python3
 "
-## packing, checking and uploading extensions
-extensionDeps="
-    ca-certificates
-    curl
-    libxml2-utils
-    py3-pytest
+rubyDeps="
+    ruby
+"
+shellsDeps="
+    bash
+"
+textDeps="
+    aspell
+    aspell-en
+    ghostscript
+"
+utilsDeps="
+    findutils
     unzip
     zip
 "
-libraries="
-    libxcursor
-    libxi
-    libxinerama
-    libxkbcommon
-    libxkbcommon-x11
-    libxrandr
-    libxscrnsaver
-    mesa-dri-gallium
-    mesa-egl
-    mesa-gl
-    wayland-libs-client
-    wayland-libs-cursor
-    wayland-libs-egl
+webDeps="
+    curl
+"
+x11Deps="
+    xterm
+    xvfb-run
 "
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $python $extensionDeps $libraries
+apk add --no-cache $adminDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $pythonDeps $rubyDeps $shellsDeps $textDeps $utilsDeps $webDeps $x11Deps
 
 # scour is only packaged in Alpine's testing repository
 pip3 install --no-cache-dir --break-system-packages scour

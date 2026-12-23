@@ -8,17 +8,19 @@ ARG USER=wine \
 ENV PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps="
-    ca-certificates
+adminDeps="
     doas
-    gcompat
-    imagemagick
-    xvfb-run
 "
-libraries="
-    dbus-libs
+fontsDeps="
     fontconfig
+"
+graphicsDeps="
+    imagemagick
+"
+libsDeps="
+    dbus-libs
     freetype
+    gcompat
     gnutls
     libpulse
     libxcomposite
@@ -33,15 +35,23 @@ libraries="
     mesa-vulkan-ati
     mesa-vulkan-intel
     mesa-vulkan-swrast
-    pipewire-alsa
     sdl2
     vulkan-loader
 "
-wine="
+miscDeps="
+    ca-certificates
+"
+otherosfsDeps="
     wine~$WINE_VERSION
 "
+soundDeps="
+    pipewire-alsa
+"
+x11Deps="
+    xvfb-run
+"
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $libraries $wine
+apk add --no-cache $adminDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $otherosfsDeps $soundDeps $x11Deps
 
 addgroup -g 1000 "$USER"
 adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"

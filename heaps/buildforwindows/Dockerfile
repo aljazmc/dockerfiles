@@ -12,10 +12,18 @@ ENV HASHLINK_VERSION="1.16" \
     USER=heaps
 
 RUN <<'EOT'
-commonDeps=(
-    ca-certificates
-    git
+adminDeps=(
+    sudo
+)
+develDeps=(
+    gcc-mingw-w64-x86-64
     haxe
+    nsis
+)
+interpretersDeps=(
+    neko
+)
+libsDeps=(
     libapr1t64
     libgc1
     libgtk-3-0t64
@@ -27,21 +35,27 @@ commonDeps=(
     libpcre2-8-0
     libsndio7.0
     libsqlite3-0
-    neko
-    rsync
-    sudo
     zlib1g
 )
-windowsDeps=(
-    curl
-    gcc-mingw-w64-x86-64
-    nsis
+miscDeps=(
+    ca-certificates
+)
+netDeps=(
+    rsync
+)
+utilsDeps=(
     unzip
     zip
 )
+vcsDeps=(
+    git
+)
+webDeps=(
+    curl
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${windowsDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${develDeps[@]}" "${interpretersDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${netDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${webDeps[@]}"
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink

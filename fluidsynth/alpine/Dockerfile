@@ -12,25 +12,35 @@ ENV LANG=C \
     SOUNDFONT=/usr/share/soundfonts/default.sf2
 
 RUN <<'EOF'
-runtimeDeps="
-    bash
+adminDeps="
     doas
-    ffmpeg
-    findutils
-    fluidsynth~$FLUIDSYNTH_VERSION
+"
+libsDeps="
     gcompat
     libpulse
-    pipewire-alsa
-    soundfont-timgm
 "
-python="
+pythonDeps="
     py3-numpy
     py3-pip
     py3-pytest
     python3
 "
+shellsDeps="
+    bash
+"
+soundDeps="
+    fluidsynth~$FLUIDSYNTH_VERSION
+    pipewire-alsa
+    soundfont-timgm
+"
+utilsDeps="
+    findutils
+"
+videoDeps="
+    ffmpeg
+"
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $python
+apk add --no-cache $adminDeps $libsDeps $pythonDeps $shellsDeps $soundDeps $utilsDeps $videoDeps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 
 addgroup -g 1000 "$USER"

@@ -12,21 +12,31 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH="$PATH:/home/$USER:/home/$USER/.yarn/releases"
 
 RUN <<'EOF'
-runtimeDeps=(
+adminDeps=(
+    sudo
+)
+libsDeps=(
+    libatomic1
+)
+miscDeps=(
     ca-certificates
-    curl
+)
+utilsDeps=(
     dirmngr
-    git
     gpg
     gpg-agent
-    libatomic1
-    sudo
     tar
     xz-utils
 )
+vcsDeps=(
+    git
+)
+webDeps=(
+    curl
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${webDeps[@]}"
 apt-get dist-clean
 
 groupadd --gid 1000 "$USER"

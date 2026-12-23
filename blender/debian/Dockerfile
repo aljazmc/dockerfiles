@@ -15,27 +15,24 @@ ENV LANG=C \
 COPY forky.sources /etc/apt/sources.list.d/
 
 RUN <<'EOF'
-runDeps=(
-    ca-certificates
-    imagemagick
+adminDeps=(
     sudo
-    xauth
-    xvfb
 )
-## packing, checking and uploading extensions
-extensionDeps=(
-    curl
-    libxml2-utils
-    unzip
-    zip
+graphicsDeps=(
+    "blender=$BLENDER_VERSION*"
+    imagemagick
 )
-blenderDeps=(
-    ffmpeg
+libsDeps=(
     libegl1
     libgbm1
     libgl1-mesa-dri
     libheif-plugin-aomenc
     libopengl0
+)
+miscDeps=(
+    ca-certificates
+)
+pythonDeps=(
     python3-all
     python3-cattr
     python3-numpy
@@ -43,9 +40,26 @@ blenderDeps=(
     python3-pytest
     python3-requests
 )
+textDeps=(
+    libxml2-utils
+)
+utilsDeps=(
+    unzip
+    zip
+)
+videoDeps=(
+    ffmpeg
+)
+webDeps=(
+    curl
+)
+x11Deps=(
+    xauth
+    xvfb
+)
 apt-get update
 apt-get full-upgrade -y
-apt-get install -y --no-install-recommends "${runDeps[@]}" "${extensionDeps[@]}" "${blenderDeps[@]}" "blender=$BLENDER_VERSION*"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${pythonDeps[@]}" "${textDeps[@]}" "${utilsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages --disable-pip-version-check "ruff==$RUFF_VERSION"
 python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages --disable-pip-version-check --target=/usr/share/blender/scripts/modules "DracoPy==$DRACO_VERSION"
 

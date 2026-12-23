@@ -9,10 +9,16 @@ ENV HASHLINK_MACOS=/usr/local/hashlink-macos \
     USER=heaps
 
 RUN <<'EOT'
-commonDeps=(
-    ca-certificates
-    git
+adminDeps=(
+    sudo
+)
+develDeps=(
     haxe
+)
+interpretersDeps=(
+    neko
+)
+libsDeps=(
     libapr1t64
     libgc1
     libgtk-3-0t64
@@ -24,19 +30,29 @@ commonDeps=(
     libpcre2-8-0
     libsndio7.0
     libsqlite3-0
-    neko
-    rsync
-    sudo
     zlib1g
 )
-macDeps=(
-    curl
+miscDeps=(
+    ca-certificates
+)
+netDeps=(
+    rsync
+)
+otherosfsDeps=(
     xorriso
+)
+utilsDeps=(
     zip
+)
+vcsDeps=(
+    git
+)
+webDeps=(
+    curl
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${macDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${develDeps[@]}" "${interpretersDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${netDeps[@]}" "${otherosfsDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${webDeps[@]}"
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink

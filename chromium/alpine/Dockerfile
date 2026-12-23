@@ -7,15 +7,21 @@ ARG USER=node
 USER root
 
 RUN <<'EOF'
-chromiumDeps="
-    bash
-    chromium
-    chromium-swiftshader
+fontsDeps="
     font-freefont
+"
+libsDeps="
     gcompat
 "
+shellsDeps="
+    bash
+"
+webDeps="
+    chromium
+    chromium-swiftshader
+"
 apk upgrade --no-cache
-apk add --no-cache $chromiumDeps
+apk add --no-cache $fontsDeps $libsDeps $shellsDeps $webDeps
 
 chromium --version
 EOF

@@ -11,43 +11,25 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps="
-    bash
-    blender~$BLENDER_VERSION
+adminDeps="
+    doas
+"
+graphicsDeps="
     blender-headless~$BLENDER_VERSION
     blender-shared~$BLENDER_VERSION
-    doas
-    ffmpeg
-    findutils
-    gcompat
+    blender~$BLENDER_VERSION
     imagemagick
-    libpulse
-    mimalloc3
-    pipewire-alsa
-    py3-blender
-    py3-cattrs
-    py3-numpy
-    py3-pip
-    py3-pytest
-    py3-requests
-    xterm
-    xvfb-run
 "
-## packing, checking and uploading extensions
-extensionDeps="
-    ca-certificates
-    curl
-    libxml2-utils
-    unzip
-    zip
-"
-libraries="
+libsDeps="
+    gcompat
     libdecor
+    libpulse
     libxcursor
     libxi
     libxinerama
     libxkbcommon
     libxkbcommon-x11
+    libxml2-utils
     libxrandr
     libxscrnsaver
     mesa-dri-gallium
@@ -57,13 +39,46 @@ libraries="
     mesa-vulkan-intel
     mesa-vulkan-nouveau
     mesa-vulkan-swrast
+    mimalloc3
     vulkan-loader
     wayland-libs-client
     wayland-libs-cursor
     wayland-libs-egl
 "
+miscDeps="
+    ca-certificates
+"
+pythonDeps="
+    py3-blender
+    py3-cattrs
+    py3-numpy
+    py3-pip
+    py3-pytest
+    py3-requests
+"
+shellsDeps="
+    bash
+"
+soundDeps="
+    pipewire-alsa
+"
+utilsDeps="
+    findutils
+    unzip
+    zip
+"
+videoDeps="
+    ffmpeg
+"
+webDeps="
+    curl
+"
+x11Deps="
+    xterm
+    xvfb-run
+"
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $extensionDeps $libraries
+apk add --no-cache $adminDeps $graphicsDeps $libsDeps $miscDeps $pythonDeps $shellsDeps $soundDeps $utilsDeps $videoDeps $webDeps $x11Deps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 
 addgroup -g 1000 "$USER"

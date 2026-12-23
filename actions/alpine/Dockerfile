@@ -19,26 +19,19 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH="$PATH:/home/$USER:/home/$USER/.yarn/releases"
 
 RUN <<EOF
-runtimeDeps="
-    bash
-    ca-certificates
-    curl
+adminDeps="
     doas
-    ffmpeg
-    findutils
+    docker
+    docker-cli-compose
+"
+libsDeps="
     gcompat
-    git
     libstdc++
 "
-pythonDeps="
-    py3-cattrs
-    py3-numpy
-    py3-pip
-    py3-pytest
-    py3-requests
+miscDeps="
+    ca-certificates
 "
 phpDeps="
-    php85~$PHP_VERSION
     php85-bcmath
     php85-ctype
     php85-curl
@@ -66,13 +59,32 @@ phpDeps="
     php85-xmlreader
     php85-xmlwriter
     php85-zip
+    php85~$PHP_VERSION
 "
-dockerDeps="
-    docker
-    docker-cli-compose
+pythonDeps="
+    py3-cattrs
+    py3-numpy
+    py3-pip
+    py3-pytest
+    py3-requests
+"
+shellsDeps="
+    bash
+"
+utilsDeps="
+    findutils
+"
+vcsDeps="
+    git
+"
+videoDeps="
+    ffmpeg
+"
+webDeps="
+    curl
 "
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $pythonDeps $phpDeps $dockerDeps
+apk add --no-cache $adminDeps $libsDeps $miscDeps $phpDeps $pythonDeps $shellsDeps $utilsDeps $vcsDeps $videoDeps $webDeps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 
 addgroup -g 1000 "$USER"

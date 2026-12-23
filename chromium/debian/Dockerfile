@@ -8,13 +8,15 @@ ARG DEBIAN_FRONTEND=noninteractive \
 USER root
 
 RUN <<'EOF'
-chromiumDeps=(
-    chromium
+fontsDeps=(
     fonts-freefont-ttf
+)
+webDeps=(
+    chromium
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${chromiumDeps[@]}"
+apt-get install -y --no-install-recommends "${fontsDeps[@]}" "${webDeps[@]}"
 apt-get dist-clean
 
 chromium --version

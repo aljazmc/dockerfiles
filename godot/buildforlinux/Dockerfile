@@ -10,19 +10,18 @@ ENV USER=godot \
     XDG_DATA_HOME=/usr/local/share
 
 RUN <<'EOT'
-commonDeps=(
-    ca-certificates
-    curl
-    libfontconfig1
+adminDeps=(
     sudo
-    unzip
 )
-linuxDeps=(
+graphicsDeps=(
     imagemagick
+)
+libsDeps=(
     libasound2t64
     libdbus-1-3
     libdecor-0-0
     libegl1
+    libfontconfig1
     libgl1
     libgl1-mesa-dri
     libglx-mesa0
@@ -41,13 +40,26 @@ linuxDeps=(
     libxrandr2
     libxrender1
     mesa-vulkan-drivers
+)
+miscDeps=(
+    ca-certificates
+)
+utilsDeps=(
+    unzip
+)
+videoDeps=(
     pipewire-bin
+)
+webDeps=(
+    curl
+)
+x11Deps=(
     xauth
     xvfb
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${linuxDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${utilsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 rm -rf /var/lib/apt/lists/*
 
 ARCH=""

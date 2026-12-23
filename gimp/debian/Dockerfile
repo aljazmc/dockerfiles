@@ -13,18 +13,21 @@ ENV GIMP=gimp-console \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps=(
+adminDeps=(
+    sudo
+)
+fontsDeps=(
     fonts-dejavu-core
-    ghostscript
+)
+graphicsDeps=(
     "gimp=$GIMP_VERSION-*"
     imagemagick
+)
+libsDeps=(
     libheif-plugin-aomenc
     libheif-plugin-x265
-    sudo
-    xauth
-    xvfb
 )
-python=(
+pythonDeps=(
     python3
     python3-gi
     python3-pil
@@ -32,9 +35,16 @@ python=(
     python3-pytest
     python3-venv
 )
+textDeps=(
+    ghostscript
+)
+x11Deps=(
+    xauth
+    xvfb
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${python[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${fontsDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${pythonDeps[@]}" "${textDeps[@]}" "${x11Deps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

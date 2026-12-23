@@ -7,7 +7,7 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
 
 RUN <<'EOF'
-fonts=(
+fontsDeps=(
     fonts-dejavu
     fonts-lato
     fonts-liberation
@@ -20,7 +20,7 @@ fonts=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${fonts[@]}"
+apt-get install -y --no-install-recommends "${fontsDeps[@]}"
 apt-get dist-clean
 
 # the files behind the links into other folders, and the licenses
@@ -50,36 +50,51 @@ COPY --from=fonts /out/fonts /usr/share/fonts/debian
 COPY --from=fonts /out/licenses /usr/share/licenses/debian-fonts
 
 RUN <<'EOF'
-runtimeDeps="
-    bash
+adminDeps="
     doas
-    findutils
-    fontconfig
-    gcompat
-    imagemagick
+"
+editorsDeps="
     libreoffice-calc~$LIBREOFFICE_VERSION
     libreoffice-draw~$LIBREOFFICE_VERSION
     libreoffice-impress~$LIBREOFFICE_VERSION
     libreoffice-writer~$LIBREOFFICE_VERSION
-    poppler-utils
-    xvfb-run
 "
-## packing, checking and uploading extensions
-extensionDeps="
-    ca-certificates
-    curl
+fontsDeps="
+    fontconfig
+"
+graphicsDeps="
+    imagemagick
+"
+libsDeps="
+    gcompat
     libxml2-utils
-    unzip
-    zip
 "
-python="
+miscDeps="
+    ca-certificates
+"
+pythonDeps="
     py3-pillow
     py3-pip
     py3-pytest
     python3
 "
+shellsDeps="
+    bash
+"
+utilsDeps="
+    findutils
+    poppler-utils
+    unzip
+    zip
+"
+webDeps="
+    curl
+"
+x11Deps="
+    xvfb-run
+"
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $extensionDeps $python
+apk add --no-cache $adminDeps $editorsDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $pythonDeps $shellsDeps $utilsDeps $webDeps $x11Deps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 fc-cache -f
 

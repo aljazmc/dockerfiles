@@ -10,18 +10,16 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps="
+adminDeps="
     doas
-    gcompat
-    gtk+2.0
-    imagemagick
-    libpulse
-    pipewire-alsa
-    xterm
-    xvfb-run
 "
-libraries="
+graphicsDeps="
+    imagemagick
+"
+libsDeps="
+    gcompat
     libdecor
+    libpulse
     libvorbis
     libx11~$LIBX11_VERSION
     libxcursor
@@ -43,8 +41,18 @@ libraries="
     wayland-libs-cursor
     wayland-libs-egl
 "
+oldlibsDeps="
+    gtk+2.0
+"
+soundDeps="
+    pipewire-alsa
+"
+x11Deps="
+    xterm
+    xvfb-run
+"
 apk upgrade --no-cache
-apk add --no-cache $runtimeDeps $libraries
+apk add --no-cache $adminDeps $graphicsDeps $libsDeps $oldlibsDeps $soundDeps $x11Deps
 
 addgroup -g 1000 "$USER"
 adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"

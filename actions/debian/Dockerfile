@@ -20,29 +20,19 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH="$PATH:/home/$USER:/home/$USER/.yarn/releases:/opt/hostedtoolcache/ruff/$RUFF_VERSION/x86_64"
 
 RUN <<'EOF'
-runtimeDeps=(
-    ca-certificates
-    curl
-    dirmngr
-    ffmpeg
-    git
-    gpg
-    gpg-agent
-    libatomic1
+adminDeps=(
+    containerd.io
+    docker-buildx-plugin
+    docker-ce
+    docker-ce-cli
+    docker-compose-plugin
     sudo
-    tar
-    unzip
-    xz-utils
 )
-pythonDeps=(
-    python-is-python3
-    python3
-    python3-mido
-    python3-numpy
-    python3-pip
-    python3-pytest
-    python3-rtmidi
-    python3-venv
+libsDeps=(
+    libatomic1
+)
+miscDeps=(
+    ca-certificates
 )
 phpDeps=(
     "php$PHP_VERSION-bcmath"
@@ -57,12 +47,32 @@ phpDeps=(
     "php$PHP_VERSION-xml"
     "php$PHP_VERSION-zip"
 )
-dockerDeps=(
-    docker-ce
-    docker-ce-cli
-    containerd.io
-    docker-buildx-plugin
-    docker-compose-plugin
+pythonDeps=(
+    python-is-python3
+    python3
+    python3-mido
+    python3-numpy
+    python3-pip
+    python3-pytest
+    python3-rtmidi
+    python3-venv
+)
+utilsDeps=(
+    dirmngr
+    gpg
+    gpg-agent
+    tar
+    unzip
+    xz-utils
+)
+vcsDeps=(
+    git
+)
+videoDeps=(
+    ffmpeg
+)
+webDeps=(
+    curl
 )
 
 ARCH=""
@@ -74,7 +84,7 @@ esac
 
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${pythonDeps[@]}" "${phpDeps[@]}"
+apt-get install -y --no-install-recommends "${libsDeps[@]}" "${miscDeps[@]}" "${phpDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 
@@ -95,7 +105,7 @@ echo "Signed-By: /etc/apt/keyrings/docker.asc" >> /etc/apt/sources.list.d/docker
 
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${dockerDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}"
 
 groupadd --gid 1000 "$USER"
 useradd --uid 1000 --gid "$USER" --shell /bin/bash --create-home "$USER"

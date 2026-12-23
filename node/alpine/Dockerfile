@@ -11,9 +11,28 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH="$PATH:/home/$USER:/home/$USER/.yarn/releases"
 
 RUN <<EOF
+adminDeps="
+    doas
+"
+libsDeps="
+    gcompat
+    libstdc++
+"
+miscDeps="
+    ca-certificates
+"
+shellsDeps="
+    bash
+"
+vcsDeps="
+    git
+"
+webDeps="
+    curl
+"
 apk upgrade --no-cache
-apk add --no-cache bash ca-certificates doas gcompat git libstdc++
-apk add --no-cache --virtual .build-deps curl
+apk add --no-cache $adminDeps $libsDeps $miscDeps $shellsDeps $vcsDeps
+apk add --no-cache --virtual .build-deps $webDeps
 
 addgroup -g 1000 "$USER"
 adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"

@@ -10,19 +10,27 @@ ENV USER=godot \
     XDG_DATA_HOME=/usr/local/share
 
 RUN <<'EOT'
-commonDeps=(
-    ca-certificates
-    curl
-    libfontconfig1
+adminDeps=(
     sudo
+)
+libsDeps=(
+    libfontconfig1
+)
+miscDeps=(
+    ca-certificates
+)
+otherosfsDeps=(
+    xorriso
+)
+utilsDeps=(
     unzip
 )
-macDeps=(
-    xorriso
+webDeps=(
+    curl
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${macDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${otherosfsDeps[@]}" "${utilsDeps[@]}" "${webDeps[@]}"
 rm -rf /var/lib/apt/lists/*
 
 ARCH=""

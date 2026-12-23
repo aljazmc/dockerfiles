@@ -13,56 +13,24 @@ ENV LANG=C \
     PATH="$PATH:/home/$USER"
 
 RUN <<'EOF'
-runtimeDeps=(
-    aspell
-    aspell-en
-    fig2dev
+adminDeps=(
+    sudo
+)
+fontsDeps=(
     fonts-dejavu
-    ghostscript
+)
+graphicsDeps=(
+    fig2dev
     imagemagick
     "inkscape=$INKSCAPE_VERSION-*"
-    libimage-magick-perl
     librsvg2-bin
     libwmf-bin
-    ruby
-    sudo
-    xauth
-    xterm
-    xvfb
 )
-python=(
+introspectionDeps=(
     gir1.2-gtk-3.0
     gir1.2-gtksource-4
-    python3
-    python3-bs4
-    python3-cairo
-    python3-cssselect
-    python3-gi
-    python3-gi-cairo
-    python3-html5lib
-    python3-lxml
-    python3-numpy
-    python3-packaging
-    python3-pil
-    python3-pip
-    python3-platformdirs
-    python3-pyparsing
-    python3-requests
-    python3-scour
-    python3-serial
-    python3-tinycss2
-    python3-webencodings
 )
-## packing, checking and uploading extensions
-extensionDeps=(
-    ca-certificates
-    curl
-    libxml2-utils
-    python3-pytest
-    unzip
-    zip
-)
-libraries=(
+libsDeps=(
     libegl1
     libgl1
     libgl1-mesa-dri
@@ -78,9 +46,58 @@ libraries=(
     libxrandr2
     libxss1
 )
+miscDeps=(
+    ca-certificates
+)
+perlDeps=(
+    libimage-magick-perl
+)
+pythonDeps=(
+    python3
+    python3-bs4
+    python3-cairo
+    python3-cssselect
+    python3-gi
+    python3-gi-cairo
+    python3-html5lib
+    python3-lxml
+    python3-numpy
+    python3-packaging
+    python3-pil
+    python3-pip
+    python3-platformdirs
+    python3-pyparsing
+    python3-pytest
+    python3-requests
+    python3-scour
+    python3-serial
+    python3-tinycss2
+    python3-webencodings
+)
+rubyDeps=(
+    ruby
+)
+textDeps=(
+    aspell
+    aspell-en
+    ghostscript
+    libxml2-utils
+)
+utilsDeps=(
+    unzip
+    zip
+)
+webDeps=(
+    curl
+)
+x11Deps=(
+    xauth
+    xterm
+    xvfb
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${runtimeDeps[@]}" "${python[@]}" "${extensionDeps[@]}" "${libraries[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${fontsDeps[@]}" "${graphicsDeps[@]}" "${introspectionDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${perlDeps[@]}" "${pythonDeps[@]}" "${rubyDeps[@]}" "${textDeps[@]}" "${utilsDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 pip3 install --no-cache-dir --break-system-packages --root-user-action=ignore "ruff==$RUFF_VERSION"
 apt-get dist-clean
 

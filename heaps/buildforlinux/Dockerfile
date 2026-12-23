@@ -16,10 +16,32 @@ ENV HASHLINK_VERSION="1.16" \
     USER=heaps
 
 RUN <<'EOT'
-commonDeps=(
-    ca-certificates
-    git
+adminDeps=(
+    sudo
+)
+develDeps=(
+    g++
     haxe
+    make
+)
+graphicsDeps=(
+    imagemagick
+)
+interpretersDeps=(
+    neko
+)
+libdevelDeps=(
+    libglu1-mesa-dev
+    libmbedtls-dev
+    libopenal-dev
+    libpng-dev
+    libsdl3-dev
+    libsqlite3-dev
+    libturbojpeg0-dev
+    libuv1-dev
+    libvorbis-dev
+)
+libsDeps=(
     libapr1t64
     libgc1
     libgtk-3-0t64
@@ -29,40 +51,37 @@ commonDeps=(
     libmbedx509-7
     libneko2
     libpcre2-8-0
+    libpulse0
+    libsndio7.0
     libsqlite3-0
-    neko
-    rsync
-    sudo
     zlib1g
 )
-linuxDeps=(
-    g++
-    imagemagick
-    libglu1-mesa-dev
-    libmbedtls-dev
-    libopenal-dev
-    libpng-dev
-    libpulse0
-    libsdl3-dev
-    libsndio7.0
-    libsqlite3-dev
-    libturbojpeg0-dev
-    libuv1-dev
-    libvorbis-dev
-    make
-    pipewire-bin
-    xauth
-    xvfb
+miscDeps=(
+    ca-certificates
 )
-## packing, checking and submitting haxelib libraries
-haxelibDeps=(
-    curl
+netDeps=(
+    rsync
+)
+utilsDeps=(
     unzip
     zip
 )
+vcsDeps=(
+    git
+)
+videoDeps=(
+    pipewire-bin
+)
+webDeps=(
+    curl
+)
+x11Deps=(
+    xauth
+    xvfb
+)
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${commonDeps[@]}" "${linuxDeps[@]}" "${haxelibDeps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${develDeps[@]}" "${graphicsDeps[@]}" "${interpretersDeps[@]}" "${libdevelDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${netDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink
