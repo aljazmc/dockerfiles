@@ -52,6 +52,9 @@ pythonDeps="
     py3-blender
     py3-cattrs
     py3-numpy
+    py3-openimageio
+    py3-osl
+    py3-pillow
     py3-pip
     py3-pytest
     py3-requests

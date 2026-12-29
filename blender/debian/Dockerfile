@@ -27,6 +27,7 @@ libsDeps=(
     libgbm1
     libgl1-mesa-dri
     libheif-plugin-aomenc
+    libmagickcore-7.q16-10-extra
     libopengl0
 )
 miscDeps=(
@@ -36,8 +37,10 @@ pythonDeps=(
     python3-all
     python3-cattr
     python3-numpy
+    python3-pil
     python3-pip
     python3-pytest
+    python3-pyvirtualdisplay
     python3-requests
 )
 textDeps=(
