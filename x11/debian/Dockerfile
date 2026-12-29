@@ -41,6 +41,10 @@ libsDeps=(
     libxss1
     mesa-vulkan-drivers
 )
+pythonDeps=(
+    python3-pil
+    python3-pyvirtualdisplay
+)
 soundDeps=(
     pipewire-alsa
 )
@@ -52,7 +56,7 @@ x11Deps=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${soundDeps[@]}" "${x11Deps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${pythonDeps[@]}" "${soundDeps[@]}" "${x11Deps[@]}"
 apt-get dist-clean
 
 groupadd --gid 1000 "$USER"

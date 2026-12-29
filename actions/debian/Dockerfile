@@ -55,8 +55,10 @@ pythonDeps=(
     python3
     python3-mido
     python3-numpy
+    python3-pil
     python3-pip
     python3-pytest
+    python3-pyvirtualdisplay
     python3-rtmidi
     python3-venv
 )

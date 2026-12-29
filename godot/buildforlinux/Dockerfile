@@ -44,6 +44,10 @@ libsDeps=(
 miscDeps=(
     ca-certificates
 )
+pythonDeps=(
+    python3-pil
+    python3-pyvirtualdisplay
+)
 utilsDeps=(
     unzip
 )
@@ -59,7 +63,7 @@ x11Deps=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${utilsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 rm -rf /var/lib/apt/lists/*
 
 ARCH=""

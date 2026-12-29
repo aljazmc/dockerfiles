@@ -62,6 +62,10 @@ miscDeps=(
 netDeps=(
     rsync
 )
+pythonDeps=(
+    python3-pil
+    python3-pyvirtualdisplay
+)
 utilsDeps=(
     unzip
     zip
@@ -81,7 +85,7 @@ x11Deps=(
 )
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${adminDeps[@]}" "${develDeps[@]}" "${graphicsDeps[@]}" "${interpretersDeps[@]}" "${libdevelDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${netDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${develDeps[@]}" "${graphicsDeps[@]}" "${interpretersDeps[@]}" "${libdevelDeps[@]}" "${libsDeps[@]}" "${miscDeps[@]}" "${netDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${vcsDeps[@]}" "${videoDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 rm -rf /var/lib/apt/lists/*
 mkdir -p /usr/src/hashlink
 cd /usr/src/hashlink

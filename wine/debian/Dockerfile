@@ -63,6 +63,10 @@ otherosfsDeps=(
     "wine-devel=$WINE_VERSION~*"
     "winehq-devel=$WINE_VERSION~*"
 )
+pythonDeps=(
+    python3-pil
+    python3-pyvirtualdisplay
+)
 utilsDeps=(
     gpg
 )
@@ -79,7 +83,7 @@ if [ "$(dpkg --print-architecture)" = amd64 ]; then
 fi
 apt-get update
 apt-get upgrade -y
-apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${miscDeps[@]}" "${utilsDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
+apt-get install -y --no-install-recommends "${adminDeps[@]}" "${graphicsDeps[@]}" "${miscDeps[@]}" "${pythonDeps[@]}" "${utilsDeps[@]}" "${webDeps[@]}" "${x11Deps[@]}"
 
 dpkg --add-architecture i386
 wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/trixie/winehq-trixie.sources

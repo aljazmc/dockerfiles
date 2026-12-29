@@ -44,6 +44,9 @@ libsDeps="
 oldlibsDeps="
     gtk+2.0
 "
+pythonDeps="
+    py3-pillow
+"
 soundDeps="
     pipewire-alsa
 "
@@ -52,7 +55,7 @@ x11Deps="
     xvfb-run
 "
 apk upgrade --no-cache
-apk add --no-cache $adminDeps $graphicsDeps $libsDeps $oldlibsDeps $soundDeps $x11Deps
+apk add --no-cache $adminDeps $graphicsDeps $libsDeps $oldlibsDeps $pythonDeps $soundDeps $x11Deps
 
 addgroup -g 1000 "$USER"
 adduser -u 1000 -G "$USER" -s /bin/sh -D "$USER"

@@ -68,6 +68,7 @@ pythonDeps=(
     python3-platformdirs
     python3-pyparsing
     python3-pytest
+    python3-pyvirtualdisplay
     python3-requests
     python3-scour
     python3-serial

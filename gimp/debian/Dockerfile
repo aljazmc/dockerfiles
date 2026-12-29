@@ -33,6 +33,7 @@ pythonDeps=(
     python3-pil
     python3-pip
     python3-pytest
+    python3-pyvirtualdisplay
     python3-venv
 )
 textDeps=(

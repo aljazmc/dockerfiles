@@ -70,6 +70,7 @@ phpDeps="
 pythonDeps="
     py3-cattrs
     py3-numpy
+    py3-pillow
     py3-pip
     py3-pytest
     py3-requests

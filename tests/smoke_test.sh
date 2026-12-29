@@ -320,6 +320,23 @@ bpy.ops.render.render(write_still=True)
             '
             ;;
     esac
+    # and from Python with Pillow; on Debian PyVirtualDisplay can start the display
+    case "$1" in
+        actions-*|blender-*|gimp-*|godot-buildforlinux|heaps-buildforlinux|inkscape-*|libreoffice-*|wine-*|x11-*)
+            CHECK+='
+                xvfb-run -a -s "-screen 0 320x240x24" python3 -c "from PIL import ImageGrab; ImageGrab.grab().save(\"pillow.png\"); assert ImageGrab.grab().size == (320, 240)"
+                if [ -f /etc/debian_version ]; then
+                    python3 -c "
+from PIL import ImageGrab
+from pyvirtualdisplay import Display
+with Display(size=(320, 240)) as d:
+    assert ImageGrab.grab(xdisplay=\":%s\" % d.display).size == (320, 240)
+"
+                fi
+                echo "took pillow.png of a virtual display"
+            '
+            ;;
+    esac
     # the Alpine images have gcompat, for binaries built with glibc
     CHECK+='
                 if [ -f /etc/alpine-release ]; then apk info -e gcompat; fi
