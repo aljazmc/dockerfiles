@@ -206,10 +206,12 @@ bpy.ops.render.render(write_still=True)
             "
             if [ "$1" = fluidsynth-alpine ] || [ "$1" = fluidsynth-debian ]; then
                 CHECK+="python3 -m pytest --version
+python3 -c 'import mutagen, scipy.signal; print(\"mutagen and scipy ok\")'
+ls /usr/lib/ladspa/*.so > /dev/null && echo 'LADSPA plugins ok'
 "
             fi
             if [ "$1" = fluidsynth-debian ]; then
-                CHECK+="python3 -c 'import mido, rtmidi; print(\"mido and rtmidi ok\")'"
+                CHECK+="python3 -c 'import aubio, mido, rtmidi, soundfile, soxr; print(\"aubio, mido, rtmidi, soundfile and soxr ok\")'"
             fi
             ;;
         godot-buildforlinux|godot-buildformac|godot-buildforwindows)

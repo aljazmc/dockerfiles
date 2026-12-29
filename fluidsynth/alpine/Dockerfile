@@ -20,9 +20,11 @@ libsDeps="
     libpulse
 "
 pythonDeps="
+    py3-mutagen
     py3-numpy
     py3-pip
     py3-pytest
+    py3-scipy
     python3
 "
 shellsDeps="
@@ -30,8 +32,10 @@ shellsDeps="
 "
 soundDeps="
     fluidsynth~$FLUIDSYNTH_VERSION
+    ladspa
     pipewire-alsa
     soundfont-timgm
+    zam-plugins-ladspa
 "
 utilsDeps="
     findutils

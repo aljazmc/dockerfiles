@@ -20,17 +20,24 @@ libsDeps=(
 )
 pythonDeps=(
     python3
+    python3-aubio
     python3-mido
+    python3-mutagen
     python3-numpy
     python3-pip
     python3-pytest
     python3-rtmidi
+    python3-scipy
+    python3-soundfile
+    python3-soxr
     python3-venv
 )
 soundDeps=(
     fluid-soundfont-gm
     "fluidsynth=$FLUIDSYNTH_VERSION*"
+    ladspa-sdk
     pipewire-alsa
+    swh-plugins
 )
 videoDeps=(
     ffmpeg
