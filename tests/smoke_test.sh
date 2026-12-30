@@ -172,6 +172,16 @@ bpy.ops.render.render(write_still=True)
                 xmllint --noout ext/description.xml ext/META-INF/manifest.xml
                 (cd ext && zip -qr ../smoke.oxt .)
                 HOME="$PWD" unopkg add -s smoke.oxt && HOME="$PWD" unopkg list 2> /dev/null | grep -q smoke.test && echo "installed the extension smoke.oxt"'
+            # packages for documents: formulas, dictionaries, xlsx and PDF from Python
+            CHECK+='
+                need qpdf
+                python3 -c "import cryptography, lxml, pypdf, xdist, xlsxwriter; print(\"document packages ok\")"
+                if [ -f /etc/debian_version ]; then
+                    python3 -c "import docx, odf, openpyxl, scriptforge; print(\"Debian document packages ok\")"
+                fi
+                qpdf --check in.pdf > /dev/null && echo "qpdf ok"
+                test -e /usr/lib/libreoffice/program/libsmlo.so && echo "Math ok"
+                test -s /usr/share/hunspell/en_US.dic && ls /usr/share/hyphen/hyph_en_US.dic > /dev/null && echo "dictionaries ok"'
             ;;
         node-alpine|node-debian)
             RUN="exec"

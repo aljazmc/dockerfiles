@@ -53,10 +53,15 @@ RUN <<'EOF'
 adminDeps="
     doas
 "
+dictionariesDeps="
+    hunspell-en-us
+    hyphen-en
+"
 editorsDeps="
     libreoffice-calc~$LIBREOFFICE_VERSION
     libreoffice-draw~$LIBREOFFICE_VERSION
     libreoffice-impress~$LIBREOFFICE_VERSION
+    libreoffice-math~$LIBREOFFICE_VERSION
     libreoffice-writer~$LIBREOFFICE_VERSION
 "
 fontsDeps="
@@ -73,9 +78,14 @@ miscDeps="
     ca-certificates
 "
 pythonDeps="
+    py3-cryptography
+    py3-lxml
     py3-pillow
     py3-pip
+    py3-pypdf
     py3-pytest
+    py3-pytest-xdist
+    py3-xlsxwriter
     python3
 "
 shellsDeps="
@@ -84,6 +94,7 @@ shellsDeps="
 utilsDeps="
     findutils
     poppler-utils
+    qpdf
     unzip
     zip
 "
@@ -94,7 +105,7 @@ x11Deps="
     xvfb-run
 "
 apk upgrade --no-cache
-apk add --no-cache $adminDeps $editorsDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $pythonDeps $shellsDeps $utilsDeps $webDeps $x11Deps
+apk add --no-cache $adminDeps $dictionariesDeps $editorsDeps $fontsDeps $graphicsDeps $libsDeps $miscDeps $pythonDeps $shellsDeps $utilsDeps $webDeps $x11Deps
 pip3 install --no-cache-dir --break-system-packages "ruff==$RUFF_VERSION"
 fc-cache -f
 
