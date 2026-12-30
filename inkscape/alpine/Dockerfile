@@ -17,11 +17,15 @@ adminDeps="
 "
 fontsDeps="
     font-dejavu
+    font-liberation
 "
 graphicsDeps="
     fig2dev
     imagemagick
     inkscape~$INKSCAPE_VERSION
+    optipng
+    pngquant
+    potrace
     rsvg-convert
 "
 libsDeps="
@@ -47,9 +51,13 @@ miscDeps="
     ca-certificates
 "
 pythonDeps="
+    py3-appdirs
     py3-beautifulsoup4
+    py3-brotli
     py3-cairo
+    py3-cairosvg
     py3-cssselect
+    py3-fonttools
     py3-gobject3
     py3-html5lib
     py3-lxml
@@ -59,9 +67,16 @@ pythonDeps="
     py3-pillow
     py3-pip
     py3-platformdirs
+    py3-pyclipper
+    py3-pypdf
     py3-pyserial
     py3-pytest
+    py3-pytest-xdist
+    py3-qrcode
     py3-requests
+    py3-shapely
+    py3-skia-pathops
+    py3-svgpath
     py3-tinycss2
     python3
 "
@@ -75,6 +90,9 @@ textDeps="
     aspell
     aspell-en
     ghostscript
+    poppler-utils
+    qpdf
+    typst
 "
 utilsDeps="
     findutils

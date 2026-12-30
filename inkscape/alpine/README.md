@@ -25,7 +25,7 @@ Inkscape with its Python extensions and import and export helpers on Alpine Linu
 |---|---|
 | **Base image** | `alpine:3.25.1` |
 | **Software** | Inkscape 1.4.2 (Alpine package) |
-| **Also included** | Python 3 extension modules, `inkex` on `PYTHONPATH`, pytest, curl, zip, unzip and xmllint for extensions, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, gcompat, Xvfb, Pillow (`ImageGrab`: screenshots from Python), ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
+| **Also included** | Python 3 extension modules, `inkex` on `PYTHONPATH`, pytest, pytest-xdist, CairoSVG, Shapely, pyclipper, pypdf, qrcode, fonttools, skia-pathops, svg.path, appdirs, curl, zip, unzip, xmllint and xsltproc for extensions, ImageMagick, optipng, pngquant, potrace, Ghostscript, Poppler (`pdffonts`, `pdftotext`, `pdftoppm`), qpdf, Typst, fig2dev, rsvg-convert, libwmf, aspell, the fonts DejaVu and Liberation, Ruby, xterm, gcompat, Xvfb, Pillow (`ImageGrab`: screenshots from Python), ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `doas` (`doas apk add ...`) |
 | **Tags** | `latest`, `1.4.2`, `1.4.2-YYYYMMDD` |
 

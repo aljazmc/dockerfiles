@@ -25,7 +25,7 @@ Inkscape with its Python extensions and import and export helpers on Debian, for
 |---|---|
 | **Base image** | `debian:13.8` |
 | **Software** | Inkscape 1.4 (Debian package) |
-| **Also included** | Python 3 extension modules, `inkex` on `PYTHONPATH`, pytest, curl, zip, unzip and xmllint for extensions, ImageMagick, Ghostscript, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, Xvfb, Pillow (`ImageGrab`: screenshots from Python), PyVirtualDisplay, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
+| **Also included** | Python 3 extension modules, `inkex` on `PYTHONPATH`, pytest, pytest-xdist, CairoSVG, Shapely, pyclipper, pypdf, qrcode, ReportLab, svglib, svgelements, svgwrite, svg.path, curl, zip, unzip, xmllint and xsltproc for extensions, ImageMagick, optipng, pngquant, potrace, Ghostscript, Poppler (`pdffonts`, `pdftotext`, `pdftoppm`), qpdf, fig2dev, rsvg-convert, libwmf, aspell, Ruby, xterm, Xvfb, Pillow (`ImageGrab`: screenshots from Python), PyVirtualDisplay, ShellCheck 0.12.0, Ruff 0.17.7 (pip) |
 | **User** | `inkscape` (uid 1000) with passwordless `sudo` (`sudo apt-get install ...`) |
 | **Tags** | `latest`, `1.4`, `1.4-YYYYMMDD` |
 

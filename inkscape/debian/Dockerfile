@@ -25,6 +25,9 @@ graphicsDeps=(
     "inkscape=$INKSCAPE_VERSION-*"
     librsvg2-bin
     libwmf-bin
+    optipng
+    pngquant
+    potrace
 )
 introspectionDeps=(
     gir1.2-gtk-3.0
@@ -56,6 +59,7 @@ pythonDeps=(
     python3
     python3-bs4
     python3-cairo
+    python3-cairosvg
     python3-cssselect
     python3-gi
     python3-gi-cairo
@@ -66,12 +70,22 @@ pythonDeps=(
     python3-pil
     python3-pip
     python3-platformdirs
+    python3-pyclipper
     python3-pyparsing
+    python3-pypdf
     python3-pytest
+    python3-pytest-xdist
     python3-pyvirtualdisplay
+    python3-qrcode
+    python3-reportlab
     python3-requests
     python3-scour
     python3-serial
+    python3-shapely
+    python3-svg.path
+    python3-svgelements
+    python3-svglib
+    python3-svgwrite
     python3-tinycss2
     python3-webencodings
 )
@@ -83,6 +97,9 @@ textDeps=(
     aspell-en
     ghostscript
     libxml2-utils
+    poppler-utils
+    qpdf
+    xsltproc
 )
 utilsDeps=(
     unzip

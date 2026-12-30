@@ -292,6 +292,19 @@ ls /usr/lib/ladspa/*.so > /dev/null && echo 'LADSPA plugins ok'
             CHECK+="need curl zip unzip xmllint
                 python3 -c 'import inkex, pytest; print(\"inkex\", inkex.__version__)'
                 xmllint --noout /usr/share/inkscape/extensions/color_grayscale.inx && echo 'validated an .inx'"
+            # packages for drawings: smaller PNG, PDF tools, tracing, geometry and codes from Python
+            CHECK+='
+                need optipng pngquant potrace pdffonts qpdf xsltproc
+                python3 -c "import cairosvg, pyclipper, pypdf, qrcode, shapely, svg.path, xdist; print(\"drawing packages ok\")"
+                if [ -f /etc/debian_version ]; then
+                    python3 -c "import reportlab, svgelements, svglib, svgwrite; print(\"Debian drawing packages ok\")"
+                else
+                    need typst
+                    python3 -c "import appdirs, brotli, fontTools, pathops; print(\"Alpine drawing packages ok\")"
+                fi
+                optipng -quiet -out small.png out.png && test -s small.png && echo "optipng ok"
+                inkscape in.svg -o in.pdf 2> /dev/null && qpdf --check in.pdf > /dev/null && echo "qpdf ok"
+                fc-match Arial | grep -Eq "Liberation|Nimbus" && echo "font for Arial ok"'
             ;;
         wine-alpine|wine-debian)
             RUN="exec"
